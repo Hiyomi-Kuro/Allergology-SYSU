@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>登录 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        <div class="index_top">
+            <a href="/hoshealth/my" class="login-back" aria-label="返回" data-i18n="btn.back">‹ 返回</a>
+            <div class="logo_title login-nav-title" data-i18n="page.login">登录</div>
+            
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+        </div>
+        <div class="login-page-body">
+            <div class="login-brand-card">
+                <div class="login-brand-row">
+                    <img class="login-brand-logo" src="/static/hoshealth/images/logo_1.png" data-i18n-attr="alt:brand.university" alt="中山大学">
+                    <div class="login-brand-text">
+                        <div class="login-brand-title" data-i18n="brand.hospital">中山大学附属第三医院</div>
+                        <div class="login-brand-en" data-i18n="brand.hospitalEn">The Third Affiliated Hospital, Sun Yat-sen University</div>
+                        <div class="login-brand-sub" data-i18n="brand.name">中山大学变态反应学教研室</div>
+                    </div>
+                </div>
+            </div>
+            <p class="login-service-desc" data-i18n="login.serviceDesc">
+                使用微信授权登录后，即可访问学习资源、收藏评论与个人中心。
+            </p>
+
+            <button type="button" class="login-wechat-primary" onclick="tryWechatLogin()">
+                <span class="login-wechat-inline-icon" aria-hidden="true">
+                    <svg viewBox="0 0 1024 1024" width="20" height="20"><path fill="currentColor" d="M693.4 389.4c-138 0-249.8 91.6-249.8 204.6 0 64 35.8 121 91.8 158.6l-20.8 64.8 75.6-40.6c31.4 8.8 65 13.4 100.2 13.4 138 0 249.8-91.6 249.8-204.6S831.4 389.4 693.4 389.4zM607.8 552c-14 0-25.2-11.2-25.2-25.2s11.2-25.2 25.2-25.2 25.2 11.2 25.2 25.2-11.2 25.2-25.2 25.2zm171.2 0c-14 0-25.2-11.2-25.2-25.2s11.2-25.2 25.2-25.2 25.2 11.2 25.2 25.2-11.2 25.2-25.2 25.2zM382.2 262.4c-166.2 0-301 110.2-301 246.2 0 77 42.8 145.4 109.8 190.6l-24.8 77.4 90.8-48.8c37.6 10.6 77.8 16 120 16 14.2 0 28.2-0.6 41.8-1.8-16.8-30-26.2-63.8-26.2-99.6 0-141.6 130.8-256.4 292.2-256.4 4.4 0 8.8 0.2 13.2 0.2-34.8-72.6-123-123.8-225.8-123.8zm-100.2 204c-16.8 0-30.4-13.6-30.4-30.4s13.6-30.4 30.4-30.4 30.4 13.6 30.4 30.4-13.6 30.4-30.4 30.4zm200.4 0c-16.8 0-30.4-13.6-30.4-30.4s13.6-30.4 30.4-30.4 30.4 13.6 30.4 30.4-13.6 30.4-30.4 30.4z"/></svg>
+                </span>
+                <span id="loginWechatBtnText" data-i18n="btn.oneTapAuth">一键授权</span>
+            </button>
+            <div id="hosWechatQrWrap" class="login-qr-wrap" style="display:none;">
+                <div id="hosWechatQrMount" class="login-qr-mount"></div>
+                <div id="hosWechatQrStatus" class="login-qr-status"></div>
+                <button type="button" class="login-qr-refresh" onclick="tryWechatLogin()" data-i18n="wechat.qr.refresh">刷新二维码</button>
+            </div>
+            <label class="login-agree-below">
+                <input type="checkbox" id="loginWechatAgree" class="login-agree-radio">
+                <span class="login-agree-below-text">
+                   <span data-i18n="login.checkbox">本人同意使用微信授权登录本平台</span></span>
+            </label>
+        </div>
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+
+    <script>
+        (function () {
+            if (window.HosAuth && typeof HosAuth.rememberLoginReturn === 'function') {
+                HosAuth.rememberLoginReturn();
+            }
+            function syncBrandEnLine() {
+                var enLine = document.querySelector('.login-brand-en');
+                if (!enLine) return;
+                var locale = window.HosI18n ? HosI18n.getLocale() : 'zh-CN';
+                enLine.style.display = locale === 'en-US' ? 'none' : '';
+            }
+            var inWechat = window.HosAuth && HosAuth.isWechatBrowser
+                ? HosAuth.isWechatBrowser()
+                : /MicroMessenger/i.test(navigator.userAgent || '');
+            var btnText = document.getElementById('loginWechatBtnText');
+            if (btnText && !inWechat) {
+                btnText.setAttribute('data-i18n', 'btn.wechatQrLogin');
+                btnText.textContent = window.HosI18n ? HosI18n.t('btn.wechatQrLogin') : '微信扫码登录';
+            }
+            syncBrandEnLine();
+            document.addEventListener('hos:localechange', syncBrandEnLine);
+        })();
+        function tryWechatLogin() {
+            var agree = document.getElementById('loginWechatAgree');
+            if (agree && !agree.checked) {
+                alert(window.HosI18n ? HosI18n.t('auth.hint.needAgree') : '请先阅读说明并勾选同意后再进行微信授权');
+                return;
+            }
+            loginWechat();
+        }
+        function loginWechat() {
+            if (!window.HosAuth || typeof window.HosAuth.startWechatLogin !== 'function') {
+                alert(window.HosI18n ? HosI18n.t('auth.hint.notReady') : '微信登录未就绪，请刷新重试');
+                return;
+            }
+            var inWechat = HosAuth.isWechatBrowser && HosAuth.isWechatBrowser();
+            var qrWrap = document.getElementById('hosWechatQrWrap');
+            if (!inWechat && qrWrap) {
+                qrWrap.style.display = 'block';
+            }
+            window.HosAuth.startWechatLogin(function (err) {
+                alert((err && err.message) || (window.HosI18n ? HosI18n.t('toast.wechatAuthUrlFail') : '获取授权地址失败'));
+            }, {
+                qrMount: document.getElementById('hosWechatQrMount'),
+                statusEl: document.getElementById('hosWechatQrStatus')
+            });
+        }
+    </script>
+    <style>
+        .login-page-body {
+            --login-primary: #0e8f53;
+            --login-primary-dark: #0c7a47;
+            --login-link-strong: #0e8f53;
+            --login-accent-soft: #ecfdf3;
+            padding: .12rem .36rem .48rem;
+            max-width: 7.5rem;
+            margin: 0 auto;
+            background: #fff;
+        }
+        .login-back { font-size: .28rem; color: var(--login-primary); text-decoration: none; min-width: .6rem; }
+        .login-nav-title {
+            flex: 1;
+            text-align: center;
+            font-size: .32rem;
+            font-weight: 700;
+            color: var(--login-primary);
+        }
+        .login-brand-card {
+            padding: .28rem .2rem;
+            margin-bottom: .28rem;
+            background: #fff;
+            border-bottom: .02rem solid #ecfdf3;
+        }
+        .login-brand-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: .24rem;
+        }
+        .login-brand-logo {
+            width: 1.36rem;
+            height: 1.36rem;
+            border-radius: 50%;
+            object-fit: contain;
+            object-position: center;
+            border: .04rem solid #ecfdf3;
+            flex-shrink: 0;
+        }
+        .login-brand-text { flex: 1; min-width: 0; text-align: left; }
+        .login-brand-title {
+            font-size: .34rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.35;
+        }
+        .login-brand-en { font-size: .2rem; color: #6b7280; line-height: 1.4; margin-top: .08rem; }
+        .login-brand-sub { font-size: .22rem; color: #9ca3af; margin-top: .1rem; }
+        .login-service-desc {
+            font-size: .24rem;
+            color: #4b5563;
+            line-height: 1.75;
+            margin: 0 0 .12rem;
+            padding: .2rem .22rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: .12rem;
+            border: .02rem solid #e2e8f0;
+        }
+        .login-wechat-primary {
+            width: 100%;
+            padding: .26rem .24rem;
+            font-size: .32rem;
+            font-weight: 600;
+            border-radius: .48rem;
+            border: none;
+            color: #fff;
+            background: linear-gradient(180deg, #12a562 0%, var(--login-primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .14rem;
+            box-shadow: 0 .08rem .24rem rgba(14, 143, 83, 0.35);
+            cursor: pointer;
+        }
+        .login-wechat-primary:active { opacity: 0.92; background: var(--login-primary-dark); }
+        .login-wechat-inline-icon { display: inline-flex; align-items: center; justify-content: center; }
+        .login-qr-wrap { text-align: center; margin: .28rem 0 .08rem; }
+        .login-qr-mount { min-height: 196px; display: flex; align-items: center; justify-content: center; }
+        .login-qr-status { font-size: .22rem; color: #64748b; line-height: 1.45; min-height: .36rem; margin-top: .1rem; }
+        .login-qr-refresh {
+            margin-top: .1rem; border: none; background: transparent; color: var(--login-primary);
+            font-size: .22rem; cursor: pointer; padding: .06rem;
+        }
+        .login-agree-below {
+            display: flex;
+            align-items: flex-start;
+            gap: .14rem;
+            margin: .28rem 0 0;
+            padding: 0 .04rem;
+        }
+        .login-agree-radio {
+            appearance: none;
+            -webkit-appearance: none;
+            width: .36rem;
+            height: .36rem;
+            margin-top: .04rem;
+            flex-shrink: 0;
+            border: .06rem solid #d1d5db;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+        }
+        .login-agree-radio:checked {
+            border-color: var(--login-primary);
+            background: radial-gradient(circle, var(--login-primary) 42%, #fff 44%);
+        }
+        .login-agree-below-text { font-size: .22rem; color: #6b7280; line-height: 1.55; }
+    </style>
+    <script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

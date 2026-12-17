@@ -1,0 +1,126 @@
+/* DeepSeek-style 中文 | EN — 默认适配白底顶栏 */
+.hos-lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.04rem;
+    flex-shrink: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hos-lang-switch button {
+    border: none;
+    background: transparent;
+    padding: 0.04rem 0.08rem;
+    margin: 0;
+    font-size: 0.22rem;
+    line-height: 1.2;
+    color: #6b7280;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0.2rem;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.hos-lang-switch button.is-active {
+    color: #014A24;
+    font-weight: 600;
+    background: rgba(1, 74, 36, 0.08);
+}
+
+.hos-lang-sep {
+    font-size: 0.2rem;
+    color: #d1d5db;
+    pointer-events: none;
+}
+
+/**
+ * 顶栏右侧：语言在上、搜索在下，纵向排布，
+ * 给品牌标题腾出横向空间，减少中文换行。
+ */
+.index_top_actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.08rem;
+    flex-shrink: 0;
+    margin-left: auto;
+    align-self: center;
+    padding: 0.02rem 0 0.02rem 0.08rem;
+    min-width: 0.88rem;
+}
+
+.index_top_actions .hos-lang-switch {
+    background: rgba(1, 74, 36, 0.05);
+    border: 0.02rem solid rgba(1, 74, 36, 0.1);
+    border-radius: 0.28rem;
+    padding: 0.02rem 0.04rem;
+}
+
+.index_top_actions .hos-lang-switch button {
+    font-size: 0.2rem;
+    padding: 0.03rem 0.08rem;
+    min-width: 0.48rem;
+    text-align: center;
+}
+
+.index_top_actions .search {
+    flex: 0 0 0.4rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    padding: 0.04rem;
+    box-sizing: content-box;
+    border-radius: 50%;
+    background: rgba(1, 74, 36, 0.05);
+    object-fit: contain;
+}
+
+/* 英文下列表标题略缩小，减少换行拥挤感；禁止用 max-height 裁切半行 */
+html[lang="en"] .video_content .title,
+html[lang="en"] .research_item .research_content .research_title,
+html[lang="en"] .channel_item_box .content .title,
+html[lang="en"] .home-v4 .home-floor-list .video_content .title {
+    font-size: 0.24rem;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+html[lang="en"] .channel_video_box .channel_video_item p {
+    font-size: 0.22rem;
+    letter-spacing: -0.01em;
+}
+
+/* 窄屏进一步压缩右侧操作区 */
+@media screen and (max-width: 400px) {
+    .hos-lang-switch button {
+        font-size: 0.2rem;
+        padding: 0.02rem 0.06rem;
+    }
+
+    .index_top_actions {
+        gap: 0.06rem;
+        min-width: 0.8rem;
+        padding-left: 0.06rem;
+    }
+
+    .index_top_actions .hos-lang-switch button {
+        font-size: 0.18rem;
+        min-width: 0.42rem;
+        padding: 0.02rem 0.06rem;
+    }
+
+    .index_top_actions .search {
+        flex-basis: 0.36rem;
+        width: 0.36rem;
+        height: 0.36rem;
+    }
+
+    .index_top .logo_m {
+        flex-basis: 0.8rem;
+        width: 0.8rem;
+        height: 0.8rem;
+        margin-right: 0.06rem;
+    }
+}

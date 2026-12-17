@@ -1,0 +1,15 @@
+{
+  "base": "https://gmk.zssy.com.cn",
+  "crawledAt": "2026-12-17T03:41:49.875Z",
+  "contentCount": 78,
+  "failures": [
+    {
+      "ref": "/static/hoshealth/images/sreen.png",
+      "error": "HTTP 404 for /static/hoshealth/images/sreen.png"
+    },
+    {
+      "ref": "/hoshealth/images/about/contact_via_wecom.png",
+      "error": "HTTP 404 for /hoshealth/images/about/contact_via_wecom.png"
+    }
+  ]
+}

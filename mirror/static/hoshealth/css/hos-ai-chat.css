@@ -1,0 +1,696 @@
+/* HosHealth AI 助手 — 参考中山三院智能助手，偏精致医疗风 */
+:root {
+    --hos-ai-blue: #1677ff;
+    --hos-ai-blue-deep: #0b5ed7;
+    --hos-ai-sky: #e8f3ff;
+    --hos-ai-sky-2: #d6ebff;
+    --hos-ai-ink: #1f2a37;
+    --hos-ai-muted: #6b7c93;
+    --hos-ai-line: rgba(22, 119, 255, 0.12);
+    --hos-ai-panel: #f4f8fd;
+}
+
+/* 根节点不占盒、不抢点击，避免空节点盖在底栏「首页」上像可点气泡 */
+#hosAiChatRoot {
+    pointer-events: none;
+}
+#hosAiChatRoot > * {
+    pointer-events: auto;
+}
+
+.hos-ai-fab {
+    position: fixed;
+    right: .28rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px) + .28rem);
+    width: 1.08rem;
+    height: 1.08rem;
+    border-radius: 50%;
+    border: .04rem solid #fff;
+    background:
+        radial-gradient(circle at 30% 28%, #ffffff 0%, transparent 42%),
+        linear-gradient(145deg, #4aa3ff 0%, #1677ff 55%, #0b5ed7 100%);
+    color: #fff;
+    box-shadow:
+        0 .1rem .28rem rgba(22, 119, 255, .42),
+        0 .02rem .08rem rgba(15, 40, 80, .12);
+    z-index: 10039;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.hos-ai-fab:active {
+    transform: scale(.94);
+}
+.hos-ai-fab img {
+    width: .78rem;
+    height: .78rem;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 .02rem .04rem rgba(0, 40, 100, .18));
+}
+.hos-ai-fab.is-open {
+    background: linear-gradient(145deg, #4b5563, #1f2937);
+    box-shadow: 0 .08rem .24rem rgba(0, 0, 0, .28);
+}
+.hos-ai-fab.is-open img {
+    display: none;
+}
+.hos-ai-fab.is-open::after {
+    content: '×';
+    font-size: .48rem;
+    font-weight: 300;
+    line-height: 1;
+    color: #fff;
+}
+.hos-ai-fab[hidden] {
+    display: none !important;
+}
+
+.hos-ai-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 10040;
+    background: rgba(8, 24, 48, .48);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease, visibility .28s ease;
+}
+.hos-ai-mask.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hos-ai-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10041;
+    height: min(92vh, 14.5rem);
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    transform: translateY(105%);
+    transition: transform .3s cubic-bezier(.22, .9, .28, 1);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: .36rem .36rem 0 0;
+    overflow: hidden;
+    background: var(--hos-ai-panel);
+    box-shadow: 0 -.16rem .48rem rgba(15, 40, 80, .18);
+}
+.hos-ai-panel.is-open {
+    transform: translateY(0);
+}
+
+/* —— 顶部品牌区 —— */
+.hos-ai-hero {
+    position: relative;
+    flex-shrink: 0;
+    padding: .36rem .36rem .42rem;
+    background:
+        radial-gradient(ellipse 80% 90% at 12% 20%, rgba(255, 255, 255, .55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 70% at 92% 10%, rgba(120, 190, 255, .35) 0%, transparent 50%),
+        linear-gradient(165deg, #cfe7ff 0%, #eaf4ff 48%, #f4f8fd 100%);
+}
+.hos-ai-hero::before {
+    content: '';
+    position: absolute;
+    right: .2rem;
+    top: .16rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(22, 119, 255, .12), transparent 70%);
+    pointer-events: none;
+}
+.hos-ai-close {
+    position: absolute;
+    top: .22rem;
+    right: .22rem;
+    z-index: 2;
+    width: .56rem;
+    height: .56rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .72);
+    color: #5b6b7c;
+    font-size: .34rem;
+    line-height: 1;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 .02rem .08rem rgba(15, 40, 80, .08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hos-ai-brand {
+    display: flex;
+    align-items: center;
+    gap: .22rem;
+    position: relative;
+    z-index: 1;
+    padding-right: .56rem;
+}
+.hos-ai-avatar {
+    width: 1.28rem;
+    height: 1.28rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 .08rem .16rem rgba(22, 119, 255, .22));
+    animation: hos-ai-float 3.6s ease-in-out infinite;
+}
+@keyframes hos-ai-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-.06rem); }
+}
+.hos-ai-brand-text {
+    min-width: 0;
+    flex: 1;
+}
+.hos-ai-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .1rem .12rem;
+}
+.hos-ai-title {
+    margin: 0;
+    font-size: .3rem;
+    font-weight: 700;
+    color: var(--hos-ai-ink);
+    line-height: 1.35;
+    letter-spacing: .01em;
+}
+.hos-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    height: .34rem;
+    padding: 0 .12rem;
+    border-radius: .08rem;
+    background: linear-gradient(135deg, #3b9bff, #1677ff);
+    color: #fff;
+    font-size: .18rem;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 .02rem .06rem rgba(22, 119, 255, .35);
+    white-space: nowrap;
+}
+.hos-ai-intro {
+    margin: .14rem 0 0;
+    font-size: .22rem;
+    line-height: 1.55;
+    color: var(--hos-ai-muted);
+}
+
+/* —— 对话区 —— */
+.hos-ai-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: -.08rem;
+    background: #fff;
+    border-radius: .32rem .32rem 0 0;
+    box-shadow: 0 -.06rem .2rem rgba(22, 119, 255, .06);
+    overflow: hidden;
+}
+.hos-ai-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: .28rem .28rem .12rem;
+    background:
+        linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+}
+
+.hos-ai-welcome {
+    margin: 0 0 .24rem;
+}
+.hos-ai-welcome-tip {
+    margin: 0 0 .14rem;
+    padding: .12rem .14rem;
+    border-radius: .12rem;
+    background: linear-gradient(135deg, rgba(22, 119, 255, .08), rgba(22, 119, 255, .03));
+    border: 1px solid rgba(22, 119, 255, .1);
+    font-size: .22rem;
+    line-height: 1.5;
+    color: #4b6280;
+}
+.hos-ai-ask-label {
+    display: flex;
+    align-items: center;
+    gap: .1rem;
+    margin-bottom: .14rem;
+    font-size: .24rem;
+    font-weight: 600;
+    color: var(--hos-ai-blue);
+}
+.hos-ai-ask-label::before {
+    content: '?';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: .36rem;
+    height: .36rem;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #5aaeff, #1677ff);
+    color: #fff;
+    font-size: .22rem;
+    font-weight: 700;
+    box-shadow: 0 .02rem .08rem rgba(22, 119, 255, .3);
+}
+.hos-ai-suggest {
+    display: flex;
+    flex-direction: column;
+    gap: .12rem;
+}
+.hos-ai-suggest-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .1rem;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--hos-ai-line);
+    background: rgba(255, 255, 255, .92);
+    border-radius: .16rem;
+    padding: .16rem .18rem;
+    font-size: .24rem;
+    line-height: 1.5;
+    color: #334155;
+    cursor: pointer;
+    box-shadow: 0 .04rem .12rem rgba(15, 40, 80, .04);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.hos-ai-suggest-item:active {
+    transform: scale(.985);
+    border-color: rgba(22, 119, 255, .35);
+    box-shadow: 0 .04rem .14rem rgba(22, 119, 255, .12);
+}
+.hos-ai-suggest-tag {
+    flex-shrink: 0;
+    margin-top: .02rem;
+    padding: .04rem .1rem;
+    border-radius: .06rem;
+    font-size: .18rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+    background: linear-gradient(135deg, #3b9bff, #1677ff);
+}
+.hos-ai-suggest-item:nth-child(1) .hos-ai-suggest-tag {
+    background: linear-gradient(135deg, #34d399, #059669);
+}
+.hos-ai-suggest-item:nth-child(2) .hos-ai-suggest-tag {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+.hos-ai-suggest-item:nth-child(3) .hos-ai-suggest-tag {
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+.hos-ai-suggest-item:nth-child(4) .hos-ai-suggest-tag {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+}
+.hos-ai-suggest-item:nth-child(5) .hos-ai-suggest-tag {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+}
+.hos-ai-suggest-q {
+    flex: 1;
+    min-width: 0;
+}
+
+.hos-ai-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .12rem;
+    margin-bottom: .22rem;
+    animation: hos-ai-in .28s ease;
+}
+@keyframes hos-ai-in {
+    from { opacity: 0; transform: translateY(.1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.hos-ai-row--user {
+    flex-direction: row-reverse;
+}
+.hos-ai-row-avatar {
+    width: .56rem;
+    height: .56rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #e8f3ff;
+    box-shadow: 0 .02rem .08rem rgba(22, 119, 255, .15);
+}
+.hos-ai-row-avatar--user {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #5aaeff, #1677ff);
+    color: #fff;
+    font-size: .22rem;
+    font-weight: 700;
+}
+
+.hos-ai-bubble {
+    max-width: 78%;
+    padding: .18rem .22rem;
+    border-radius: .18rem;
+    font-size: .26rem;
+    line-height: 1.55;
+    word-break: break-word;
+    white-space: pre-wrap;
+    box-shadow: 0 .03rem .1rem rgba(15, 40, 80, .06);
+}
+.hos-ai-bubble--assistant {
+    max-width: 86%;
+    background: #fff;
+    color: #1f2d3d;
+    border: 1px solid rgba(22, 119, 255, .08);
+    border-bottom-left-radius: .06rem;
+    white-space: normal;
+}
+.hos-ai-bubble-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.hos-ai-bubble--user {
+    background: linear-gradient(145deg, #3d9bff, #1677ff);
+    color: #fff;
+    border-bottom-right-radius: .06rem;
+}
+.hos-ai-bubble--error {
+    background: #fff5f5;
+    color: #e11d48;
+    border-color: rgba(225, 29, 72, .15);
+}
+
+/* —— 相关资料卡片 —— */
+.hos-ai-refs {
+    margin-top: .18rem;
+    padding-top: .14rem;
+    border-top: 1px dashed rgba(22, 119, 255, .16);
+    display: flex;
+    flex-direction: column;
+    gap: .12rem;
+}
+.hos-ai-refs-label {
+    font-size: .22rem;
+    font-weight: 600;
+    color: var(--hos-ai-blue);
+    margin-bottom: .02rem;
+}
+.hos-ai-ref {
+    display: flex;
+    align-items: stretch;
+    gap: .14rem;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(22, 119, 255, .1);
+    border-radius: .14rem;
+    background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+.hos-ai-ref:active {
+    border-color: rgba(22, 119, 255, .35);
+    box-shadow: 0 .04rem .12rem rgba(22, 119, 255, .12);
+}
+.hos-ai-ref-body {
+    flex: 1;
+    min-width: 0;
+    padding: .12rem .14rem .12rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .04rem;
+}
+.hos-ai-ref-type {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: .18rem;
+    line-height: 1;
+    padding: .04rem .08rem;
+    border-radius: .06rem;
+    background: rgba(22, 119, 255, .1);
+    color: var(--hos-ai-blue-deep);
+    font-weight: 600;
+}
+.hos-ai-ref-title {
+    font-size: .24rem;
+    font-weight: 600;
+    color: var(--hos-ai-ink);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.hos-ai-ref-sub {
+    font-size: .2rem;
+    color: var(--hos-ai-muted);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.hos-ai-ref-desc {
+    font-size: .2rem;
+    color: #7a8aa0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 教师：圆形头像 */
+.hos-ai-ref--teacher {
+    align-items: center;
+    padding: .12rem .14rem .12rem .12rem;
+}
+.hos-ai-ref--teacher .hos-ai-ref-body {
+    padding: 0;
+}
+.hos-ai-ref--teacher .hos-ai-ref-type {
+    background: rgba(16, 185, 129, .12);
+    color: #059669;
+}
+.hos-ai-ref-photo {
+    width: .96rem;
+    height: .96rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8f3ff;
+    border: 2px solid #fff;
+    box-shadow: 0 .02rem .08rem rgba(15, 40, 80, .1);
+}
+.hos-ai-ref-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 视频：较大封面 + 播放角标 */
+.hos-ai-ref--video .hos-ai-ref-type {
+    background: rgba(239, 68, 68, .1);
+    color: #dc2626;
+}
+.hos-ai-ref-cover {
+    position: relative;
+    width: 1.6rem;
+    flex-shrink: 0;
+    background: #dbeafe;
+    align-self: stretch;
+    min-height: 1.1rem;
+}
+.hos-ai-ref-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    min-height: 1.1rem;
+}
+.hos-ai-ref-cover--sm {
+    width: 1.2rem;
+    min-height: 1.2rem;
+}
+.hos-ai-ref-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: .36rem;
+    height: .36rem;
+    margin: -.18rem 0 0 -.18rem;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    box-shadow: 0 .02rem .06rem rgba(0, 0, 0, .2);
+}
+.hos-ai-ref-play::after {
+    content: '';
+    position: absolute;
+    left: .14rem;
+    top: .1rem;
+    border-style: solid;
+    border-width: .08rem 0 .08rem .12rem;
+    border-color: transparent transparent transparent #fff;
+}
+
+.hos-ai-ref--lesson .hos-ai-ref-type {
+    background: rgba(245, 158, 11, .12);
+    color: #d97706;
+}
+.hos-ai-ref--case .hos-ai-ref-type {
+    background: rgba(139, 92, 246, .12);
+    color: #7c3aed;
+}
+.hos-ai-ref--science .hos-ai-ref-type {
+    background: rgba(14, 165, 233, .12);
+    color: #0284c7;
+}
+
+.hos-ai-cursor::after {
+    content: '';
+    display: inline-block;
+    width: .12rem;
+    height: .26rem;
+    margin-left: .04rem;
+    background: #94a3b8;
+    border-radius: .02rem;
+    animation: hos-ai-blink 1s step-end infinite;
+    vertical-align: text-bottom;
+}
+@keyframes hos-ai-blink {
+    50% { opacity: 0; }
+}
+
+/* 思考中占位 */
+.hos-ai-bubble--thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: .12rem;
+    min-width: 1.8rem;
+    background: #f5f9ff;
+    color: var(--hos-ai-muted);
+    border: 1px solid rgba(22, 119, 255, .1);
+    box-shadow: none;
+}
+.hos-ai-thinking-label {
+    font-size: .24rem;
+    color: #5b6b7c;
+    letter-spacing: .02em;
+}
+.hos-ai-thinking-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: .06rem;
+    height: .22rem;
+}
+.hos-ai-thinking-dots i {
+    display: block;
+    width: .1rem;
+    height: .1rem;
+    border-radius: 50%;
+    background: #1677ff;
+    opacity: .35;
+    animation: hos-ai-dot 1.2s ease-in-out infinite;
+}
+.hos-ai-thinking-dots i:nth-child(2) {
+    animation-delay: .2s;
+}
+.hos-ai-thinking-dots i:nth-child(3) {
+    animation-delay: .4s;
+}
+@keyframes hos-ai-dot {
+    0%, 80%, 100% { opacity: .28; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-.04rem); }
+}
+
+/* —— 底部输入 —— */
+.hos-ai-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: .14rem;
+    padding: .18rem .24rem .22rem;
+    border-top: 1px solid rgba(22, 119, 255, .08);
+    background: rgba(255, 255, 255, .96);
+}
+.hos-ai-input-wrap {
+    flex: 1;
+    min-width: 0;
+    background: #f3f7fc;
+    border: 1px solid rgba(22, 119, 255, .12);
+    border-radius: .28rem;
+    padding: .04rem .04rem .04rem .2rem;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+.hos-ai-input-wrap:focus-within {
+    border-color: rgba(22, 119, 255, .45);
+    box-shadow: 0 0 0 .04rem rgba(22, 119, 255, .12);
+    background: #fff;
+}
+.hos-ai-input {
+    display: block;
+    width: 100%;
+    min-height: .64rem;
+    max-height: 1.8rem;
+    resize: none;
+    border: none;
+    background: transparent;
+    padding: .14rem .08rem .14rem 0;
+    font-size: .26rem;
+    line-height: 1.45;
+    color: var(--hos-ai-ink);
+    outline: none;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+.hos-ai-input::placeholder {
+    color: #9aa8bc;
+}
+.hos-ai-send {
+    flex-shrink: 0;
+    width: .72rem;
+    height: .72rem;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #4aa3ff, #1677ff);
+    color: #fff;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 .06rem .16rem rgba(22, 119, 255, .35);
+    transition: transform .15s ease, opacity .15s ease;
+    padding: 0;
+}
+.hos-ai-send:active {
+    transform: scale(.94);
+}
+.hos-ai-send:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.hos-ai-send svg {
+    width: .34rem;
+    height: .34rem;
+    display: block;
+    margin-left: .02rem;
+}

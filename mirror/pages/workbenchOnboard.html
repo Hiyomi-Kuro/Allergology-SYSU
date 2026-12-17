@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>认证身份 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/workbench.css?v=20261104a">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        <script src="/static/hoshealth/js/common/hos-enum.js?v=20261001f"></script><script src="/static/hoshealth/js/workbench/learner-role.js?v=20261008c"></script>
+    
+</head>
+<body style="visibility:hidden;">
+<div id="container" class="container wb-page">
+    <div class="wb-top">
+        <a href="/hoshealth/my" class="wb-back" data-i18n="btn.back">‹ 返回</a>
+        <div class="wb-title" data-i18n="page.identity">认证身份</div>
+        
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+    </div>
+    <div class="wb-brand">
+        <img src="/static/hoshealth/images/logo_1.png" data-i18n-attr="alt:brand.university" alt="中山大学">
+        <div class="wb-brand-name" data-i18n="brand.name">中山大学变态反应学教研室</div>
+    </div>
+    <p id="wbStatusHint" class="wb-hint" data-i18n="onboard.hint.initial">请选择学习身份并填写认证资料，提交后由管理员审核；</p>
+
+    <div class="wb-section">
+        <div class="wb-section-title"><span data-i18n="label.identity">认证身份</span><span class="wb-req">*</span></div>
+        <div id="wbRoleGrid" class="wb-role-grid"></div>
+    </div>
+
+    <div id="wbRosterPanel" class="wb-section wb-roster" style="display:none;">
+        <div class="wb-roster-head">
+            <b id="wbRosterTitle">花名册一键绑定</b>
+            <span id="wbRosterDesc">已在选课名单中？只需学号与姓名，免填学校学院年级专业。</span>
+        </div>
+        <div class="wb-row" id="rosterNoRow">
+            <label id="rosterNoLabel">学号<span class="wb-req">*</span></label>
+            <input id="rosterNo" maxlength="50" placeholder="与花名册一致">
+        </div>
+        <div class="wb-row">
+            <label>姓名<span class="wb-req">*</span></label>
+            <input id="rosterRealName" maxlength="50" placeholder="与花名册一致">
+        </div>
+        <button type="button" class="wb-submit wb-roster-bind" id="wbRosterBindBtn">绑定并进入</button>
+        <button type="button" class="wb-roster-switch" id="wbRosterFullBtn">不在名单？完善资料提交审核</button>
+    </div>
+
+    <div id="wbFormPanel" class="wb-section wb-form" style="display:none;">
+        <div id="generalFields" style="display:none;">
+            <div class="wb-row">
+                <label><span data-i18n="label.nickname">昵称</span><span class="wb-req">*</span></label>
+                <input id="editNickname" maxlength="50" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.gender">性别</span><span class="wb-req">*</span></label>
+                <select id="editGender">
+                    <option value="" data-i18n="ph.select">请选择</option>
+                    <option value="1" data-i18n="gender.male">男</option>
+                    <option value="2" data-i18n="gender.female">女</option>
+                </select>
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.age">年龄段</span><span class="wb-req">*</span></label>
+                <select id="editAge">
+                    <option value="" data-i18n="ph.select">请选择</option>
+                    <option value="UNDER_18" data-i18n="age.under18">18岁以下</option>
+                    <option value="AGE_18_29" data-i18n="age.18_29">18-29岁</option>
+                    <option value="AGE_30_39" data-i18n="age.30_39">30-39岁</option>
+                    <option value="AGE_40_49" data-i18n="age.40_49">40-49岁</option>
+                    <option value="AGE_50_59" data-i18n="age.50_59">50-59岁</option>
+                    <option value="AGE_60_PLUS" data-i18n="age.60plus">60岁及以上</option>
+                </select>
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.education">学历</span><span class="wb-req">*</span></label>
+                <input id="editEducation" maxlength="50" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.residence">常住地</span><span class="wb-req">*</span></label>
+                <input id="editResidence" maxlength="100" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+            <div class="wb-row wb-row--stack">
+                <label><span data-i18n="label.allergy">是否有过敏性疾病</span><span class="wb-req">*</span></label>
+                <select id="editAllergy">
+                    <option value="" data-i18n="ph.select">请选择</option>
+                    <option value="YES" data-i18n="allergy.yes">是</option>
+                    <option value="NO" data-i18n="allergy.no">否</option>
+                    <option value="UNKNOWN" data-i18n="allergy.unknown">不清楚</option>
+                </select>
+            </div>
+            <div class="wb-gv-qblock">
+                <div class="wb-gv-q" data-i18n="label.allergyInterest">您最想了解哪种过敏性疾病？（可多选）</div>
+                <div id="allergyInterestBox" class="wb-check-list"></div>
+            </div>
+        </div>
+        <div id="certFields">
+        <div class="wb-row">
+            <label><span data-i18n="label.name">姓名</span><span class="wb-req">*</span></label>
+            <input id="editRealName" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+        </div>
+        <div class="wb-row">
+            <label><span data-i18n="label.school">学校</span><span class="wb-req">*</span></label>
+            <input id="editSchool" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+        </div>
+        <div class="wb-row" id="studentCollegeRow">
+            <label><span data-i18n="label.college">学院</span><span class="wb-req">*</span></label>
+            <input id="editCollege" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+        </div>
+        <div id="studentFields">
+            <div class="wb-row">
+                <label><span data-i18n="label.grade">年级</span><span class="wb-req">*</span></label>
+                <input id="editGrade" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.major">专业</span><span class="wb-req">*</span></label>
+                <input id="editMajor" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+            <div class="wb-row">
+                <label><span data-i18n="label.studentNo">学号</span><span class="wb-req">*</span></label>
+                <input id="editStudentNo" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+        </div>
+        <div id="teacherFields" style="display:none;">
+            <div class="wb-row">
+                <label><span data-i18n="label.college">学院</span><span class="wb-req">*</span></label>
+                <select id="editTeacherCollege" onchange="window.wbSyncTeacherCollege && window.wbSyncTeacherCollege()">
+                    <option value="" data-i18n="ph.select">请选择</option>
+                    <option value="HOSPITAL" data-i18n="college.sysu3">附属第三医院</option>
+                    <option value="OTHER" data-i18n="college.other">其他</option>
+                </select>
+            </div>
+            <div class="wb-row" id="teacherCollegeCustomRow" style="display:none;">
+                <label class="wb-label-wide"><span data-i18n="label.collegeName">请填写学院名称：</span><span class="wb-req">*</span></label>
+                <input id="editTeacherCollegeCustom" maxlength="100">
+            </div>
+            <div class="wb-row" id="teacherNoRow">
+                <label><span data-i18n="label.staffNo">工号</span><span class="wb-req" id="teacherNoStar">*</span></label>
+                <input id="editTeacherNo" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+            </div>
+        </div>
+        </div>
+        <div class="wb-row">
+            <label data-i18n="label.phone">手机号</label>
+            <input id="bindPhoneInput" type="tel" maxlength="11" data-i18n-attr="placeholder:ph.phoneOptShort" placeholder="选填11位手机号" inputmode="numeric">
+        </div>
+        <div class="wb-row">
+            <label data-i18n="label.email">邮箱</label>
+            <input id="editEmail" data-i18n-attr="placeholder:ph.optional" placeholder="可选">
+        </div>
+    </div>
+
+    <div id="wbClosedPanel" class="wb-closed-card" style="display:none;">
+        <svg class="wb-closed-ico" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="16" y="12" width="32" height="42" rx="4" stroke="currentColor" stroke-width="3"/>
+            <circle cx="32" cy="34" r="10" stroke="currentColor" stroke-width="3"/>
+            <path d="M26 28l12 12M38 28L26 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="wb-closed-title" data-i18n="onboard.closed.title">该身份本期暂未开通</div>
+        <div class="wb-closed-desc" data-i18n="onboard.closed.desc">请选择非医学专业学生等已开放身份完成认证。</div>
+    </div>
+
+    <div id="wbHint" class="wb-hint-err"></div>
+    <button type="button" class="wb-submit" id="wbSubmitBtn" disabled data-i18n="btn.selectIdentity">请选择认证身份</button>
+    <button type="button" class="wb-roster-switch wb-roster-back" id="wbRosterBackBtn" style="display:none;">返回名单一键绑定</button>
+    
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+</div>
+<script src="/static/hoshealth/js/workbench/workbench-onboard.js?v=20261104a"></script>
+<script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

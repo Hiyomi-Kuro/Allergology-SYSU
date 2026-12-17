@@ -1,0 +1,24 @@
+{
+  "msg": "操作成功",
+  "code": 0,
+  "data": [
+    {
+      "createBy": "admin",
+      "createTime": "2026-10-09 21:15:00",
+      "updateBy": "",
+      "updateTime": null,
+      "remark": null,
+      "bannerId": 36,
+      "lang": "zh-CN",
+      "bannerName": "banner_house",
+      "imageUrl": "/hoshealth/images/banner/2026/10/09/894e286542414aaaaca0b61b38021a0f.jpg",
+      "sysFileId": null,
+      "linkUrl": "",
+      "linkType": "",
+      "linkId": null,
+      "sortOrder": 0,
+      "status": "0",
+      "delFlag": "0"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>登录 - 中山大学变态反应学虚拟教研室平台</title>
+    <meta name="description" content="中山大学变态反应学虚拟教研室平台管理后台">
+    <link href="/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/css/font-awesome.min.css" rel="stylesheet"/>
+    <link href="/css/style.min.css" rel="stylesheet"/>
+    <link href="/css/login.min.css?v=20260525" rel="stylesheet"/>
+    <link href="/ruoyi/css/ry-ui.css?v=4.8.2" rel="stylesheet"/>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="shortcut icon" href="favicon.ico"/>
+    <style type="text/css">label.error { position: inherit; }</style>
+    <script>
+        if (window.top !== window.self) {
+            alert('未登录或登录超时。请重新登录');
+            window.top.location = window.location;
+        }
+    </script>
+</head>
+<body class="signin sysu-login">
+    <div class="sysu-login-bg" aria-hidden="true"></div>
+    <div class="sysu-login-wrap">
+        <div class="sysu-login-card">
+            <header class="sysu-login-header">
+                <img class="sysu-login-logo"
+                     src="/img/logo_sysu.png"
+                     alt="中山大学">
+                <h1 class="sysu-login-title">中山大学变态反应学教研室</h1>
+                <p class="sysu-login-subtitle">教研室平台 · 管理后台</p>
+            </header>
+
+            <form id="signupForm" class="sysu-login-form" autocomplete="off">
+                <h2 class="sysu-form-heading">账号登录</h2>
+
+                <div class="sysu-field">
+                    <label class="sysu-field-label" for="username"><i class="fa fa-user"></i> 用户名</label>
+                    <input type="text" id="username" name="username" class="form-control uname"
+                           placeholder="请输入用户名" value=""/>
+                </div>
+
+                <div class="sysu-field">
+                    <label class="sysu-field-label" for="password"><i class="fa fa-lock"></i> 密码</label>
+                    <input type="password" id="password" name="password" class="form-control pword"
+                           placeholder="请输入密码" value=""/>
+                    <p class="help-block" style="margin:6px 0 0;font-size:12px;color:#8a94a6;line-height:1.5;">
+                        密码不少于12位（推荐16位以上）；须包含大小写字母、数字、特殊符号中至少三类；禁止弱口令、连续字符、键盘序列。若当前密码不符合要求，登录后请立即修改。
+                    </p>
+                </div>
+
+                <div class="sysu-captcha-row">
+                    <div class="sysu-field sysu-field-captcha">
+                        <label class="sysu-field-label" for="validateCode"><i class="fa fa-shield"></i> 验证码</label>
+                        <input type="text" id="validateCode" name="validateCode" class="form-control code"
+                               placeholder="验证码" maxlength="5"/>
+                    </div>
+                    <div class="sysu-captcha-img">
+                        <a href="javascript:void(0);" title="点击更换验证码">
+                            <img src="/captcha/captchaImage?type=math" class="imgcode" alt="验证码"/>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="checkbox-custom sysu-remember">
+                    <input type="checkbox" id="rememberme" name="rememberme">
+                    <label for="rememberme">记住我</label>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-block sysu-login-btn" id="btnSubmit"
+                        data-loading="正在验证登录，请稍候...">登 录</button>
+
+                
+            </form>
+        </div>
+
+        <footer class="sysu-login-footer">
+            Copyright © 2026 北京君云时代
+        </footer>
+    </div>
+
+<script> var ctx = "\/"; var captchaType = "math"; var captchaEnabled = true;</script>
+<!--[if lte IE 8]><script>window.location.href=ctx+'html/ie.html';</script><![endif]-->
+<script src="/js/jquery.min.js"></script>
+<script src="/ajax/libs/validate/jquery.validate.min.js"></script>
+<script src="/ajax/libs/layer/layer.min.js"></script>
+<script src="/ajax/libs/blockUI/jquery.blockUI.js"></script>
+<script src="/ruoyi/js/ry-ui.js?v=4.8.4"></script>
+<script src="/ruoyi/login.js?v=4.8.3"></script>
+</body>
+</html>

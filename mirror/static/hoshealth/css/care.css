@@ -1,0 +1,131 @@
+.care-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(120% 70% at 50% -10%, rgba(246, 176, 122, .22) 0%, rgba(246, 176, 122, 0) 55%),
+        radial-gradient(90% 50% at 100% 40%, rgba(22, 53, 42, .08) 0%, rgba(22, 53, 42, 0) 60%),
+        linear-gradient(180deg, #f7f4f0 0%, #f1f5f2 42%, #eef3f0 100%);
+}
+
+.care-page .index_top {
+    position: relative;
+    background: rgba(255, 255, 255, .86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.care-body {
+    padding: .24rem .28rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+}
+
+.care-card {
+    position: relative;
+    display: block;
+    margin: 0 0 .24rem;
+    border-radius: .2rem;
+    background: #fff;
+    box-shadow: 0 .04rem .16rem rgba(15, 23, 42, .06);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.care-card-title {
+    display: block;
+    font-size: .3rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+}
+
+.care-card-desc {
+    display: block;
+    margin-top: .08rem;
+    font-size: .22rem;
+    color: #6b7280;
+    line-height: 1.45;
+}
+
+.care-card--yuexinqin,
+.care-card--kugou {
+    aspect-ratio: 812 / 362;
+    min-height: 0;
+    padding: 0;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.care-card--yuexinqin {
+    background-color: #f6b07a;
+    background-image: url('/static/hoshealth/images/care-yuexinqin-banner.png');
+    background-size: cover;
+    box-shadow: 0 .06rem .2rem rgba(180, 90, 40, .18);
+}
+
+.care-yuexinqin-hit {
+    position: absolute;
+    inset: 0;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    z-index: 1;
+}
+
+.care-card--kugou {
+    /* cover：保持原图比例铺满，避免文字被拉伸压扁 */
+    background-color: #1a2f24;
+    background-image: url('/static/hoshealth/images/care-kugou-banner.png?v=20261109g');
+    background-size: cover;
+    box-shadow: 0 .08rem .24rem rgba(15, 40, 30, .18);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.care-card--kugou:active {
+    transform: scale(.985);
+    box-shadow: 0 .04rem .14rem rgba(15, 40, 30, .16);
+}
+
+#careYueXinQinCard.hos-nav-weapp-slot {
+    position: relative;
+    display: block;
+}
+
+#careYueXinQinCard wx-open-launch-weapp.hos-nav-weapp-launch,
+#careYueXinQinCard .hos-nav-weapp-launch {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 2;
+    display: none;
+    border-radius: .2rem;
+    overflow: hidden;
+}
+
+#careYueXinQinCard .hos-nav-weapp-launch.is-visible {
+    display: block;
+}
+
+.hos-wechat-env #careYueXinQinCard .hos-nav-weapp-launch {
+    display: block !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.hos-wechat-env #careYueXinQinCard .hos-nav-weapp-launch.is-visible {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#careYueXinQinCard .hos-nav-weapp-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    opacity: 0;
+    border-radius: .2rem;
+}
+
+#careYueXinQinCard .hos-nav-weapp-fallback.is-visible {
+    display: block;
+}

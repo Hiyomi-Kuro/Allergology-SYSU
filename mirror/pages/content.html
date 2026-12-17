@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/js/pdf/css/pdfh5.css"><link rel="stylesheet" href="/static/hoshealth/css/my-center.css?v=20260905"><link rel="stylesheet" href="/static/hoshealth/css/hos-pdf-preview.css?v=20261108a">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        <script src="/static/hoshealth/js/pdf/pdf.js?v=20261108a" type="text/javascript" charset="utf-8"></script><script src="/static/hoshealth/js/pdf/pdf.worker.js?v=20261108a" type="text/javascript" charset="utf-8"></script><script src="/static/hoshealth/js/pdf/pdfh5.js?v=20261108a" type="text/javascript" charset="utf-8"></script><script src="/static/hoshealth/js/common/hos-pdf-preview.js?v=20261108a"></script>
+    
+    <style>
+        .teaching_plan_detail {
+            background: #f6f8fb;
+            padding: .24rem;
+        }
+        .detail-card {
+            background: #fff;
+            border-radius: .2rem;
+            box-shadow: 0 .08rem .24rem rgba(22, 29, 37, .08);
+            margin-bottom: .2rem;
+            padding: .28rem;
+        }
+        .detail-title {
+            font-size: .42rem;
+            line-height: 1.35;
+            color: #1f2d3d;
+            font-weight: 700;
+            margin-bottom: .16rem;
+            word-break: break-word;
+        }
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .16rem .24rem;
+            color: #8a94a6;
+            font-size: .26rem;
+            line-height: 1.4;
+        }
+        .summary-text {
+            font-size: .3rem;
+            color: #3a4556;
+            line-height: 1.7;
+            word-break: break-word;
+        }
+        .summary-text.is-collapsed {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+            overflow: hidden;
+        }
+        .summary-toggle {
+            margin-top: .14rem;
+            color: #1677ff;
+            font-size: .26rem;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .media-video {
+            width: 100%;
+            border-radius: .16rem;
+            background: #000;
+            max-height: 5rem;
+        }
+        .media-pdf {
+            width: 100%;
+            min-height: 5.8rem;
+            border: 1px solid #e6ebf2;
+            border-radius: .14rem;
+        }
+        .external-card {
+            border: 1px solid #e6ebf2;
+            border-radius: .14rem;
+            padding: .22rem;
+            background: #fbfdff;
+        }
+        .external-url {
+            color: #1677ff;
+            font-size: .26rem;
+            line-height: 1.5;
+            word-break: break-all;
+            margin-bottom: .12rem;
+        }
+        .external-btn {
+            display: inline-block;
+            padding: .14rem .24rem;
+            border-radius: .12rem;
+            background: #1677ff;
+            color: #fff;
+            font-size: .26rem;
+        }
+        /* 科普本站图文正文 */
+        .science-article {
+            font-size: .3rem;
+            color: #2c3544;
+            line-height: 1.85;
+            word-break: break-word;
+        }
+        .science-article img {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: .2rem auto;
+            border-radius: .1rem;
+        }
+        .science-article p {
+            margin: 0 0 .18rem;
+        }
+        .science-article section {
+            margin: 0;
+        }
+        .science-badge {
+            display: inline-block;
+            font-size: .22rem;
+            line-height: 1;
+            padding: .08rem .12rem;
+            border-radius: .08rem;
+            background: #eef5ff;
+            color: #1677ff;
+            margin-left: .1rem;
+            vertical-align: middle;
+        }
+        .extended-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .14rem;
+        }
+        .extended-link {
+            display: inline-block;
+            padding: .12rem .2rem;
+            border-radius: .12rem;
+            font-size: .25rem;
+            border: 1px solid #d9e2ef;
+            color: #2563eb;
+            background: #f8fbff;
+        }
+        .swiper-box{
+            overflow: hidden;
+            border-radius: .16rem;
+        }
+        .swiper {
+            width: 100%;
+            height: 3rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+        }
+        .gallery-top {
+            height: 4.72rem;
+            width: 100%;
+            position: relative;
+        }
+        .gallery_bottom{
+            display: flex;
+            padding: .08rem 0;
+        }
+        .gallery-thumbs {
+            height: .8rem;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .gallery-thumbs .swiper-slide {
+            height: 100%;
+            opacity: 0.2;
+            background-size: cover;
+        }
+        .gallery-thumbs .swiper-slide-thumb-active {
+            opacity: 1;
+        }
+        .imgShowWin {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            display: none;
+        }
+        .imgShowList {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .imgShowListCont {
+            width: 100%;
+            height: 100%;
+        }
+        .imgShowListCont .swiper-slide {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .imgShowListCont .swiper-slide img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .swiper-sreen {
+            position: absolute;
+            bottom: .2rem;
+            right: .2rem;
+            width: .6rem;
+            height: .6rem;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .swiper-sreen img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 评论区：页面内样式，保证层级与横向布局生效 */
+        .comment-section .comment-list {
+            display: block;
+        }
+        .comment-section .comment-block--root {
+            padding: .28rem 0;
+            border-bottom: .02rem solid #f0f0f0;
+        }
+        .comment-section .comment-block--root:last-child {
+            border-bottom: none;
+        }
+        .comment-section .comment-block--reply {
+            padding: .18rem 0;
+        }
+        .comment-section .comment-row {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: .2rem;
+        }
+        .comment-section .comment-avatar {
+            width: .72rem;
+            height: .72rem;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #eee;
+        }
+        .comment-section .comment-block--reply .comment-avatar {
+            width: .56rem;
+            height: .56rem;
+        }
+        .comment-section .comment-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-section .comment-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .06rem .1rem;
+            margin-bottom: .1rem;
+            line-height: 1.35;
+        }
+        .comment-section .comment-nick {
+            font-size: .26rem;
+            font-weight: 600;
+            color: #111;
+        }
+        .comment-section .comment-meta-sep {
+            color: #c4c4c4;
+            font-size: .22rem;
+        }
+        .comment-section .comment-time {
+            font-size: .22rem;
+            color: #999;
+        }
+        .comment-section .comment-badge-author {
+            display: inline-block;
+            font-size: .18rem;
+            line-height: 1.2;
+            padding: .02rem .08rem;
+            border-radius: .06rem;
+            color: #fff;
+            background: #07c160;
+            font-weight: 500;
+        }
+        .comment-section .comment-actions {
+            margin-left: auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .2rem;
+        }
+        .comment-section .comment-action-link {
+            border: none;
+            background: transparent;
+            color: #888;
+            font-size: .24rem;
+            padding: 0;
+            line-height: 1.2;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .comment-section .comment-action-link.comment-action-danger {
+            color: #e5484d;
+        }
+        .comment-section .comment-text {
+            font-size: .28rem;
+            line-height: 1.55;
+            color: #111;
+            word-break: break-word;
+        }
+        .comment-section .comment-text.is-hidden-text {
+            color: #999;
+        }
+        .comment-section .comment-replies-hint {
+            margin: .12rem 0 .06rem .92rem;
+            font-size: .24rem;
+            color: #576b95;
+            line-height: 1.3;
+        }
+        .comment-section-title {
+            font-size: .32rem;
+            font-weight: 600;
+            color: #111;
+            padding: .28rem 0 .2rem;
+        }
+        .comment-section-count {
+            color: #999;
+            font-weight: 500;
+        }
+        .comment-section .comment-subthread {
+            margin-top: .08rem;
+            margin-left: .92rem;
+        }
+        .comment-section .comment-block--reply .comment-subthread {
+            margin-left: .76rem;
+        }
+        .comment-section .comment-compose-row {
+            display: flex;
+            align-items: flex-end;
+            gap: .16rem;
+        }
+        .comment-section .comment-compose-input {
+            flex: 1;
+            min-height: .72rem;
+            border: none;
+            border-radius: .36rem;
+            background: #f4f4f4;
+            padding: .18rem .28rem;
+            font-size: .26rem;
+            line-height: 1.5;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .comment-section .comment-compose-send {
+            flex-shrink: 0;
+            border: none;
+            background: transparent;
+            color: #0e8f53;
+            font-size: .28rem;
+            padding: .12rem .06rem;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .comment-section .comment-compose-send:disabled {
+            color: #ccc;
+        }
+        .comment-section .inline-reply-box {
+            margin-top: .12rem;
+        }
+        .comment-section .inline-reply-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: .22rem;
+            color: #888;
+            margin-bottom: .08rem;
+        }
+        .comment-section .reply-cancel-btn {
+            border: none;
+            background: transparent;
+            color: #0e8f53;
+            font-size: .22rem;
+            padding: 0;
+        }
+        .comment-section .comment-badge-pinned {
+            display: inline-block;
+            font-size: .18rem;
+            line-height: 1.2;
+            padding: .02rem .08rem;
+            border-radius: .06rem;
+            color: #07c160;
+            background: rgba(7, 193, 96, 0.12);
+            font-weight: 500;
+        }
+        .comment-section .comment-foot {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: .1rem;
+        }
+        .comment-section .comment-like-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .06rem;
+            border: none;
+            background: transparent;
+            color: #999;
+            font-size: .24rem;
+            padding: 0;
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .comment-section .comment-like-btn.is-liked {
+            color: #e5484d;
+        }
+        .comment-section .comment-like-btn.is-pending {
+            cursor: wait;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+        .comment-section .comment-like-btn--readonly {
+            cursor: default;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .comment-section .comment-like-count {
+            min-width: .2rem;
+            text-align: right;
+            line-height: 1;
+        }
+        .comment-section .comment-like-icon .stat-icon {
+            width: .32rem;
+            height: .32rem;
+        }
+        .content-detail-top {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .15rem .28rem;
+            background: #ffffff;
+            border-bottom: .02rem solid rgba(2, 72, 36, 0.1);
+        }
+        .content-detail-back {
+            min-width: .9rem;
+            min-height: .72rem;
+            display: inline-flex;
+            align-items: center;
+            font-size: .28rem;
+            color: #014A24;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .content-detail-bar-title {
+            flex: 1;
+            text-align: center;
+            font-size: .32rem;
+            font-weight: 600;
+            color: #014A24;
+            line-height: 1.2;
+        }
+        .content-detail-top-spacer {
+            min-width: .9rem;
+        }
+        .hos-mindmap-block {
+            margin-top: .28rem;
+            padding-top: .24rem;
+            border-top: .02rem solid rgba(2, 72, 36, 0.08);
+        }
+        .hos-mindmap-title {
+            margin: 0 0 .16rem;
+            font-size: .3rem;
+            font-weight: 600;
+            color: #014A24;
+            letter-spacing: .02em;
+        }
+        .hos-mindmap-frame {
+            position: relative;
+            border-radius: .16rem;
+            overflow: hidden;
+            background: linear-gradient(165deg, #f7faf8 0%, #eef5f0 55%, #f5f7f6 100%);
+            border: .02rem solid rgba(1, 74, 36, 0.1);
+            box-shadow: 0 .06rem .18rem rgba(1, 74, 36, 0.06);
+        }
+        .hos-mindmap-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            vertical-align: top;
+            cursor: zoom-in;
+        }
+        .hos-mindmap-hint {
+            margin: .12rem 0 0;
+            font-size: .22rem;
+            color: #6a7b72;
+            text-align: center;
+        }
+        /* 思维导图专用全屏：支持双指缩放 / 拖动 */
+        .hos-mm-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            background: rgba(0, 0, 0, 0.94);
+            display: none;
+            flex-direction: column;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .hos-mm-viewer.is-open {
+            display: flex;
+        }
+        .hos-mm-viewer-bar {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .2rem .28rem;
+            color: #fff;
+            font-size: .28rem;
+            background: rgba(0, 0, 0, 0.35);
+        }
+        .hos-mm-viewer-close {
+            border: 0;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: .08rem;
+            padding: .1rem .22rem;
+            font-size: .26rem;
+            line-height: 1.2;
+        }
+        .hos-mm-viewer-stage {
+            flex: 1 1 auto;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .hos-mm-viewer-img {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            max-width: none;
+            transform-origin: center center;
+            will-change: transform;
+            pointer-events: none;
+        }
+        .hos-mm-viewer-tip {
+            flex: 0 0 auto;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: .22rem;
+            padding: .16rem .2rem .28rem;
+        }
+    </style>
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        <div class="page_title" style="display:none;"></div>
+        <div class="content-detail-top">
+            <a href="javascript:void(0);" class="content-detail-back" id="contentDetailBack" aria-label="返回" data-i18n="btn.back" data-i18n-attr="aria-label:btn.back">‹ 返回</a>
+            <div class="content-detail-bar-title" id="contentDetailBarTitle">内容详情</div>
+            
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+        </div>
+        <div class="teaching_plan_detail" id="contentContainer">
+            <!-- 内容将通过JS动态加载 -->
+        </div>
+        
+        <!-- 图片全屏查看（图集：左右滑动，无捏合缩放） -->
+        <div class="imgShowWin" onclick="showClose();">
+            <div class="imgShowList">
+                <div class="swiper-container imgShowListCont">
+                    <div class="swiper-wrapper" id="imgShowWrapper">
+                        <!-- 图片将通过JS动态加载 -->
+                    </div>
+                    <div class="swiper-pagination imgShowListPagination"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 思维导图全屏：双指缩放 + 拖动 -->
+        <div id="hosMmViewer" class="hos-mm-viewer" aria-hidden="true">
+            <div class="hos-mm-viewer-bar">
+                <span data-i18n="detail.mindmap">思维导图</span>
+                <button type="button" class="hos-mm-viewer-close" id="hosMmViewerClose" data-i18n="btn.close">关闭</button>
+            </div>
+            <div class="hos-mm-viewer-stage" id="hosMmViewerStage">
+                <img class="hos-mm-viewer-img" id="hosMmViewerImg" alt="思维导图" draggable="false">
+            </div>
+            <div class="hos-mm-viewer-tip" data-i18n="detail.mindmapZoomTip">双指捏合放大，单指拖动查看</div>
+        </div>
+
+        <!-- 底部固定导航栏 -->
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+    <div id="courseEvalMask" class="course-eval-mask" aria-hidden="true">
+        <div class="course-eval-sheet">
+            <div class="course-eval-title" data-i18n="eval.title">课程评价</div>
+            <div class="course-eval-sub" data-i18n="eval.sub">本课已学完，请给出综合评价</div>
+            <div class="course-eval-score-row">
+                <label data-i18n="eval.scoreLabel">综合评分 0–10 分，10分为满分</label>
+                <div class="course-eval-score-ctrl">
+                    <input id="courseEvalScore" type="range" min="0" max="10" step="1" value="8">
+                    <span class="course-eval-score-num" id="courseEvalScoreNum">8</span>
+                </div>
+            </div>
+            <textarea id="courseEvalComment" maxlength="200" data-i18n-attr="placeholder:eval.placeholder" placeholder="选填，写下对本课的感受与建议（不超过200字）"></textarea>
+            <div class="course-eval-error" id="courseEvalError" hidden></div>
+            <div class="course-eval-actions">
+                <button type="button" class="course-eval-later" id="courseEvalLater" data-i18n="eval.btn.later">稍后再说</button>
+                <button type="button" class="course-eval-submit" id="courseEvalSubmit" data-i18n="eval.btn.submit">提交评价</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function i18n(key, fallback, params) {
+            return (window.HosI18n ? HosI18n.t(key, params) : fallback);
+        }
+        // 获取内容ID
+        const pathParts = window.location.pathname.split('/');
+        const contentId = pathParts[pathParts.length - 1];
+        
+        let galleryTop = null;
+        let galleryThumbs = null;
+        let imgShowSwiper = null;
+        let currentContent = null;
+        var canReact = false;
+        var canComment = false;
+        let isLiked = false;
+        let isFavorited = false;
+        let currentReplyParentId = 0;
+        let currentReplyNickname = '';
+        const commentLikePending = {};
+
+        function detailBarTitle(businessType) {
+            var bt = String(businessType || '').toUpperCase();
+            if (bt === 'VIDEO' || bt === 'VIDEO_LIBRARY') {
+                return i18n('page.detail.video', '视频详情');
+            }
+            if (bt === 'CASE') {
+                return i18n('page.detail.case', '案例详情');
+            }
+            if (bt === 'SCIENCE') {
+                return i18n('page.detail.science', '科普详情');
+            }
+            if (bt === 'SCHEDULE') {
+                return i18n('page.detail.schedule', '课表详情');
+            }
+            if (bt === 'LESSON') {
+                return i18n('page.detail.lesson', '教案详情');
+            }
+            return i18n('page.detail.content', '内容详情');
+        }
+
+        function detailBackFallback(businessType) {
+            var t = String(businessType || '').toUpperCase();
+            if (t === 'VIDEO' || t === 'VIDEO_LIBRARY') {
+                return '/hoshealth/category?categoryCode=VIDEO_LIBRARY';
+            }
+            if (t === 'CASE') {
+                return '/hoshealth/category?categoryCode=CASE';
+            }
+            if (t === 'SCIENCE') {
+                return '/hoshealth/category?categoryCode=SCIENCE';
+            }
+            if (t === 'SCHEDULE') {
+                return '/hoshealth/category?categoryCode=SCHEDULE';
+            }
+            if (t === 'LESSON') {
+                return '/hoshealth/category?categoryCode=LESSON';
+            }
+            return '/hoshealth';
+        }
+
+        function applyDetailTopBar(businessType) {
+            var el = document.getElementById('contentDetailBarTitle');
+            if (el) {
+                el.textContent = detailBarTitle(businessType);
+            }
+        }
+
+        function goContentDetailBack() {
+            var bt = currentContent && currentContent.businessType;
+            var fallback = detailBackFallback(bt);
+            var ref = document.referrer || '';
+            if (ref && ref.indexOf(location.origin) === 0) {
+                try {
+                    var refUrl = new URL(ref);
+                    if ((refUrl.pathname + refUrl.search) !== (location.pathname + location.search)) {
+                        history.back();
+                        return;
+                    }
+                } catch (e) {
+                    history.back();
+                    return;
+                }
+            }
+            location.href = fallback;
+        }
+
+        var backBtn = document.getElementById('contentDetailBack');
+        if (backBtn) {
+            backBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                goContentDetailBack();
+            });
+        }
+        
+        // 加载内容详情
+        loadContentDetail();
+        
+        function applyCapability(profile) {
+            canReact = false;
+            canComment = false;
+            if (!profile || !profile.identityType || profile.identityType === 'VISITOR') {
+                return;
+            }
+            canReact = true;
+            if (profile.identityType === 'GENERAL_VISITOR' || profile.learnerRole === 'GENERAL_VISITOR') {
+                canComment = true;
+                return;
+            }
+            canComment = profile.identityAuditStatus === 'APPROVED'
+                && (profile.identityType === 'STUDENT' || profile.identityType === 'TEACHER' || profile.identityType === 'ADMIN');
+        }
+
+        function loadViewerProfile() {
+            if (!window.HosAuth || !window.HosAuth.resolveHosToken()) {
+                return Promise.resolve(null);
+            }
+            return fetch('/api/hoshealth/user/profile', {
+                headers: window.HosAuth.getAuthHeaders()
+            }).then(function (response) { return response.json(); })
+                .then(function (data) { return data && data.code === 0 ? data.data : null; })
+                .catch(function () { return null; });
+        }
+
+        function loadContentDetail() {
+            var req = (window.HosRequest && typeof HosRequest.requestWithAuth === 'function')
+                ? HosRequest.requestWithAuth('/api/hoshealth/content/' + contentId)
+                : fetch('/api/hoshealth/content/' + contentId, {
+                    headers: window.HosAuth ? window.HosAuth.getAuthHeaders() : {}
+                }).then(function (response) { return response.json(); });
+            Promise.all([req, loadViewerProfile()]).then(function (pair) {
+                    applyCapability(pair[1]);
+                    var data = pair[0];
+                    if (data.code === 0 && data.data) {
+                        currentContent = data.data;
+                        renderContent(currentContent);
+                        loadInteractionStatus();
+                        loadCommentList();
+                    } else {
+                        document.getElementById('contentContainer').innerHTML = 
+                            '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.contentMissing', '内容不存在') + '</div>';
+                    }
+                }).catch(error => {
+                    console.error('加载失败:', error);
+                    document.getElementById('contentContainer').innerHTML = 
+                        '<div style="text-align:center;padding:50px;color:#999;">加载失败，请重试</div>';
+                });
+        }
+        
+        function renderContent(content) {
+            const contentType = content.businessType || '';
+            applyDetailTopBar(contentType);
+            const assets = Array.isArray(content.assets) ? content.assets : [];
+            const galleryImages = assets
+                .filter(a => a && a.assetRole === 'GALLERY' && a.assetType === 'IMAGE' && a.url)
+                .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+                .map(a => a.url);
+            const primaryAsset = assets.find(a => a && a.assetRole === 'PRIMARY' && a.url);
+            const downloadAssets = assets.filter(a => a && a.assetRole === 'DOWNLOAD' && a.url)
+                .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+            const attachmentAssets = assets.filter(a => a && a.assetRole === 'ATTACHMENT' && a.url)
+                .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+            const scienceMode = resolveScienceMode(content);
+
+            var html = '';
+            html += renderHeaderBlock(content);
+            if (contentType === 'SCIENCE' && scienceMode === 'RICHTEXT') {
+                // 图文：正文作为主内容，不再折叠摘要
+                html += renderScienceArticleBlock(content);
+            } else if (contentType === 'CASE') {
+                html += renderMainMediaBlock(content, contentType, primaryAsset, galleryImages, attachmentAssets);
+                html += renderSummaryBlock(content);
+            } else {
+                html += renderSummaryBlock(content);
+                html += renderMainMediaBlock(content, contentType, primaryAsset, galleryImages, attachmentAssets);
+            }
+            html += renderExtendedBlock(contentType, downloadAssets, attachmentAssets, galleryImages);
+            // 互动条固定在评论上方
+            html += renderActionBlock(content);
+            html += renderCommentSection();
+            document.getElementById('contentContainer').innerHTML = html;
+            bindCommentInputState();
+
+            bindSummaryToggle();
+            initMediaWidgets(contentType, primaryAsset, galleryImages, content);
+        }
+
+        function resolveScienceMode(content) {
+            try {
+                var raw = content && content.extendData;
+                var map = typeof raw === 'string' ? JSON.parse(raw || '{}') : (raw || {});
+                var m = String((map && map.science_mode) || '').toUpperCase();
+                if (m === 'RICHTEXT' || m === 'VIDEO' || m === 'URL') {
+                    return m;
+                }
+            } catch (e) { /* ignore */ }
+            // 无扩展字段时：有正文无外链 → 图文
+            var desc = (content && content.contentDesc) || '';
+            var hasPrimaryUrl = Array.isArray(content.assets) && content.assets.some(function (a) {
+                return a && a.assetRole === 'PRIMARY' && a.assetType === 'URL' && a.url;
+            });
+            if (desc && !isBlankHtml(desc) && !hasPrimaryUrl) {
+                return 'RICHTEXT';
+            }
+            return 'URL';
+        }
+
+        function renderScienceArticleBlock(content) {
+            const desc = content.contentDesc || '';
+            if (!desc || isBlankHtml(desc)) {
+                return '';
+            }
+            return `
+                <section class="detail-card">
+                    <article class="science-article">${desc}</article>
+                </section>
+            `;
+        }
+
+        function formatDetailMeta(content) {
+            var parts = [];
+            var author = (content.author || '').trim();
+            var unit = (content.authorUnit || '').trim();
+            if (author || unit) {
+                var who = unit && author ? (unit + ' · ' + author) : (unit || author);
+                parts.push('<span>' + escapeHtml(who) + '</span>');
+            }
+            var dateStr = formatDate(content.createTime);
+            if (dateStr) {
+                parts.push('<span>' + escapeHtml(dateStr) + '</span>');
+            }
+            return parts.join('');
+        }
+
+        function renderHeaderBlock(content) {
+            var metaHtml = formatDetailMeta(content);
+            return `
+                <section class="detail-card">
+                    <h1 class="detail-title">${escapeHtml(content.title || '-')}</h1>
+                    ${metaHtml ? '<div class="detail-meta">' + metaHtml + '</div>' : ''}
+                </section>
+            `;
+        }
+
+        function renderActionBlock(content) {
+            return `
+                <section class="detail-card">
+                    ${renderInteractionStats(content)}
+                </section>
+            `;
+        }
+
+        function renderSummaryBlock(content) {
+            const desc = content.contentDesc || '';
+            if (!desc || isBlankHtml(desc)) {
+                return '';
+            }
+            return `
+                <section class="detail-card">
+                    <div id="summaryText" class="summary-text is-collapsed">${desc}</div>
+                    <button id="summaryToggle" class="summary-toggle" type="button">${i18n('btn.expand', '展开全文')}</button>
+                </section>
+            `;
+        }
+
+        function firstCasePdfUrl(attachmentAssets) {
+            var list = attachmentAssets || [];
+            for (var i = 0; i < list.length; i++) {
+                var item = list[i];
+                if (item && item.assetType === 'PDF' && item.url) {
+                    return item.url;
+                }
+            }
+            return '';
+        }
+
+        function renderMainMediaBlock(content, contentType, primaryAsset, galleryImages, attachmentAssets) {
+            var body = '';
+            if (contentType === 'VIDEO' && primaryAsset && primaryAsset.assetType === 'VIDEO') {
+                body = renderVideo(content, primaryAsset.url);
+                body += renderMindmapBlock(content);
+            } else if (contentType === 'LESSON' && primaryAsset && isDocAsset(primaryAsset.assetType)) {
+                body = renderLessonPDF(content, primaryAsset.url);
+            } else if (contentType === 'CASE') {
+                body = renderCaseContent(content, {
+                    images: galleryImages,
+                    pdfUrl: firstCasePdfUrl(attachmentAssets)
+                });
+            } else if (contentType === 'IMAGE' && galleryImages.length > 0) {
+                body = renderImageGallery(content, galleryImages);
+            } else if (contentType === 'SCHEDULE') {
+                if (galleryImages.length > 0) {
+                    body = renderImageGallery(content, galleryImages);
+                }
+            } else if (contentType === 'SCIENCE' && primaryAsset && primaryAsset.assetType === 'URL') {
+                body = `
+                    <div class="external-card">
+                        <div class="external-url">${escapeHtml(primaryAsset.url)}</div>
+                        <a class="external-btn" href="${primaryAsset.url}" target="_blank">${i18n('btn.openSource', '打开来源链接')}</a>
+                    </div>
+                `;
+            } else if (contentType === 'SCIENCE' && primaryAsset && primaryAsset.assetType === 'VIDEO') {
+                body = renderVideo(content, primaryAsset.url);
+            } else if (contentType === 'SCIENCE') {
+                // 图文已在 renderScienceArticleBlock 渲染；此处无主资源则跳过
+                body = '';
+            } else {
+                body = renderDefault(content);
+            }
+            if (!body) {
+                return '';
+            }
+            return `
+                <section class="detail-card">
+                    ${body}
+                </section>
+            `;
+        }
+
+        function renderMindmapBlock(content) {
+            var url = content && content.mindmapImage ? String(content.mindmapImage).trim() : '';
+            if (!url) {
+                return '';
+            }
+            var title = i18n('detail.mindmap', '思维导图');
+            var hint = i18n('detail.mindmapTap', '点击全屏，可双指放大');
+            return `
+                <div class="hos-mindmap-block">
+                    <h3 class="hos-mindmap-title">${escapeHtml(title)}</h3>
+                    <div class="hos-mindmap-frame">
+                        <img src="${escapeHtml(url)}" alt="${escapeHtml(title)}" onclick="showMindmapFullscreen(this.src)">
+                    </div>
+                    <p class="hos-mindmap-hint">${escapeHtml(hint)}</p>
+                </div>
+            `;
+        }
+
+        /**
+         * 思维导图全屏预览（独立于图集 Swiper）：支持双指缩放、单指拖动、双击切换缩放。
+         * 图集全屏仅用于多图左右滑动，本身不支持捏合放大。
+         */
+        var hosMmViewerState = null;
+
+        function showMindmapFullscreen(src) {
+            if (!src) { return; }
+            var root = document.getElementById('hosMmViewer');
+            var stage = document.getElementById('hosMmViewerStage');
+            var img = document.getElementById('hosMmViewerImg');
+            var closeBtn = document.getElementById('hosMmViewerClose');
+            if (!root || !stage || !img) {
+                window.open(src, '_blank');
+                return;
+            }
+            img.onload = function () {
+                fitMindmapToStage();
+            };
+            img.src = src;
+            root.classList.add('is-open');
+            root.setAttribute('aria-hidden', 'false');
+            bindMindmapViewerOnce();
+            if (img.complete) {
+                fitMindmapToStage();
+            }
+            if (closeBtn && !closeBtn._hosMmBound) {
+                closeBtn._hosMmBound = true;
+                closeBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    closeMindmapFullscreen();
+                });
+            }
+        }
+
+        function closeMindmapFullscreen() {
+            var root = document.getElementById('hosMmViewer');
+            if (!root) { return; }
+            root.classList.remove('is-open');
+            root.setAttribute('aria-hidden', 'true');
+        }
+
+        function fitMindmapToStage() {
+            var stage = document.getElementById('hosMmViewerStage');
+            var img = document.getElementById('hosMmViewerImg');
+            if (!stage || !img || !img.naturalWidth) { return; }
+            var sw = stage.clientWidth;
+            var sh = stage.clientHeight;
+            var nw = img.naturalWidth;
+            var nh = img.naturalHeight;
+            var fit = Math.min(sw / nw, sh / nh, 1);
+            hosMmViewerState = {
+                scale: fit,
+                minScale: fit * 0.8,
+                maxScale: Math.max(fit * 6, 3),
+                tx: 0,
+                ty: 0,
+                baseScale: fit
+            };
+            applyMindmapTransform();
+        }
+
+        function applyMindmapTransform() {
+            var img = document.getElementById('hosMmViewerImg');
+            var s = hosMmViewerState;
+            if (!img || !s) { return; }
+            img.style.width = img.naturalWidth + 'px';
+            img.style.height = img.naturalHeight + 'px';
+            img.style.transform = 'translate(-50%, -50%) translate(' + s.tx + 'px,' + s.ty + 'px) scale(' + s.scale + ')';
+        }
+
+        function bindMindmapViewerOnce() {
+            var stage = document.getElementById('hosMmViewerStage');
+            if (!stage || stage._hosMmZoomBound) { return; }
+            stage._hosMmZoomBound = true;
+
+            var pointers = {};
+            var pinchStartDist = 0;
+            var pinchStartScale = 1;
+            var panLastX = 0;
+            var panLastY = 0;
+            var lastTapTs = 0;
+
+            function pointerCount() {
+                return Object.keys(pointers).length;
+            }
+
+            function dist() {
+                var ids = Object.keys(pointers);
+                if (ids.length < 2) { return 0; }
+                var a = pointers[ids[0]];
+                var b = pointers[ids[1]];
+                var dx = a.x - b.x;
+                var dy = a.y - b.y;
+                return Math.sqrt(dx * dx + dy * dy);
+            }
+
+            stage.addEventListener('pointerdown', function (e) {
+                if (!hosMmViewerState) { return; }
+                stage.setPointerCapture(e.pointerId);
+                pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+                if (pointerCount() === 1) {
+                    panLastX = e.clientX;
+                    panLastY = e.clientY;
+                    var now = Date.now();
+                    if (now - lastTapTs < 280) {
+                        var s = hosMmViewerState;
+                        if (s.scale < s.baseScale * 1.8) {
+                            s.scale = Math.min(s.maxScale, s.baseScale * 2.5);
+                        } else {
+                            s.scale = s.baseScale;
+                            s.tx = 0;
+                            s.ty = 0;
+                        }
+                        applyMindmapTransform();
+                        lastTapTs = 0;
+                    } else {
+                        lastTapTs = now;
+                    }
+                } else if (pointerCount() === 2) {
+                    pinchStartDist = dist();
+                    pinchStartScale = hosMmViewerState.scale;
+                }
+                e.preventDefault();
+            }, { passive: false });
+
+            stage.addEventListener('pointermove', function (e) {
+                if (!hosMmViewerState || !pointers[e.pointerId]) { return; }
+                pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+                var s = hosMmViewerState;
+                if (pointerCount() === 2 && pinchStartDist > 0) {
+                    var d = dist();
+                    if (d > 0) {
+                        var next = pinchStartScale * (d / pinchStartDist);
+                        s.scale = Math.max(s.minScale, Math.min(s.maxScale, next));
+                        applyMindmapTransform();
+                    }
+                } else if (pointerCount() === 1 && s.scale > s.baseScale * 1.02) {
+                    var dx = e.clientX - panLastX;
+                    var dy = e.clientY - panLastY;
+                    panLastX = e.clientX;
+                    panLastY = e.clientY;
+                    s.tx += dx;
+                    s.ty += dy;
+                    applyMindmapTransform();
+                }
+                e.preventDefault();
+            }, { passive: false });
+
+            function endPointer(e) {
+                delete pointers[e.pointerId];
+                if (pointerCount() < 2) {
+                    pinchStartDist = 0;
+                }
+                if (pointerCount() === 1) {
+                    var id = Object.keys(pointers)[0];
+                    panLastX = pointers[id].x;
+                    panLastY = pointers[id].y;
+                }
+            }
+            stage.addEventListener('pointerup', endPointer);
+            stage.addEventListener('pointercancel', endPointer);
+            stage.addEventListener('pointerleave', endPointer);
+
+            // 桌面滚轮缩放
+            stage.addEventListener('wheel', function (e) {
+                if (!hosMmViewerState) { return; }
+                e.preventDefault();
+                var s = hosMmViewerState;
+                var factor = e.deltaY < 0 ? 1.1 : 0.9;
+                s.scale = Math.max(s.minScale, Math.min(s.maxScale, s.scale * factor));
+                applyMindmapTransform();
+            }, { passive: false });
+        }
+
+        function fileLabelFromUrl(url, fallback) {
+            if (!url) { return fallback || i18n('label.attachment', '附件'); }
+            var path = String(url).split('?')[0];
+            var name = path.substring(path.lastIndexOf('/') + 1);
+            return name || fallback || i18n('label.attachment', '附件');
+        }
+
+        function renderExtendedBlock(contentType, downloadAssets, attachmentAssets, galleryImages) {
+            var links = [];
+            var previewedCasePdf = contentType === 'CASE' ? firstCasePdfUrl(attachmentAssets) : '';
+            (downloadAssets || []).forEach(function (a) {
+                links.push(`<a class="extended-link" href="${a.url}" target="_blank" onclick="recordDownloadSafe();">下载 ${escapeHtml(a.assetType || '')}</a>`);
+            });
+            (attachmentAssets || []).forEach(function (a) {
+                if (previewedCasePdf && a && a.url === previewedCasePdf) {
+                    return;
+                }
+                var label = fileLabelFromUrl(a.url, a.assetType || i18n('label.attachment', '附件'));
+                links.push(`<a class="extended-link schedule-download-link" href="${a.url}" target="_blank" download onclick="recordDownloadSafe();">${escapeHtml(label)}</a>`);
+            });
+            if (!links.length) {
+                return '';
+            }
+            var title = '';
+            if (attachmentAssets && attachmentAssets.length) {
+                if (contentType === 'SCHEDULE' || contentType === 'CASE') {
+                    title = '<div class="schedule-download-title" style="font-size:.3rem;color:#3a4556;margin-bottom:.16rem;">' + i18n('label.attachmentDownload', '附件下载') + '</div>';
+                }
+            }
+            return `
+                <section class="detail-card schedule-download-card">
+                    ${title}
+                    <div class="extended-links">${links.join('')}</div>
+                </section>
+            `;
+        }
+        
+        function renderImageGallery(content, images) {
+            const slides = images.map(img => 
+                `<div class="swiper-slide" style="background-image:url(${img})"></div>`
+            ).join('');
+            const thumbs = images.map(img => 
+                `<div class="swiper-slide" style="background-image:url(${img})"></div>`
+            ).join('');
+            
+            return `
+                <div class="swiper-box">
+                    <div class="swiper gallery-top">
+                        <div class="swiper-wrapper">
+                            ${slides}
+                        </div>
+                        <div class="swiper-pagination"></div>
+                        <div class="swiper-button-next swiper-button-white"></div>
+                        <div class="swiper-button-prev swiper-button-white"></div>
+                        <div class="swiper-sreen" onclick="showSwiper();">
+                            <img src="/static/hoshealth/images/sreen.png" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="gallery_bottom">
+                        <div class="swiper gallery-thumbs">
+                            <div class="swiper-wrapper">
+                                ${thumbs}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * 案例库：多图轮播（主资源为图集）
+         */
+        function renderCaseContent(content, payload) {
+            let images = (payload && payload.images) ? payload.images.slice() : [];
+            const hasImages = images.length > 0;
+            
+            let imageGalleryHtml = '';
+            if (hasImages) {
+                const slides = images.map(img => 
+                    `<div class="swiper-slide" style="background-image:url(${img})"></div>`
+                ).join('');
+                const thumbs = images.map(img => 
+                    `<div class="swiper-slide" style="background-image:url(${img})"></div>`
+                ).join('');
+                imageGalleryHtml = `
+                    <div class="swiper-box">
+                        <div class="swiper gallery-top">
+                            <div class="swiper-wrapper">
+                                ${slides}
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-next swiper-button-white"></div>
+                            <div class="swiper-button-prev swiper-button-white"></div>
+                            <div class="swiper-sreen" onclick="showSwiper();">
+                                <img src="/static/hoshealth/images/sreen.png" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <div class="gallery_bottom">
+                            <div class="swiper gallery-thumbs">
+                                <div class="swiper-wrapper">
+                                    ${thumbs}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            var pdfHtml = '';
+            if (payload && payload.pdfUrl && window.HosPdfPreview) {
+                pdfHtml = window.HosPdfPreview.renderFlip
+                    ? window.HosPdfPreview.renderFlip(payload.pdfUrl)
+                    : window.HosPdfPreview.render(payload.pdfUrl);
+            }
+            if (imageGalleryHtml && pdfHtml) {
+                return imageGalleryHtml + pdfHtml;
+            }
+            return imageGalleryHtml || pdfHtml || '';
+        }
+
+        function renderInteractionStats(content) {
+            return `
+                <div class="detail-interaction-stats">
+                    <span class="stat-item" title="${i18n('aria.stat.view', '浏览')}">${iconSvg('view')}<span id="viewCount">${Number(content.viewCount || 0)}</span></span>
+                    ${canReact
+                        ? `<button class="stat-item stat-action ${isLiked ? 'active' : ''}" id="likeBtn" onclick="toggleLike()" title="${i18n('aria.stat.like', '点赞')}">${iconSvg('like')}<span id="likeCount">${Number(content.likeCount || 0)}</span></button>`
+                        : `<span class="stat-item" title="${i18n('aria.stat.like', '点赞')}">${iconSvg('like')}<span id="likeCount">${Number(content.likeCount || 0)}</span></span>`}
+                    ${canReact
+                        ? `<button class="stat-item stat-action ${isFavorited ? 'active' : ''}" id="favoriteBtn" onclick="toggleFavorite()" title="${i18n('aria.stat.love', '喜欢')}">${iconSvg('favorite')}<span id="favoriteCount">${Number(content.favoriteCount || 0)}</span></button>`
+                        : `<span class="stat-item" title="${i18n('aria.stat.favorite', '收藏')}">${iconSvg('favorite')}<span id="favoriteCount">${Number(content.favoriteCount || 0)}</span></span>`}
+                    ${canComment
+                        ? `<button class="stat-item stat-action" type="button" onclick="focusCommentInput()" title="${i18n('aria.stat.comment', '评论')}">${iconSvg('comment')}<span id="commentCount">${Number(content.commentCount || 0)}</span></button>`
+                        : `<span class="stat-item" title="${i18n('aria.stat.comment', '评论')}">${iconSvg('comment')}<span id="commentCount">${Number(content.commentCount || 0)}</span></span>`}
+                </div>
+            `;
+        }
+
+        function iconSvg(type) {
+            return window.HosRender ? window.HosRender.iconSvg(type) : '';
+        }
+
+        function renderCommentSection() {
+            return `
+                <div class="comment-section">
+                    <div class="comment-section-title">
+                        ${i18n('comment.section', '评论')} <span id="commentTotal" class="comment-section-count">${Number((currentContent && currentContent.commentCount) || 0)}</span>
+                    </div>
+                    ${canComment ? `<div class="comment-compose">` : `<div class="comment-compose" style="display:none;">`}
+                        <div class="comment-compose-row">
+                            <textarea id="commentInput" class="comment-compose-input" rows="1" placeholder="${i18n('ph.commentFriendly', '友善发言，理性讨论')}"></textarea>
+                            <button type="button" id="commentSubmitBtn" class="comment-compose-send" onclick="submitComment()" disabled>${i18n('btn.send', '发送')}</button>
+                        </div>
+                        <div class="comment-compose-extra">
+                            <button type="button" class="comment-compose-emoji" onclick="toggleEmojiPanel()">😀</button>
+                            <div id="emojiPanel" class="emoji-panel comment-compose-panel" style="display:none;">
+                                <button type="button" onclick="appendEmoji('😀')">😀</button>
+                                <button type="button" onclick="appendEmoji('😂')">😂</button>
+                                <button type="button" onclick="appendEmoji('😍')">😍</button>
+                                <button type="button" onclick="appendEmoji('👍')">👍</button>
+                                <button type="button" onclick="appendEmoji('🙏')">🙏</button>
+                                <button type="button" onclick="appendEmoji('🎉')">🎉</button>
+                                <button type="button" onclick="appendEmoji('💪')">💪</button>
+                                <button type="button" onclick="appendEmoji('❤️')">❤️</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="commentList" class="comment-list">
+                        <div class="common-loading">${i18n('empty.commentLoading', '评论加载中...')}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function formatCommentTime(dateStr) {
+            if (window.HosRender && window.HosRender.formatRelativeTime) {
+                return window.HosRender.formatRelativeTime(dateStr);
+            }
+            return formatDateTime(dateStr);
+        }
+
+        function loadCommentList() {
+            fetch('/api/hoshealth/content/' + contentId + '/comments', {
+                headers: getAuthHeaders()
+            })
+                .then(response => response.json())
+                .then(data => {
+                    const list = data.code === 0 && Array.isArray(data.data) ? data.data : [];
+                    renderCommentList(list);
+                })
+                .catch(error => {
+                    console.error('加载评论失败:', error);
+                    renderCommentList([]);
+                });
+        }
+
+        function renderCommentList(list) {
+            const listContainer = document.getElementById('commentList');
+            if (!listContainer) {
+                return;
+            }
+            if (!list || list.length === 0) {
+                listContainer.innerHTML = '<div class="comment-empty">' + i18n('comment.empty', '暂无评论，快来发表第一条评论吧') + '</div>';
+            } else {
+                listContainer.innerHTML = list.map(item => renderCommentNode(item, false)).join('');
+            }
+            const total = Number((currentContent && currentContent.commentCount) || list.length || 0);
+            updateCommentCount(total);
+        }
+
+        const DEFAULT_COMMENT_AVATAR = '/static/hoshealth/images/avatar3.png';
+
+        function resolveCommentAvatarUrl(avatar) {
+            return avatar || DEFAULT_COMMENT_AVATAR;
+        }
+
+        function renderCommentActions(item, nickname, isHidden) {
+            let html = '';
+            if (!isHidden) {
+                html += '<button type="button" class="comment-action-link" onclick="beginReply(' + item.commentId + ', \'' + encodeURIComponent(nickname) + '\')">' + i18n('comment.action.reply', '回复') + '</button>';
+            }
+            if (item.canPin) {
+                if (item.pinned === '1') {
+                    html += '<button type="button" class="comment-action-link" onclick="unpinComment(' + item.commentId + ')">' + i18n('comment.action.unpin', '取消置顶') + '</button>';
+                } else {
+                    html += '<button type="button" class="comment-action-link" onclick="pinComment(' + item.commentId + ')">' + i18n('comment.action.pin', '置顶') + '</button>';
+                }
+            }
+            if (item.canHide) {
+                html += '<button type="button" class="comment-action-link" onclick="hideComment(' + item.commentId + ', '
+                    + (item.canCascadeHideChildren ? 'true' : 'false') + ', '
+                    + (item.hasChildComments ? 'true' : 'false') + ')">' + i18n('comment.action.hide', '隐藏') + '</button>';
+            }
+            if (item.canUnhide) {
+                html += '<button type="button" class="comment-action-link" onclick="unhideComment(' + item.commentId + ', '
+                    + (item.canCascadeUnhideChildren ? 'true' : 'false') + ')">' + i18n('comment.action.unhide', '取消隐藏') + '</button>';
+            }
+            if (item.canDelete) {
+                html += '<button type="button" class="comment-action-link comment-action-danger" onclick="deleteComment(' + item.commentId + ')">' + i18n('comment.action.delete', '删除') + '</button>';
+            }
+            return html ? '<div class="comment-actions">' + html + '</div>' : '';
+        }
+
+
+        function renderCommentLikeBtn(item, isHidden) {
+            if (isHidden) {
+                return '';
+            }
+            const likeCount = Number(item.likeCount || 0);
+            const loggedIn = window.HosAuth ? window.HosAuth.isLoggedIn() : !!resolveHosUserId();
+            if (!loggedIn) {
+                if (likeCount <= 0) {
+                    return '';
+                }
+                return ''
+                    + '<div class="comment-foot">'
+                    + '<span class="comment-like-btn comment-like-btn--readonly">'
+                    + '<span class="comment-like-count">' + likeCount + '</span>'
+                    + '<span class="comment-like-icon">' + iconSvg('like') + '</span>'
+                    + '</span>'
+                    + '</div>';
+            }
+            const likedClass = item.liked ? ' is-liked' : '';
+            return ''
+                + '<div class="comment-foot">'
+                + '<button type="button" class="comment-like-btn' + likedClass + '" data-comment-like-id="' + item.commentId + '" onclick="toggleCommentLike(' + item.commentId + ')">'
+                + '<span class="comment-like-count">' + likeCount + '</span>'
+                + '<span class="comment-like-icon">' + iconSvg('like') + '</span>'
+                + '</button>'
+                + '</div>';
+        }
+
+        function renderCommentRow(item) {
+            const nickname = item.userNickname || i18n('comment.badge.anonymous', '匿名用户');
+            const avatarUrl = resolveCommentAvatarUrl(item.userAvatar);
+            const isHidden = item.status === '1';
+            const textClass = 'comment-text' + (isHidden ? ' is-hidden-text' : '');
+            const authorBadge = item.authorComment
+                ? '<span class="comment-badge-author">' + i18n('comment.badge.author', '作者') + '</span>' : '';
+            const pinnedBadge = item.pinned === '1'
+                ? '<span class="comment-badge-pinned">' + i18n('comment.badge.pinned', '置顶') + '</span>' : '';
+            const timeStr = escapeHtml(formatCommentTime(item.createTime));
+            const actionsHtml = renderCommentActions(item, nickname, isHidden);
+            const likeHtml = renderCommentLikeBtn(item, isHidden);
+            return ''
+                + '<div class="comment-row">'
+                + '<img class="comment-avatar" src="' + avatarUrl + '" alt="" onerror="this.onerror=null;this.src=\'' + DEFAULT_COMMENT_AVATAR + '\'">'
+                + '<div class="comment-body">'
+                + '<div class="comment-meta">'
+                + '<span class="comment-nick">' + escapeHtml(nickname) + '</span>'
+                + authorBadge
+                + pinnedBadge
+                + (timeStr ? '<span class="comment-meta-sep">·</span><span class="comment-time">' + timeStr + '</span>' : '')
+                + actionsHtml
+                + '</div>'
+                + '<div class="' + textClass + '">' + escapeHtml(item.commentText || '') + '</div>'
+                + likeHtml
+                + '<div class="inline-reply-anchor" data-comment-id="' + item.commentId + '"></div>'
+                + '</div>'
+                + '</div>';
+        }
+
+        function renderCommentNode(item, depth) {
+            depth = depth || 0;
+            const isRoot = depth === 0;
+            const children = Array.isArray(item.children) ? item.children : [];
+            let subthreadHtml = '';
+            if (children.length > 0) {
+                const hintHtml = isRoot
+                    ? '<div class="comment-replies-hint">' + i18n('comment.repliesCount', '{n}条回复', {n: children.length}) + '</div>'
+                    : '';
+                subthreadHtml = hintHtml
+                    + '<div class="comment-subthread">'
+                    + children.map(function (child) { return renderCommentNode(child, depth + 1); }).join('')
+                    + '</div>';
+            }
+            const blockClass = isRoot ? 'comment-block comment-block--root' : 'comment-block comment-block--reply';
+            return '<article class="' + blockClass + '">' + renderCommentRow(item) + subthreadHtml + '</article>';
+        }
+
+        function buildInlineReplyBoxHtml() {
+            const nick = escapeHtml(currentReplyNickname || i18n('comment.badge.anonymous', '匿名用户'));
+            return ''
+                + '<div class="inline-reply-box">'
+                + '<div class="inline-reply-header">'
+                + '<span class="inline-reply-label">' + i18n('comment.replyTo', '回复 @{nick}', {nick: nick}) + '</span>'
+                + '<button type="button" class="reply-cancel-btn" onclick="cancelReply()">' + i18n('btn.cancel', '取消') + '</button>'
+                + '</div>'
+                + '<div class="emoji-toolbar inline-emoji-toolbar">'
+                + '<button type="button" class="emoji-toggle-btn" onclick="toggleInlineEmojiPanel()">' + i18n('comment.emoji', '😀 表情') + '</button>'
+                + '<div id="inlineEmojiPanel" class="emoji-panel" style="display:none;">'
+                + '<button type="button" onclick="appendEmoji(\'😀\', \'inlineCommentInput\')">😀</button>'
+                + '<button type="button" onclick="appendEmoji(\'😂\', \'inlineCommentInput\')">😂</button>'
+                + '<button type="button" onclick="appendEmoji(\'😍\', \'inlineCommentInput\')">😍</button>'
+                + '<button type="button" onclick="appendEmoji(\'👍\', \'inlineCommentInput\')">👍</button>'
+                + '<button type="button" onclick="appendEmoji(\'🙏\', \'inlineCommentInput\')">🙏</button>'
+                + '<button type="button" onclick="appendEmoji(\'🎉\', \'inlineCommentInput\')">🎉</button>'
+                + '<button type="button" onclick="appendEmoji(\'💪\', \'inlineCommentInput\')">💪</button>'
+                + '<button type="button" onclick="appendEmoji(\'❤️\', \'inlineCommentInput\')">❤️</button>'
+                + '</div></div>'
+                + '<div class="comment-compose-row inline-reply-compose-row">'
+                + '<textarea id="inlineCommentInput" class="comment-compose-input inline-comment-input" rows="1" placeholder="' + i18n('comment.replyTo', '回复 @{nick}', {nick: nick}) + '"></textarea>'
+                + '<button type="button" id="inlineCommentSubmitBtn" class="comment-compose-send comment-compose-send-sm" onclick="submitComment()" disabled>' + i18n('btn.send', '发送') + '</button>'
+                + '</div>'
+                + '</div>';
+        }
+
+        function bindInlineCommentInputState() {
+            const input = document.getElementById('inlineCommentInput');
+            if (!input) {
+                return;
+            }
+            input.addEventListener('input', updateCommentSubmitState);
+            updateCommentSubmitState();
+        }
+
+        function getActiveCommentControls() {
+            if (currentReplyParentId > 0) {
+                const inlineInput = document.getElementById('inlineCommentInput');
+                if (inlineInput) {
+                    return {
+                        input: inlineInput,
+                        submitBtn: document.getElementById('inlineCommentSubmitBtn')
+                    };
+                }
+            }
+            return {
+                input: document.getElementById('commentInput'),
+                submitBtn: document.getElementById('commentSubmitBtn')
+            };
+        }
+
+        function submitComment() {
+            const controls = getActiveCommentControls();
+            const input = controls.input;
+            const submitBtn = controls.submitBtn;
+            if (!input) {
+                return;
+            }
+            const commentText = (input.value || '').trim();
+            if (!commentText) {
+                return;
+            }
+            if (!ensureHosLogin(function () { submitComment(); })) {
+                return;
+            }
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = i18n('btn.sending', '发送中...');
+            }
+            fetch('/api/hoshealth/content/' + contentId + '/comment', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...getAuthHeaders()
+                },
+                body: JSON.stringify({
+                    content: commentText,
+                    parentId: currentReplyParentId || 0
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 0) {
+                        input.value = '';
+                        cancelReply();
+                        const nextCount = Number((currentContent && currentContent.commentCount) || 0) + 1;
+                        if (currentContent) {
+                            currentContent.commentCount = nextCount;
+                        }
+                        updateCommentCount(nextCount);
+                        loadCommentList();
+                    } else {
+                        HosDialog.alert(data.msg || i18n('toast.commentFail', '发表评论失败'));
+                    }
+                })
+                .catch(error => {
+                    console.error('发表评论失败:', error);
+                    HosDialog.alert(i18n('toast.commentFailRetry', '发表评论失败，请稍后再试'));
+                })
+                .finally(() => {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = i18n('btn.send', '发送');
+                        updateCommentSubmitState();
+                    }
+                });
+        }
+
+        function beginReply(parentId, nickname) {
+            if (!ensureHosLogin(function () { beginReply(parentId, nickname); })) {
+                return;
+            }
+            cancelReply();
+            currentReplyParentId = Number(parentId || 0);
+            currentReplyNickname = nickname ? decodeURIComponent(nickname) : i18n('comment.badge.anonymous', '匿名用户');
+            const anchor = document.querySelector('.inline-reply-anchor[data-comment-id="' + currentReplyParentId + '"]');
+            if (!anchor) {
+                return;
+            }
+            anchor.innerHTML = buildInlineReplyBoxHtml();
+            bindInlineCommentInputState();
+            const inlineInput = document.getElementById('inlineCommentInput');
+            if (inlineInput) {
+                inlineInput.focus();
+                anchor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function cancelReply() {
+            currentReplyParentId = 0;
+            currentReplyNickname = '';
+            document.querySelectorAll('.inline-reply-anchor').forEach(function (anchor) {
+                anchor.innerHTML = '';
+            });
+            const topInput = document.getElementById('commentInput');
+            if (topInput) {
+                topInput.placeholder = i18n('ph.comment', '请写下你的评论');
+            }
+            updateCommentSubmitState();
+        }
+
+        function bindCommentInputState() {
+            const input = document.getElementById('commentInput');
+            if (!input) {
+                return;
+            }
+            input.addEventListener('input', updateCommentSubmitState);
+            updateCommentSubmitState();
+        }
+
+        function updateCommentSubmitState() {
+            const controls = getActiveCommentControls();
+            const input = controls.input;
+            const submitBtn = controls.submitBtn;
+            if (!input || !submitBtn) {
+                return;
+            }
+            const hasText = !!(input.value || '').trim();
+            submitBtn.disabled = !hasText;
+        }
+
+        function toggleEmojiPanel() {
+            const panel = document.getElementById('emojiPanel');
+            if (!panel) {
+                return;
+            }
+            panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function toggleInlineEmojiPanel() {
+            const panel = document.getElementById('inlineEmojiPanel');
+            if (!panel) {
+                return;
+            }
+            panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function appendEmoji(emoji, inputId) {
+            let input;
+            if (inputId) {
+                input = document.getElementById(inputId);
+            } else {
+                input = getActiveCommentControls().input;
+            }
+            if (!input) {
+                return;
+            }
+            const start = input.selectionStart || input.value.length;
+            const end = input.selectionEnd || input.value.length;
+            input.value = input.value.substring(0, start) + emoji + input.value.substring(end);
+            const nextPos = start + emoji.length;
+            input.setSelectionRange(nextPos, nextPos);
+            input.focus();
+            updateCommentSubmitState();
+        }
+
+        let commentActionPending = false;
+
+        function postHideComment(commentId, cascadeHideChildren) {
+            fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId + '/hide', {
+                method: 'POST',
+                headers: Object.assign({ 'Content-Type': 'application/json' }, getAuthHeaders()),
+                body: JSON.stringify({ cascadeHideChildren: cascadeHideChildren })
+            }).then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.commentHideFail', '隐藏失败'));
+                        return;
+                    }
+                    loadCommentList();
+                })
+                .finally(function () {
+                    commentActionPending = false;
+                });
+        }
+
+        function hideComment(commentId, canCascadeHideChildren, hasChildComments) {
+            if (commentActionPending) {
+                return;
+            }
+            if (!ensureHosLogin(function () { hideComment(commentId, canCascadeHideChildren, hasChildComments); })) {
+                return;
+            }
+            canCascadeHideChildren = canCascadeHideChildren === true || canCascadeHideChildren === 'true';
+            hasChildComments = hasChildComments === true || hasChildComments === 'true';
+            let confirmMsg = i18n('confirm.hideComment', '确认隐藏该评论吗？隐藏后将显示为「该回复已被隐藏」。');
+            if (hasChildComments && !canCascadeHideChildren) {
+                confirmMsg = i18n('confirm.hideHasChildren', '该评论下有回复，隐藏后子回复仍会保留。') + confirmMsg;
+            }
+            HosDialog.confirm(confirmMsg).then(function (ok) {
+                if (!ok) {
+                    return;
+                }
+                commentActionPending = true;
+                if (canCascadeHideChildren) {
+                    HosDialog.choose(i18n('confirm.hideCascadeAsk', '是否同时隐藏所有子回复？'), {
+                        cancelText: i18n('confirm.hideOnlyCurrent', '只隐藏当前评论'),
+                        confirmText: i18n('confirm.hideAll', '全部隐藏'),
+                        dismissOnBackdrop: true
+                    }).then(function (choice) {
+                        if (choice === null) {
+                            commentActionPending = false;
+                            return;
+                        }
+                        postHideComment(commentId, choice === true);
+                    });
+                    return;
+                }
+                postHideComment(commentId, false);
+            });
+        }
+
+        function unhideComment(commentId, canCascadeUnhideChildren) {
+            if (commentActionPending) {
+                return;
+            }
+            if (!ensureHosLogin(function () { unhideComment(commentId, canCascadeUnhideChildren); })) {
+                return;
+            }
+            canCascadeUnhideChildren = canCascadeUnhideChildren === true || canCascadeUnhideChildren === 'true';
+            let confirmMsg = i18n('confirm.unhide', '确认取消隐藏该评论吗？');
+            if (canCascadeUnhideChildren) {
+                confirmMsg = i18n('confirm.unhideCascade', '将同时取消隐藏其子回复，是否继续？') + confirmMsg;
+            }
+            HosDialog.confirm(confirmMsg).then(function (ok) {
+                if (!ok) {
+                    return;
+                }
+                commentActionPending = true;
+                fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId + '/unhide', {
+                    method: 'POST',
+                    headers: getAuthHeaders()
+                }).then(response => response.json())
+                    .then(data => {
+                        if (data.code !== 0) {
+                            HosDialog.alert(data.msg || i18n('toast.commentUnhideFail', '取消隐藏失败'));
+                            return;
+                        }
+                        loadCommentList();
+                    })
+                    .finally(function () {
+                        commentActionPending = false;
+                    });
+            });
+        }
+
+        function deleteComment(commentId) {
+            if (!ensureHosLogin(function () { deleteComment(commentId); })) {
+                return;
+            }
+            HosDialog.confirm(i18n('confirm.deleteComment', '确认删除这条评论吗？删除后不可恢复。')).then(function (ok) {
+                if (!ok) {
+                    return;
+                }
+                fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId, {
+                    method: 'DELETE',
+                    headers: getAuthHeaders()
+                }).then(response => response.json())
+                    .then(data => {
+                        if (data.code !== 0) {
+                            HosDialog.alert(data.msg || i18n('toast.commentDeleteFail', '删除失败'));
+                            return;
+                        }
+                        loadCommentList();
+                    }).catch(() => {
+                        HosDialog.alert(i18n('toast.commentDeleteFail', '删除失败'));
+                    });
+            });
+        }
+
+        function updateCommentCount(count) {
+            const totalEl = document.getElementById('commentTotal');
+            const countEl = document.getElementById('commentCount');
+            if (totalEl) {
+                totalEl.textContent = Number(count || 0);
+            }
+            if (countEl) {
+                countEl.textContent = Number(count || 0);
+            }
+        }
+
+        function resolveHosUserId() {
+            return window.HosAuth ? window.HosAuth.resolveHosUserId() : '';
+        }
+
+        function resolveHosToken() {
+            return window.HosAuth ? window.HosAuth.resolveHosToken() : '';
+        }
+
+        function getAuthHeaders() {
+            return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+        }
+
+        function ensureHosLogin(nextAction) {
+            return window.HosAuth ? window.HosAuth.ensureHosLogin(nextAction) : false;
+        }
+
+        function loadInteractionStatus() {
+            const userId = resolveHosUserId();
+            if (!userId) {
+                return;
+            }
+            fetch('/api/hoshealth/content/' + contentId + '/interaction/status', {
+                headers: getAuthHeaders()
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0 || !data.data) {
+                        return;
+                    }
+                    isLiked = !!data.data.liked;
+                    isFavorited = !!data.data.favorited;
+                    const likeBtn = document.getElementById('likeBtn');
+                    const favoriteBtn = document.getElementById('favoriteBtn');
+                    if (likeBtn) {
+                        likeBtn.classList.toggle('active', isLiked);
+                    }
+                    if (favoriteBtn) {
+                        favoriteBtn.classList.toggle('active', isFavorited);
+                    }
+                })
+                .catch(error => {
+                    console.error('加载互动状态失败:', error);
+                });
+        }
+
+
+        function applyCommentLikeState(commentId, liked, likeCount) {
+            const btn = document.querySelector('[data-comment-like-id="' + commentId + '"]');
+            if (!btn) {
+                return;
+            }
+            const countEl = btn.querySelector('.comment-like-count');
+            if (countEl) {
+                countEl.textContent = Math.max(0, Number(likeCount || 0));
+            }
+            btn.classList.toggle('is-liked', !!liked);
+        }
+
+        function toggleCommentLike(commentId) {
+            if (!ensureHosLogin(function () { toggleCommentLike(commentId); })) {
+                return;
+            }
+            if (commentLikePending[commentId]) {
+                return;
+            }
+            const btn = document.querySelector('[data-comment-like-id="' + commentId + '"]');
+            const liked = btn && btn.classList.contains('is-liked');
+            const method = liked ? 'DELETE' : 'POST';
+            commentLikePending[commentId] = true;
+            if (btn) {
+                btn.classList.add('is-pending');
+            }
+            fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId + '/like', {
+                method: method,
+                headers: getAuthHeaders()
+            }).then(function (response) { return response.json(); })
+                .then(function (data) {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.opFail', '操作失败'));
+                        return;
+                    }
+                    const payload = data.data || {};
+                    if (typeof payload.liked === 'boolean' && payload.likeCount !== undefined) {
+                        applyCommentLikeState(commentId, payload.liked, payload.likeCount);
+                    } else if (!btn) {
+                        loadCommentList();
+                    }
+                })
+                .catch(function (error) {
+                    console.error('评论点赞失败:', error);
+                    HosDialog.alert(i18n('toast.opFailRetry', '操作失败，请稍后再试'));
+                })
+                .finally(function () {
+                    delete commentLikePending[commentId];
+                    const currentBtn = document.querySelector('[data-comment-like-id="' + commentId + '"]');
+                    if (currentBtn) {
+                        currentBtn.classList.remove('is-pending');
+                    }
+                });
+        }
+
+        function pinComment(commentId) {
+            if (!ensureHosLogin(function () { pinComment(commentId); })) {
+                return;
+            }
+            fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId + '/pin', {
+                method: 'POST',
+                headers: getAuthHeaders()
+            }).then(function (response) { return response.json(); })
+                .then(function (data) {
+                    if (data.code === 0) {
+                        loadCommentList();
+                    } else {
+                        HosDialog.alert(data.msg || i18n('toast.commentPinFail', '置顶失败'));
+                    }
+                })
+                .catch(function (error) {
+                    console.error('置顶失败:', error);
+                    HosDialog.alert(i18n('toast.commentPinFail', '置顶失败'));
+                });
+        }
+
+        function unpinComment(commentId) {
+            if (!ensureHosLogin(function () { unpinComment(commentId); })) {
+                return;
+            }
+            fetch('/api/hoshealth/content/' + contentId + '/comment/' + commentId + '/unpin', {
+                method: 'POST',
+                headers: getAuthHeaders()
+            }).then(function (response) { return response.json(); })
+                .then(function (data) {
+                    if (data.code === 0) {
+                        loadCommentList();
+                    } else {
+                        HosDialog.alert(data.msg || i18n('toast.commentPinFail', '置顶失败'));
+                    }
+                })
+                .catch(function (error) {
+                    console.error('取消置顶失败:', error);
+                    HosDialog.alert(i18n('toast.commentPinFail', '置顶失败'));
+                });
+        }
+
+        function toggleLike() {
+            if (!ensureHosLogin(function () { toggleLike(); })) {
+                return;
+            }
+            const method = isLiked ? 'DELETE' : 'POST';
+            fetch('/api/hoshealth/content/' + contentId + '/like', {
+                method: method,
+                headers: getAuthHeaders()
+            }).then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.opFail', '操作失败'));
+                        return;
+                    }
+                    isLiked = !isLiked;
+                    const likeCountEl = document.getElementById('likeCount');
+                    if (likeCountEl) {
+                        const nextValue = Math.max(0, Number(likeCountEl.textContent || 0) + (isLiked ? 1 : -1));
+                        likeCountEl.textContent = nextValue;
+                        if (currentContent) {
+                            currentContent.likeCount = nextValue;
+                        }
+                    }
+                    const likeBtn = document.getElementById('likeBtn');
+                    if (likeBtn) {
+                        likeBtn.classList.toggle('active', isLiked);
+                    }
+                });
+        }
+
+        function toggleFavorite() {
+            if (!ensureHosLogin(function () { toggleFavorite(); })) {
+                return;
+            }
+            const method = isFavorited ? 'DELETE' : 'POST';
+            fetch('/api/hoshealth/content/' + contentId + '/favorite', {
+                method: method,
+                headers: getAuthHeaders()
+            }).then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.opFail', '操作失败'));
+                        return;
+                    }
+                    isFavorited = !isFavorited;
+                    const favoriteCountEl = document.getElementById('favoriteCount');
+                    if (favoriteCountEl) {
+                        const nextValue = Math.max(0, Number(favoriteCountEl.textContent || 0) + (isFavorited ? 1 : -1));
+                        favoriteCountEl.textContent = nextValue;
+                        if (currentContent) {
+                            currentContent.favoriteCount = nextValue;
+                        }
+                    }
+                    const favoriteBtn = document.getElementById('favoriteBtn');
+                    if (favoriteBtn) {
+                        favoriteBtn.classList.toggle('active', isFavorited);
+                    }
+                });
+        }
+
+        function focusCommentInput() {
+            if (!ensureHosLogin(function () { focusCommentInput(); })) {
+                return;
+            }
+            cancelReply();
+            const input = document.getElementById('commentInput');
+            if (input) {
+                input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                input.focus();
+            }
+        }
+
+        function recordDownloadSafe() {
+            fetch('/api/hoshealth/content/' + contentId + '/download', {
+                method: 'POST'
+            }).catch(function () {});
+            return true;
+        }
+
+        function escapeHtml(rawText) {
+            return window.HosRender ? window.HosRender.escapeHtml(rawText) : String(rawText || '');
+        }
+        
+        function renderLessonPDF(content, pdfUrl) {
+            if (window.HosPdfPreview) {
+                return window.HosPdfPreview.render(pdfUrl);
+            }
+            return `
+                <div id="demo" class="media-pdf"></div>
+                <div style="margin-top:.16rem;">
+                    <a class="extended-link" href="${pdfUrl}" target="_blank" onclick="recordDownloadSafe();">在新的窗口打开</a>
+                </div>
+            `;
+        }
+        
+        function renderVideo(content, videoUrl) {
+            return `
+                <video class="content_video media-video" controls>
+                    <source src="${videoUrl}" type="video/mp4">
+                    您的浏览器不支持视频播放
+                </video>
+            `;
+        }
+        
+        function renderDefault(content) {
+            let html = '';
+            if (content.coverImage) {
+                html = `<img class="content_cover" src="${content.coverImage}" alt="${content.title}" style="width: 100%; border-radius: .16rem;">`;
+            }
+            return html;
+        }
+
+        function bindSummaryToggle() {
+            const text = document.getElementById('summaryText');
+            const btn = document.getElementById('summaryToggle');
+            if (!text || !btn) {
+                return;
+            }
+            if ((text.textContent || '').trim().length <= 120) {
+                btn.style.display = 'none';
+                text.classList.remove('is-collapsed');
+                return;
+            }
+            btn.addEventListener('click', function () {
+                const collapsed = text.classList.toggle('is-collapsed');
+                btn.textContent = collapsed ? i18n('btn.expand', '展开全文') : i18n('btn.collapse', '收起');
+            });
+        }
+
+        function isBlankHtml(html) {
+            // 处理富文本常见空值：<p><br></p>、&nbsp; 等
+            var s = String(html || '');
+            s = s.replace(/<br\s*\/?\s*>/gi, '');
+            s = s.replace(/<[^>]+>/g, '');
+            s = s.replace(/&nbsp;/gi, ' ');
+            s = s.replace(/\s+/g, ' ').trim();
+            return !s;
+        }
+
+        function initMediaWidgets(contentType, primaryAsset, galleryImages, content) {
+            var swiperImages = galleryImages;
+            if ((contentType === 'IMAGE' || contentType === 'CASE' || contentType === 'SCHEDULE') && swiperImages.length > 0) {
+                initImageSwiper(swiperImages);
+            }
+            if (window.HosPdfPreview) {
+                var mediaRoot = document.getElementById('contentContainer');
+                if (window.HosPdfPreview.initFlipAll) {
+                    window.HosPdfPreview.initFlipAll(mediaRoot);
+                }
+                window.HosPdfPreview.initAll(mediaRoot);
+            } else if (contentType === 'LESSON' && primaryAsset && isDocAsset(primaryAsset.assetType)) {
+                initPDF(primaryAsset.url, 'demo');
+            }
+            if ((contentType === 'VIDEO' || (contentType === 'SCIENCE' && primaryAsset && primaryAsset.assetType === 'VIDEO')) && primaryAsset) {
+                const video = document.querySelector('.content_video');
+                if (video) {
+                    video.addEventListener('play', function() {
+                        fetch('/api/hoshealth/content/' + contentId + '/play', { method: 'POST' });
+                    });
+                    bindLearnerWatchAndEval(video);
+                }
+            }
+        }
+
+        function isDocAsset(assetType) {
+            return assetType === 'PDF' || assetType === 'PPT' || assetType === 'WORD' || assetType === 'EXCEL';
+        }
+        
+        function initImageSwiper(images) {
+            // 初始化缩略图
+            galleryThumbs = new Swiper('.gallery-thumbs', {
+                spaceBetween: 5,
+                slidesPerView: 8,
+                freeMode: true,
+                watchSlidesProgress: true,
+            });
+            
+            // 初始化主轮播图
+            galleryTop = new Swiper('.gallery-top', {
+                spaceBetween: 5,
+                pagination: {
+                    el: '.swiper-pagination',
+                    type: 'fraction',
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                thumbs: {
+                    swiper: galleryThumbs,
+                },
+                autoplay: {
+                    delay: 4000,
+                    stopOnLastSlide: false,
+                    disableOnInteraction: true,
+                },
+            });
+            
+            // 初始化全屏查看的图片列表
+            const imgShowWrapper = document.getElementById('imgShowWrapper');
+            imgShowWrapper.innerHTML = images.map(img => 
+                `<div class="swiper-slide"><img src="${img}"></div>`
+            ).join('');
+        }
+        
+        function initPDF(pdfUrl, containerId) {
+            containerId = containerId || 'demo';
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            // 兜底路径也走统一预览组件，由画像决定引擎，避免直接 new Pdfh5。
+            if (window.HosPdfPreview) {
+                el.outerHTML = window.HosPdfPreview.render(pdfUrl);
+                var mediaRoot = document.getElementById('contentContainer') || document;
+                if (window.HosPdfPreview.initFlipAll) {
+                    window.HosPdfPreview.initFlipAll(mediaRoot);
+                }
+                window.HosPdfPreview.initAll(mediaRoot);
+                return;
+            }
+            el.innerHTML = '<div style="text-align:center;padding:50px;">PDF预览加载失败，<a href="' + pdfUrl + '" target="_blank">点击下载</a></div>';
+        }
+        
+        function showSwiper() {
+            const imgShowWin = document.querySelector('.imgShowWin');
+            imgShowWin.style.display = 'block';
+            
+            if (!imgShowSwiper) {
+                imgShowSwiper = new Swiper('.imgShowListCont', {
+                    pagination: {
+                        el: '.imgShowListPagination',
+                    },
+                });
+            }
+        }
+        
+        function showClose() {
+            document.querySelector('.imgShowWin').style.display = 'none';
+        }
+        
+        function formatDate(dateStr) {
+            return window.HosRender ? window.HosRender.formatDate(dateStr) : '';
+        }
+
+        function formatDateTime(dateStr) {
+            return window.HosRender ? window.HosRender.formatDateTime(dateStr) : '';
+        }
+
+        function learnerAuthHeaders() {
+            return window.HosAuth ? Object.assign({}, window.HosAuth.getAuthHeaders(), {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            }) : { 'Content-Type': 'application/json' };
+        }
+
+        function reportWatchProgress(video, completed) {
+            if (!window.HosAuth || !window.HosAuth.resolveHosToken()) {
+                return;
+            }
+            var pos = Math.floor(video.currentTime || 0);
+            var dur = Math.floor(video.duration || 0);
+            if (!dur && !completed) {
+                return;
+            }
+            fetch('/api/hoshealth/learner/content/' + contentId + '/watch-progress', {
+                method: 'PUT',
+                headers: learnerAuthHeaders(),
+                body: JSON.stringify({
+                    positionSec: pos,
+                    durationSec: dur > 0 ? dur : pos,
+                    completed: !!completed
+                })
+            }).catch(function () {});
+        }
+
+        function bindLearnerWatchAndEval(video) {
+            var lastSent = 0;
+            video.addEventListener('timeupdate', function () {
+                var now = Date.now();
+                if (now - lastSent < 8000) {
+                    return;
+                }
+                lastSent = now;
+                reportWatchProgress(video, false);
+            });
+            video.addEventListener('pause', function () {
+                reportWatchProgress(video, false);
+            });
+            video.addEventListener('ended', function () {
+                reportWatchProgress(video, true);
+                maybeShowCourseEval();
+            });
+            var score = document.getElementById('courseEvalScore');
+            var num = document.getElementById('courseEvalScoreNum');
+            if (score && num) {
+                score.addEventListener('input', function () {
+                    num.textContent = score.value;
+                });
+            }
+            var later = document.getElementById('courseEvalLater');
+            if (later) {
+                later.addEventListener('click', hideCourseEval);
+            }
+            var submit = document.getElementById('courseEvalSubmit');
+            if (submit) {
+                submit.addEventListener('click', submitCourseEval);
+            }
+        }
+
+        var courseEvalPrompt = null;
+        var courseEvalAlreadyDone = false;
+
+        function shouldShowCourseEval(prompt) {
+            if (courseEvalAlreadyDone) {
+                return false;
+            }
+            if (!prompt) {
+                return false;
+            }
+            if (prompt.evaluated === true) {
+                return false;
+            }
+            if (prompt.shouldPrompt === true) {
+                return true;
+            }
+            if (prompt.shouldPrompt === false) {
+                return false;
+            }
+            return !!(prompt.eligible && prompt.lastLesson && !prompt.evaluated);
+        }
+
+        function markCourseEvalDone() {
+            courseEvalAlreadyDone = true;
+            if (courseEvalPrompt) {
+                courseEvalPrompt.evaluated = true;
+                courseEvalPrompt.shouldPrompt = false;
+            }
+        }
+
+        function maybeShowCourseEval() {
+            if (courseEvalAlreadyDone) {
+                return;
+            }
+            if (!window.HosAuth || !window.HosAuth.resolveHosToken()) {
+                return;
+            }
+            fetch('/api/hoshealth/learner/content/' + contentId + '/eval-prompt', { headers: learnerAuthHeaders() })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.code !== 0 || !data.data) {
+                        return;
+                    }
+                    courseEvalPrompt = data.data;
+                    if (courseEvalPrompt.evaluated === true) {
+                        markCourseEvalDone();
+                        return;
+                    }
+                    if (shouldShowCourseEval(courseEvalPrompt)) {
+                        showCourseEval();
+                    }
+                })
+                .catch(function () {});
+        }
+
+        function showCourseEval() {
+            clearCourseEvalError();
+            var mask = document.getElementById('courseEvalMask');
+            if (mask) {
+                mask.classList.add('is-on');
+                mask.setAttribute('aria-hidden', 'false');
+            }
+        }
+
+        function hideCourseEval() {
+            var mask = document.getElementById('courseEvalMask');
+            if (mask) {
+                mask.classList.remove('is-on');
+                mask.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        function showCourseEvalError(message) {
+            var el = document.getElementById('courseEvalError');
+            var text = message || i18n('toast.evalFail', '提交失败');
+            if (el) {
+                el.textContent = text;
+                el.hidden = false;
+                el.classList.add('is-on');
+            }
+            if (window.HosDialog) {
+                HosDialog.alert(text);
+            } else {
+                alert(text);
+            }
+        }
+
+        function clearCourseEvalError() {
+            var el = document.getElementById('courseEvalError');
+            if (el) {
+                el.textContent = '';
+                el.hidden = true;
+                el.classList.remove('is-on');
+            }
+        }
+
+        function submitCourseEval() {
+            if (courseEvalAlreadyDone || (courseEvalPrompt && courseEvalPrompt.evaluated === true)) {
+                markCourseEvalDone();
+                hideCourseEval();
+                return;
+            }
+            if (!courseEvalPrompt || !courseEvalPrompt.categoryId) {
+                hideCourseEval();
+                return;
+            }
+            var score = parseInt(document.getElementById('courseEvalScore').value, 10);
+            var comment = (document.getElementById('courseEvalComment').value || '').trim();
+            if (isNaN(score) || score < 0 || score > 10) {
+                showCourseEvalError(i18n('validate.evalScore', '请选择 0-10 分综合评价'));
+                return;
+            }
+            if (comment.length > 200) {
+                showCourseEvalError(i18n('validate.evalLen', '综合评价不能超过200字'));
+                return;
+            }
+            clearCourseEvalError();
+            fetch('/api/hoshealth/learner/course/' + courseEvalPrompt.categoryId + '/evaluation', {
+                method: 'POST',
+                headers: learnerAuthHeaders(),
+                body: JSON.stringify({
+                    score: score,
+                    commentText: comment,
+                    sourceContentId: Number(contentId)
+                })
+            })
+                .then(function (r) {
+                    return r.text().then(function (text) {
+                        var data = null;
+                        if (text) {
+                            try {
+                                data = JSON.parse(text);
+                            } catch (e) {
+                                data = null;
+                            }
+                        }
+                        if (!r.ok || !data) {
+                            throw new Error((data && data.msg) || (i18n('toast.evalFail', '提交失败') + '（HTTP ' + r.status + '）'));
+                        }
+                        return data;
+                    });
+                })
+                .then(function (data) {
+                    if (data.code !== 0) {
+                        showCourseEvalError(data.msg || i18n('toast.evalFail', '提交失败'));
+                        return;
+                    }
+                    markCourseEvalDone();
+                    hideCourseEval();
+                    if (window.HosDialog) {
+                        HosDialog.alert(i18n('toast.evalSaved', '评价已提交'));
+                    }
+                })
+                .catch(function (error) {
+                    var reason = (window.HosRequest && HosRequest.describeError)
+                        ? HosRequest.describeError(error, i18n('toast.evalFail', '提交失败'))
+                        : ((error && error.message) || i18n('err.networkShort', '网络异常'));
+                    showCourseEvalError(reason);
+                });
+        }
+
+        document.addEventListener('hos:localechange', function () {
+            if (typeof applyDetailTopBar === 'function' && currentContent) {
+                applyDetailTopBar(currentContent.businessType);
+            }
+            if (typeof currentContent !== 'undefined' && currentContent && typeof renderContent === 'function') {
+                try {
+                    renderContent(currentContent);
+                } catch (e) { /* ignore */ }
+            }
+        });
+    </script>
+    <script src="/static/hoshealth/js/hos-auth-modal.js"></script>
+    <script type="text/javascript">
+        document.body.style.visibility = "visible";
+    </script>
+</body>
+</html>

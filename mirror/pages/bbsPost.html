@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>帖子详情 - 论坛</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/bbs.css?v=20260926a"><link rel="stylesheet" href="/static/hoshealth/css/channel.css">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        <script src="/static/hoshealth/js/bbs/bbs-common.js?v=20260926a"></script>
+    
+</head>
+<body style="visibility:hidden;">
+<div id="container" class="container bbs-page" data-post-id="3">
+    <div class="bbs-top">
+        <a class="bbs-back" href="/hoshealth/bbs" data-i18n="btn.back">‹ 返回</a>
+        <div class="bbs-top-title" data-i18n="bbs.page.detail">帖子详情</div>
+        
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+    </div>
+
+    <div class="bbs-detail">
+        <div id="postBox" class="bbs-detail-card">
+            <div class="common-loading" data-i18n="empty.loadingEllipsis">加载中…</div>
+        </div>
+        <div id="actionBox" class="bbs-detail-card bbs-action-card" style="display:none;"></div>
+
+        <div class="bbs-reply-section">
+            <div class="bbs-reply-toolbar">
+                <div class="bbs-chip-group" id="filterGroup">
+                    <button type="button" class="bbs-chip active" data-filter="all" data-i18n="bbs.filter.all">全部回复</button>
+                    <button type="button" class="bbs-chip" data-filter="author" data-i18n="bbs.filter.author">只看楼主</button>
+                </div>
+                <div class="bbs-chip-group" id="sortGroup">
+                    <button type="button" class="bbs-chip active" data-sort="time" data-i18n="bbs.sort.time">按时间</button>
+                    <button type="button" class="bbs-chip" data-sort="hot" data-i18n="bbs.sort.hot">按热门</button>
+                </div>
+            </div>
+            <div id="replyList" class="bbs-reply-list"></div>
+            <div id="replyEmpty" class="bbs-empty" style="display:none;" data-i18n="bbs.empty.replies">暂无回复，来抢沙发吧</div>
+        </div>
+    </div>
+
+    <button type="button" class="bbs-open-reply" id="openReply" style="display:none;" data-i18n="bbs.composer.open">写回复…</button>
+
+    <div class="bbs-composer" id="composer">
+        <div class="bbs-composer-hint" id="composerHint" data-i18n="bbs.composer.hint.author">回复楼主</div>
+        <div class="bbs-composer-row">
+            <textarea id="replyInput" maxlength="1000" data-i18n-attr="placeholder:ph.commentFriendly" placeholder="友善发言，理性讨论"></textarea>
+            <button type="button" class="send-btn" id="sendReply" data-i18n="btn.send">发送</button>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var postId = document.getElementById('container').getAttribute('data-post-id');
+    var filter = 'all';
+    var sort = 'time';
+    var post = null;
+    var replyParentId = 0;
+    /** 展开状态：key = replyId */
+    var expanded = {};
+    /** 默认展示深度：0=一级，1=二级；更深默认折叠 */
+    var DEFAULT_VISIBLE_DEPTH = 2;
+    var lastReplies = [];
+
+    function iconSvg(type) {
+        return window.HosRender ? window.HosRender.iconSvg(type) : '';
+    }
+
+    function loadPost() {
+        return HosBbs.request('GET', '/posts/' + postId).then(function (res) {
+            post = res.data;
+            renderPost();
+        });
+    }
+
+    function renderPost() {
+        var p = post;
+        var name = HosBbs.formatAuthorNameHtml(p);
+        var idLabel = HosBbs.identityLabel(p.userIdentityType);
+        var gallery = '';
+        if (p.images && p.images.length) {
+            gallery = '<div class="bbs-gallery">' + p.images.map(function (img) {
+                return '<img src="' + HosBbs.escapeHtml(img.imageUrl) + '" alt=""/>';
+            }).join('') + '</div>';
+        }
+        var liked = p.myVote === 'LIKE';
+        var actions =
+            '<div class="detail-interaction-stats">' +
+              '<span class="stat-item" title="' + HosBbs.escapeHtml(HosBbs.t('bbs.title.view', '浏览')) + '">' + iconSvg('view') + '<span>' + (p.viewCount || 0) + '</span></span>' +
+              '<button type="button" class="stat-item stat-action' + (liked ? ' active' : '') + '" id="btnLike" title="' + HosBbs.escapeHtml(HosBbs.t('bbs.title.like', '点赞')) + '">' +
+                iconSvg('like') + '<span id="likeNum">' + (p.likeCount || 0) + '</span></button>' +
+              '<button type="button" class="stat-item stat-action' + (p.favorited ? ' active' : '') + '" id="btnFav" title="' + HosBbs.escapeHtml(HosBbs.t('bbs.title.favorite', '喜欢')) + '">' +
+                iconSvg('favorite') + '<span id="favNum">' + (p.favoriteCount || 0) + '</span></button>' +
+              '<button type="button" class="stat-item stat-action" id="btnGotoReply" title="' + HosBbs.escapeHtml(HosBbs.t('bbs.title.comment', '评论')) + '">' +
+                iconSvg('comment') + '<span id="replyNum">' + (p.replyCount || 0) + '</span></button>' +
+            '</div>';
+        var owner = '';
+        if (p.canEdit || p.canClose || p.canDelete) {
+            owner = '<div class="bbs-owner-bar">';
+            if (p.canEdit) owner += '<button type="button" id="btnEdit">' + HosBbs.escapeHtml(HosBbs.t('bbs.action.edit', '编辑')) + '</button>';
+            if (p.canClose) owner += '<button type="button" id="btnClose">' + HosBbs.escapeHtml(HosBbs.t('bbs.action.close', '关闭讨论')) + '</button>';
+            if (p.canDelete) owner += '<button type="button" id="btnDelete">' + HosBbs.escapeHtml(HosBbs.t('bbs.action.delete', '删除')) + '</button>';
+            owner += '</div>';
+        }
+        var closed = p.isClosed === '1'
+            ? '<div class="bbs-closed-tip">' + HosBbs.escapeHtml(HosBbs.t('bbs.closed.tip', '本帖已关闭，无法继续回复')) + '</div>'
+            : '';
+        document.getElementById('postBox').innerHTML =
+            '<div class="bbs-card-head">' +
+              '<img class="bbs-avatar" src="' + HosBbs.escapeHtml(HosBbs.avatarUrl(p.userAvatar)) + '" alt=""/>' +
+              '<div class="bbs-author">' +
+                '<div class="bbs-author-name"><span class="bbs-author-text">' + name + '</span>' +
+                  (idLabel ? ' <span class="bbs-badge">' + HosBbs.escapeHtml(idLabel) + '</span>' : '') +
+                  HosBbs.renderBadges(p) +
+                '</div>' +
+                '<div class="bbs-meta">' + HosBbs.formatTime(p.createTime) +
+                  ' · ' + HosBbs.escapeHtml(HosBbs.scopeLabel(p.replyScope)) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bbs-detail-title">' + HosBbs.escapeHtml(p.title) + '</div>' +
+            '<div class="bbs-detail-content">' + HosBbs.escapeHtml(p.content) + '</div>' +
+            gallery + closed + owner;
+        var actionBox = document.getElementById('actionBox');
+        actionBox.style.display = 'block';
+        actionBox.innerHTML = actions;
+
+        bindPostActions();
+        if (p.canReply) {
+            document.getElementById('openReply').style.display = 'block';
+        } else {
+            document.getElementById('openReply').style.display = 'none';
+            document.getElementById('composer').classList.remove('show');
+        }
+    }
+
+    function bindPostActions() {
+        var likeBtn = document.getElementById('btnLike');
+        var favBtn = document.getElementById('btnFav');
+        var gotoReply = document.getElementById('btnGotoReply');
+        if (likeBtn) likeBtn.onclick = function () {
+            if (!HosBbs.requireLogin()) return;
+            HosBbs.request('POST', '/posts/' + postId + '/vote', { voteType: 'LIKE' }).then(function (res) {
+                var d = res.data || {};
+                post.myVote = d.myVote;
+                post.likeCount = d.likeCount;
+                renderPost();
+            }).catch(function (e) { HosBbs.toast(e.message); });
+        };
+        if (favBtn) favBtn.onclick = function () {
+            if (!HosBbs.requireLogin()) return;
+            var method = post.favorited ? 'DELETE' : 'POST';
+            HosBbs.request(method, '/posts/' + postId + '/favorite').then(function () {
+                post.favorited = !post.favorited;
+                post.favoriteCount = (post.favoriteCount || 0) + (post.favorited ? 1 : -1);
+                if (post.favoriteCount < 0) post.favoriteCount = 0;
+                renderPost();
+                HosBbs.toast(post.favorited
+                    ? HosBbs.t('bbs.toast.favorited', '已收藏')
+                    : HosBbs.t('bbs.toast.unfavorited', '已取消收藏'));
+            }).catch(function (e) { HosBbs.toast(e.message); });
+        };
+        if (gotoReply) gotoReply.onclick = function () {
+            document.querySelector('.bbs-reply-section').scrollIntoView({ behavior: 'smooth' });
+            if (post && post.canReply) document.getElementById('openReply').click();
+        };
+        var editBtn = document.getElementById('btnEdit');
+        if (editBtn) editBtn.onclick = function () { location.href = '/hoshealth/bbs/post/' + postId + '/edit'; };
+        var closeBtn = document.getElementById('btnClose');
+        if (closeBtn) closeBtn.onclick = function () {
+            if (!confirm(HosBbs.t('bbs.confirm.close', '关闭后将无法继续回复，确认？'))) return;
+            HosBbs.request('POST', '/posts/' + postId + '/close').then(function () {
+                HosBbs.toast(HosBbs.t('bbs.toast.closed', '已关闭'));
+                loadPost().then(loadReplies);
+            }).catch(function (e) { HosBbs.toast(e.message); });
+        };
+        var delBtn = document.getElementById('btnDelete');
+        if (delBtn) delBtn.onclick = function () {
+            if (!confirm(HosBbs.t('bbs.confirm.deletePost', '确认删除该帖？'))) return;
+            HosBbs.request('DELETE', '/posts/' + postId).then(function () {
+                HosBbs.toast(HosBbs.t('bbs.toast.deleted', '已删除'));
+                location.href = '/hoshealth/bbs';
+            }).catch(function (e) { HosBbs.toast(e.message); });
+        };
+    }
+
+    function loadReplies() {
+        var q = '?filter=' + filter + '&sort=' + sort;
+        return HosBbs.request('GET', '/posts/' + postId + '/replies' + q).then(function (res) {
+            lastReplies = res.data || [];
+            renderReplies(lastReplies);
+        }).catch(function (e) {
+            HosBbs.toast(e.message || HosBbs.t('bbs.toast.loadReplyFail', '加载回复失败'));
+        });
+    }
+
+    function renderReplies(list) {
+        var box = document.getElementById('replyList');
+        var empty = document.getElementById('replyEmpty');
+        if (!list.length) {
+            box.innerHTML = '';
+            empty.style.display = 'block';
+            return;
+        }
+        empty.style.display = 'none';
+        box.innerHTML = list.map(function (r) { return renderNode(r, 0); }).join('');
+        bindReplyEvents(box);
+    }
+
+    function countDescendants(node) {
+        var kids = node.children || [];
+        var n = kids.length;
+        kids.forEach(function (c) { n += countDescendants(c); });
+        return n;
+    }
+
+    function renderNode(r, depth) {
+        var children = r.children || [];
+        var childHtml = '';
+        if (children.length) {
+            var childDepth = depth + 1;
+            var defaultOpen = childDepth < DEFAULT_VISIBLE_DEPTH;
+            var isOpen = expanded.hasOwnProperty(r.replyId) ? expanded[r.replyId] : defaultOpen;
+            var total = children.length;
+            childHtml =
+              '<div class="bbs-children-wrap" data-parent="' + r.replyId + '">' +
+                '<button type="button" class="bbs-expand-btn" data-expand="' + r.replyId + '" data-default="' + (defaultOpen ? '1' : '0') + '">' +
+                  (isOpen
+                    ? HosBbs.escapeHtml(HosBbs.t('bbs.action.collapse', '收起回复'))
+                    : HosBbs.escapeHtml(HosBbs.t('bbs.action.expand', '展开 {n} 条回复 ▾', { n: total }))) +
+                '</button>' +
+                '<div class="bbs-children ' + (isOpen ? 'open' : '') + '" id="children-' + r.replyId + '">' +
+                  children.map(function (c) { return renderNode(c, childDepth); }).join('') +
+                '</div>' +
+              '</div>';
+        }
+        return (
+          '<div class="bbs-reply-item' + (depth > 0 ? ' bbs-reply-nested' : '') + '" data-reply-id="' + r.replyId + '" data-depth="' + depth + '">' +
+            renderReplyMain(r, depth === 0) +
+            childHtml +
+          '</div>'
+        );
+    }
+
+    function renderReplyMain(r, isLevelOne) {
+        var nameRaw = HosBbs.formatAuthorName(r);
+        var name = HosBbs.escapeHtml(nameRaw);
+        var replyToName = HosBbs.formatAuthorName(r, 'replyToUser');
+        var idLabel = HosBbs.identityLabel(r.userIdentityType);
+        var floor = isLevelOne && r.floorNo
+            ? '<span class="bbs-floor">' + HosBbs.escapeHtml(HosBbs.t('bbs.floor', '{n}楼', { n: r.floorNo })) + '</span>'
+            : '';
+        var authorTag = r.authorReply
+            ? ' <span class="bbs-badge">' + HosBbs.escapeHtml(HosBbs.t('bbs.badge.author', '楼主')) + '</span>'
+            : '';
+        var replyTo = (!isLevelOne && r.replyToUserId)
+          ? '<span class="bbs-reply-to">' + HosBbs.escapeHtml(HosBbs.t('bbs.composer.hint.replyTo', '回复 @{name}', { name: replyToName })) + '：</span>'
+          : '';
+        var liked = r.myVote === 'LIKE';
+        return (
+          '<div class="bbs-reply-main">' +
+            '<img class="bbs-avatar" src="' + HosBbs.escapeHtml(HosBbs.avatarUrl(r.userAvatar)) + '" alt=""/>' +
+            '<div class="bbs-reply-body">' +
+              '<div class="bbs-author-name"><span class="bbs-author-text">' + name + '</span>' +
+                (idLabel ? ' <span class="bbs-badge">' + HosBbs.escapeHtml(idLabel) + '</span>' : '') +
+                authorTag + floor +
+              '</div>' +
+              '<div class="bbs-reply-text">' + replyTo + HosBbs.escapeHtml(r.content) + '</div>' +
+              '<div class="bbs-meta">' + HosBbs.formatTime(r.createTime) + '</div>' +
+              '<div class="bbs-reply-ops">' +
+                '<button type="button" class="' + (liked ? 'active' : '') + '" data-vote-like="' + r.replyId + '">' +
+                  HosBbs.escapeHtml(HosBbs.t('bbs.action.like', '赞 {n}', { n: (r.likeCount || 0) })) + '</button>' +
+                (post && post.canReply
+                  ? '<button type="button" data-reply-to="' + r.replyId + '" data-reply-name="' + HosBbs.escapeHtml(nameRaw) + '">' +
+                      HosBbs.escapeHtml(HosBbs.t('bbs.action.reply', '回复')) + '</button>'
+                  : '') +
+                (r.canDelete
+                  ? '<button type="button" data-del-reply="' + r.replyId + '">' +
+                      HosBbs.escapeHtml(HosBbs.t('bbs.action.delete', '删除')) + '</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+    }
+
+    function bindReplyEvents(box) {
+        box.querySelectorAll('[data-expand]').forEach(function (btn) {
+            btn.onclick = function () {
+                var id = btn.getAttribute('data-expand');
+                var panel = document.getElementById('children-' + id);
+                var open = !(panel && panel.classList.contains('open'));
+                expanded[id] = open;
+                if (panel) panel.classList.toggle('open', open);
+                var count = panel ? panel.querySelectorAll(':scope > .bbs-reply-item').length : 0;
+                if (!count && panel) count = panel.children.length;
+                btn.textContent = open
+                    ? HosBbs.t('bbs.action.collapse', '收起回复')
+                    : HosBbs.t('bbs.action.expand', '展开 {n} 条回复 ▾', { n: count });
+            };
+        });
+        box.querySelectorAll('[data-reply-to]').forEach(function (btn) {
+            btn.onclick = function () {
+                if (!HosBbs.requireLogin()) return;
+                replyParentId = Number(btn.getAttribute('data-reply-to'));
+                var name = btn.getAttribute('data-reply-name') || '';
+                var hint = document.getElementById('composerHint');
+                hint.removeAttribute('data-i18n');
+                hint.textContent = HosBbs.t('bbs.composer.hint.replyTo', '回复 @{name}', { name: name });
+                document.getElementById('composer').classList.add('show');
+                document.getElementById('openReply').style.display = 'none';
+                document.getElementById('replyInput').focus();
+            };
+        });
+        box.querySelectorAll('[data-vote-like]').forEach(function (btn) {
+            btn.onclick = function () {
+                if (!HosBbs.requireLogin()) return;
+                HosBbs.request('POST', '/replies/' + btn.getAttribute('data-vote-like') + '/vote', { voteType: 'LIKE' })
+                    .then(loadReplies)
+                    .catch(function (e) { HosBbs.toast(e.message); });
+            };
+        });
+        box.querySelectorAll('[data-del-reply]').forEach(function (btn) {
+            btn.onclick = function () {
+                if (!confirm(HosBbs.t('bbs.confirm.deleteReply', '删除这条回复？'))) return;
+                HosBbs.request('DELETE', '/replies/' + btn.getAttribute('data-del-reply')).then(function () {
+                    loadPost().then(loadReplies);
+                }).catch(function (e) { HosBbs.toast(e.message); });
+            };
+        });
+    }
+
+    document.getElementById('filterGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        document.querySelectorAll('#filterGroup .bbs-chip').forEach(function (c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        filter = btn.getAttribute('data-filter');
+        loadReplies();
+    });
+    document.getElementById('sortGroup').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sort]');
+        if (!btn) return;
+        document.querySelectorAll('#sortGroup .bbs-chip').forEach(function (c) { c.classList.remove('active'); });
+        btn.classList.add('active');
+        sort = btn.getAttribute('data-sort');
+        loadReplies();
+    });
+
+    document.getElementById('openReply').onclick = function () {
+        if (!HosBbs.requireLogin()) return;
+        replyParentId = 0;
+        var hint = document.getElementById('composerHint');
+        hint.setAttribute('data-i18n', 'bbs.composer.hint.author');
+        hint.textContent = HosBbs.t('bbs.composer.hint.author', '回复楼主');
+        document.getElementById('composer').classList.add('show');
+        document.getElementById('openReply').style.display = 'none';
+        document.getElementById('replyInput').focus();
+    };
+
+    document.getElementById('sendReply').onclick = function () {
+        if (!HosBbs.requireLogin()) return;
+        var content = (document.getElementById('replyInput').value || '').trim();
+        if (!content) {
+            HosBbs.toast(HosBbs.t('bbs.toast.needReply', '请输入回复内容'));
+            return;
+        }
+        HosBbs.request('POST', '/posts/' + postId + '/replies', {
+            content: content,
+            parentId: replyParentId || 0
+        }).then(function () {
+            document.getElementById('replyInput').value = '';
+            document.getElementById('composer').classList.remove('show');
+            if (post && post.canReply) document.getElementById('openReply').style.display = 'block';
+            if (replyParentId) expanded[replyParentId] = true;
+            replyParentId = 0;
+            HosBbs.toast(HosBbs.t('bbs.toast.replyOk', '回复成功'));
+            loadPost().then(loadReplies);
+        }).catch(function (e) { HosBbs.toast(e.message); });
+    };
+
+    document.addEventListener('hos:localechange', function () {
+        if (post) renderPost();
+        if (lastReplies && lastReplies.length) {
+            renderReplies(lastReplies);
+        }
+        if (replyParentId === 0) {
+            var hint = document.getElementById('composerHint');
+            hint.setAttribute('data-i18n', 'bbs.composer.hint.author');
+            hint.textContent = HosBbs.t('bbs.composer.hint.author', '回复楼主');
+        }
+    });
+
+    document.body.style.visibility = 'visible';
+    if (window.HosI18n) HosI18n.apply();
+    loadPost().then(loadReplies).catch(function (e) {
+        document.getElementById('postBox').innerHTML = '<div class="bbs-empty">' +
+            HosBbs.escapeHtml(e.message || HosBbs.t('bbs.toast.loadFail', '加载失败')) + '</div>';
+    });
+})();
+</script>
+</body>
+</html>

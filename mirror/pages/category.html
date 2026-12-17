@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/me.css?v=20260930c"><link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        
+        <div class="index_top">
+            <div class="logo_content">
+                <img class="logo_m" src="/static/hoshealth/images/logo_4.png" data-i18n-attr="alt:brand.university" alt="中山大学">
+                <div class="logo_title" data-i18n="brand.name">中山大学变态反应学教研室</div>
+            </div>
+            <div class="index_top_actions">
+                <div class="hos-lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+                    <span class="hos-lang-sep" aria-hidden="true">|</span>
+                    <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+                </div>
+                <img class="search" src="/static/hoshealth/images/search.png" data-i18n-attr="alt:aria.search" alt="搜索" onclick="location.href='/hoshealth/search'">
+            </div>
+        </div>
+    
+
+        
+        <!-- nav -->
+        <div class="index_nav">
+            <div class="index_nav_scroll" id="nav">
+                <div class="index_nav_track" id="categoryNavInner"></div>
+            </div>
+        </div>
+        
+        <div class="index_content">
+            <!-- 视频子分类列表 -->
+            <div class="channel_video_box" id="videoSubCategories" style="display: none;">
+                <!-- 子分类将通过JS动态加载 -->
+            </div>
+            
+            <!-- 教师风采（与其它栏目共用顶栏，仅内容区不同） -->
+            <div class="teacher-style-section" id="teacherStyleBox" style="display: none;">
+                <p class="teacher-style-intro" data-i18n="teacher.intro">中山大学变态反应学教研室汇聚多学科教学团队，致力于过敏性疾病的临床、教学与科普。</p>
+                <div id="teacherGrid" class="teacher-grid">
+                    <div class="teacher-loading" data-i18n="empty.loadingEllipsis">加载中…</div>
+                </div>
+            </div>
+
+            <!-- 内容列表 -->
+            <div class="video_box" id="contentBox">
+                <!--<div class="title_box">
+                    <div class="title_span">
+                        <span class="title_name now" id="sectionTitle">所有内容</span>
+                    </div>
+                </div>-->
+                <div class="video_list" id="contentList">
+                    <!-- 内容将通过JS动态加载 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 底部固定导航栏 -->
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+    
+    <script src="/static/hoshealth/js/common/hos-enum.js"></script>
+    <script>
+        function i18n(key, fallback, params) {
+            return (window.HosI18n ? HosI18n.t(key, params) : fallback);
+        }
+        /**
+         * 顶栏与 URL 均以 category_code 为准（与库表一致）。
+         * 链接：/hoshealth/category?categoryCode=LESSON|Type_Video_1…
+         */
+        let currentType = 'ALL';
+        let currentPage = 1;
+        let lastListCategoryId = null;
+        const pageSize = 20;
+        const listInteractionState = {};
+        let rootNavCategories = HosNavLinks.getRootNavChannels();
+
+        const LEGACY_TYPE_TO_CODE = {
+            VIDEO: 'VIDEO_LIBRARY',
+            VIDEO_LIBRARY: 'VIDEO_LIBRARY',
+            LESSON: 'LESSON',
+            CASE: 'CASE',
+            SCHEDULE: 'SCHEDULE',
+            SCIENCE: 'SCIENCE',
+            IMAGE: 'TEACHER_STYLE'
+        };
+
+        function findRootNavRowByCode(categoryCode) {
+            return HosNavLinks.findRootByCode(rootNavCategories, categoryCode);
+        }
+
+        function findRootNavRow(categoryId) {
+            if (categoryId == null || categoryId === '') {
+                return null;
+            }
+            const id = String(categoryId);
+            return rootNavCategories.find(function (c) {
+                return String(c.categoryId) === id;
+            }) || null;
+        }
+        /**
+         * 用户切换顶栏 tab 时递增，用于丢弃「URL 带 categoryId 时异步拉分类详情」等晚到结果，
+         * 避免已点「视频」后仍被上一次科普分类解析覆盖并请求 businessType=SCIENCE。
+         */
+        let hosCategoryNavNonce = 0;
+
+        function bumpHosCategoryNavNonce() {
+            hosCategoryNavNonce++;
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+
+        function isVideoChannelTab(bt) {
+            return HosNavLinks.isVideoChannelCategory({ businessType: bt });
+        }
+
+        function isTeacherStyleCat(cat) {
+            return !!(cat && HosNavLinks.isTeacherStyleCategory(cat));
+        }
+
+        function hideTeacherStyleBox() {
+            const box = document.getElementById('teacherStyleBox');
+            if (box) {
+                box.style.display = 'none';
+            }
+        }
+
+        function showTeacherStyleBox() {
+            const box = document.getElementById('teacherStyleBox');
+            const contentBox = document.getElementById('contentBox');
+            const subEl = document.getElementById('videoSubCategories');
+            if (subEl) {
+                subEl.style.display = 'none';
+            }
+            if (contentBox) {
+                contentBox.style.display = 'none';
+            }
+            if (box) {
+                box.style.display = 'block';
+            }
+        }
+
+        function mergeRootNavFields(cat) {
+            if (!cat) {
+                return cat;
+            }
+            const row = findRootNavRowByCode(cat.categoryCode)
+                || (cat.categoryId != null ? findRootNavRow(cat.categoryId) : null);
+            if (!row) {
+                return cat;
+            }
+            return Object.assign({}, row, cat, {
+                categoryCode: cat.categoryCode || row.categoryCode,
+                categoryName: cat.categoryName || row.categoryName,
+                businessType: cat.businessType || row.businessType
+            });
+        }
+
+        /** 按 categoryCode 拉取分类（一级栏目也走接口以拿到 categoryId） */
+        function fetchCategoryByCode(categoryCode) {
+            const code = String(categoryCode || '').trim();
+            if (!code) {
+                return Promise.resolve(null);
+            }
+            const local = findRootNavRowByCode(code);
+            return categoryFetch('/api/hoshealth/categories/code/' + encodeURIComponent(code))
+                .then(function (data) {
+                    const remote = (data.code === 0 && data.data) ? data.data : null;
+                    if (remote) {
+                        return mergeRootNavFields(remote);
+                    }
+                    return local ? mergeRootNavFields(Object.assign({ parentId: 0 }, local)) : null;
+                })
+                .catch(function () {
+                    return local ? mergeRootNavFields(Object.assign({ parentId: 0 }, local)) : null;
+                });
+        }
+
+        /** 启动时为一級栏目补全 categoryId，避免分类页切换时链接/列表失效 */
+        function enrichRootNavCategories() {
+            const tasks = rootNavCategories.map(function (cat) {
+                const code = HosNavLinks.normCode(cat);
+                if (!code) {
+                    return Promise.resolve();
+                }
+                return categoryFetch('/api/hoshealth/categories/code/' + encodeURIComponent(code))
+                    .then(function (res) {
+                        if (res.code === 0 && res.data) {
+                            cat.categoryId = res.data.categoryId;
+                            cat.categoryName = res.data.categoryName || cat.categoryName;
+                            cat.businessType = res.data.businessType || cat.businessType;
+                            cat.parentId = res.data.parentId != null ? res.data.parentId : 0;
+                            cat.coverImage = res.data.coverImage;
+                        }
+                    })
+                    .catch(function () {});
+            });
+            return Promise.all(tasks);
+        }
+
+        function fetchCategoryById(categoryId) {
+            if (categoryId == null || categoryId === '') {
+                return Promise.resolve(null);
+            }
+            return categoryFetch('/api/hoshealth/categories/' + encodeURIComponent(categoryId))
+                .then(function (data) {
+                    return (data.code === 0 && data.data) ? data.data : null;
+                })
+                .catch(function () { return null; });
+        }
+
+        /** 导航文案等纯文本转义 */
+        function escapeHtmlText(s) {
+            if (s == null || s === undefined) {
+                return '';
+            }
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        /** HTML 属性值转义 */
+        function escapeAttr(s) {
+            if (s == null || s === undefined) {
+                return '';
+            }
+            return String(s)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;');
+        }
+
+        /** 列表摘要：去掉 HTML，避免图文正文污染卡片 */
+        function plainTextSnippet(html, maxLen) {
+            var text = String(html == null ? '' : html)
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/&nbsp;/gi, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!text) {
+                return '';
+            }
+            var limit = maxLen || 80;
+            return text.length > limit ? (text.slice(0, limit) + '…') : text;
+        }
+
+        function sortNavByDisplayOrder(list) {
+            return (list || []).slice().sort(function (a, b) {
+                const sa = a.sortOrder != null ? Number(a.sortOrder) : 2147483647;
+                const sb = b.sortOrder != null ? Number(b.sortOrder) : 2147483647;
+                if (sa !== sb) {
+                    return sa - sb;
+                }
+                return (Number(a.categoryId) || 0) - (Number(b.categoryId) || 0);
+            });
+        }
+
+        function renderCategoryNav() {
+            const el = document.getElementById('categoryNavInner');
+            if (!el) {
+                return;
+            }
+            let html = '<a class="active" href="#" data-nav-role="all" onclick="return switchTabFromNav(this);">' + i18n('nav.all', '所有') + '</a>';
+            if (window.HosContact && typeof window.HosContact.getNavLinkHtml === 'function') {
+                html += window.HosContact.getNavLinkHtml();
+            }
+            sortNavByDisplayOrder(rootNavCategories).forEach(cat => {
+                const name = escapeHtmlText(cat.categoryName || '');
+                const rawCode = escapeAttr(HosNavLinks.normCode(cat));
+                html += '<a href="#" data-category-code="' + rawCode
+                    + '" onclick="return switchTabFromNav(this);">' + name + '</a>';
+            });
+            el.innerHTML = html;
+            if (window.HosContact && typeof window.HosContact.initWechatOpenTags === 'function') {
+                window.HosContact.initWechatOpenTags();
+            }
+        }
+
+        function switchTabFromNav(el) {
+            if (!el) {
+                return false;
+            }
+            const ccode = el.getAttribute('data-category-code');
+            if (!ccode) {
+                switchTab('ALL', null);
+                return false;
+            }
+            const row = findRootNavRowByCode(ccode);
+            if (!row || !row.businessType) {
+                return false;
+            }
+            if (HosNavLinks.isTeacherStyleCategory(row)) {
+                switchTab('TEACHER_STYLE', ccode);
+                return false;
+            }
+            switchTab(String(row.businessType).trim().toUpperCase(), ccode);
+            return false;
+        }
+
+        /** 高亮顶栏：「所有」无 categoryCode；其它项按一级栏目编码匹配 */
+        function activateNavTab(type, rootCategoryCode) {
+            if (window.HosNavLinks && typeof window.HosNavLinks.applyCategoryNavActive === 'function') {
+                window.HosNavLinks.applyCategoryNavActive(type, rootCategoryCode);
+                return;
+            }
+        }
+
+        /** 视频子库深链：高亮一级「视频」tab */
+        function activateFirstVideoChannelNavTab() {
+            activateNavTab('VIDEO', HosNavLinks.VIDEO_LIBRARY_CODE);
+        }
+
+        function resolveContentsApiBusinessType(tabBusinessType) {
+            return HosNavLinks.resolveContentBusinessType(tabBusinessType) || '';
+        }
+
+        /**
+         * 根据分类详情解析首屏（首页仅带 categoryId、或旧链接仅带 categoryId 时不再默认当成视频）。
+         */
+        function applyFromResolvedCategory(cat) {
+            cat = mergeRootNavFields(cat);
+            if (isTeacherStyleCat(cat)) {
+                currentType = 'TEACHER_STYLE';
+                activateNavTab('TEACHER_STYLE', HosNavLinks.TEACHER_STYLE_CODE);
+                showTeacherStyleBox();
+                loadTeacherStyleList(cat.categoryId);
+                return;
+            }
+            hideTeacherStyleBox();
+            const bt = String(cat.businessType || '').trim().toUpperCase();
+            const parentId = Number(cat.parentId != null ? cat.parentId : 0);
+            currentType = bt;
+
+            const subEl = document.getElementById('videoSubCategories');
+            const contentBox = document.getElementById('contentBox');
+
+            if (bt === 'VIDEO' || bt === 'VIDEO_LIBRARY') {
+                if (parentId === 0) {
+                    activateNavTab(bt, cat.categoryCode);
+                    if (subEl) {
+                        subEl.style.display = 'flex';
+                    }
+                    if (contentBox) {
+                        contentBox.style.display = 'none';
+                    }
+                    loadVideoSubCategories(bt);
+                } else {
+                    activateFirstVideoChannelNavTab();
+                    if (subEl) {
+                        subEl.style.display = 'none';
+                    }
+                    if (contentBox) {
+                        contentBox.style.display = 'block';
+                    }
+                    loadContentList('VIDEO', cat.categoryId);
+                }
+                return;
+            }
+
+            if (parentId === 0) {
+                activateNavTab(bt, cat.categoryCode);
+            } else {
+                activateNavTab(bt, HosNavLinks.VIDEO_LIBRARY_CODE);
+            }
+            if (subEl) {
+                subEl.style.display = 'none';
+            }
+            if (contentBox) {
+                contentBox.style.display = 'block';
+            }
+            loadContentList(bt, cat.categoryId);
+        }
+
+        function parseTeacherJobTitle(item) {
+            if (!item || !item.extendData) {
+                return '';
+            }
+            try {
+                const ext = typeof item.extendData === 'string' ? JSON.parse(item.extendData) : item.extendData;
+                return (ext.job_title || '').trim();
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function renderTeacherGrid(list) {
+            const el = document.getElementById('teacherGrid');
+            if (!el) {
+                return;
+            }
+            if (!list || list.length === 0) {
+                el.innerHTML = '<div class="teacher-empty">' + i18n('empty.noTeacher', '暂无教师信息') + '</div>';
+                return;
+            }
+            el.innerHTML = list.map(function (item) {
+                const cover = (item.coverImage || '').trim();
+                const href = '/hoshealth/teacher/' + item.contentId;
+                const name = escapeHtmlText(item.title || '');
+                const jobTitle = escapeHtmlText(parseTeacherJobTitle(item));
+                return (
+                    '<a class="teacher-card" href="' + href + '" data-teacher-id="' + escapeAttr(String(item.contentId)) + '">' +
+                    '<div class="teacher-card-photo">' +
+                    (cover ? '<img src="' + escapeAttr(cover) + '" alt="' + name + '">' : '<span class="teacher-card-placeholder">' + i18n('empty.noPhoto', '暂无照片') + '</span>') +
+                    '</div>' +
+                    '<div class="teacher-card-body">' +
+                    '<div class="teacher-card-name">' + name + '</div>' +
+                    (jobTitle ? '<div class="teacher-card-title">' + jobTitle + '</div>' : '') +
+                    '</div></a>'
+                );
+            }).join('');
+        }
+
+        function parseContentRowsForTeacher(res) {
+            if (!res || res.code !== 0) {
+                return null;
+            }
+            const payload = res.data;
+            if (payload && Array.isArray(payload.rows)) {
+                return payload.rows;
+            }
+            if (Array.isArray(res.rows)) {
+                return res.rows;
+            }
+            if (Array.isArray(payload)) {
+                return payload;
+            }
+            return [];
+        }
+
+        function loadTeacherStyleList(categoryId) {
+            const grid = document.getElementById('teacherGrid');
+            if (grid) {
+                grid.innerHTML = '<div class="teacher-loading" data-i18n="empty.loadingEllipsis">加载中…</div>';
+            }
+            const requestNonce = hosCategoryNavNonce;
+
+            function fetchTeachers(cid) {
+                if (!cid) {
+                    if (grid) {
+                        grid.innerHTML = '<div class="teacher-empty">' + i18n('empty.teacherCategoryMissing', '未配置教师风采栏目') + '</div>';
+                    }
+                    return Promise.resolve();
+                }
+                return categoryFetch('/api/hoshealth/contents?businessType=TEACHER&categoryId=' + encodeURIComponent(cid)
+                    + '&pageNum=1&pageSize=50')
+                    .then(function (res) {
+                        if (requestNonce !== hosCategoryNavNonce) {
+                            return;
+                        }
+                        const rows = parseContentRowsForTeacher(res);
+                        if (rows === null) {
+                            throw new Error((res && res.msg) || i18n('empty.loadFailedShort', '加载失败'));
+                        }
+                        const sorted = window.HosTeacherList && HosTeacherList.sortByDisplayOrder
+                            ? HosTeacherList.sortByDisplayOrder(rows)
+                            : rows;
+                        renderTeacherGrid(sorted);
+                        if (window.HosTeacherModal) {
+                            HosTeacherModal.tryOpenPending();
+                        }
+                    });
+            }
+
+            if (categoryId) {
+                fetchTeachers(categoryId).catch(function () {
+                    if (requestNonce !== hosCategoryNavNonce) {
+                        return;
+                    }
+                    if (grid) {
+                        grid.innerHTML = '<div class="teacher-empty">' + i18n('empty.loadFailed', '加载失败，请稍后重试') + '</div>';
+                    }
+                });
+                return;
+            }
+            fetchCategoryByCode(HosNavLinks.TEACHER_STYLE_CODE).then(function (cat) {
+                if (requestNonce !== hosCategoryNavNonce) {
+                    return;
+                }
+                return fetchTeachers(cat && cat.categoryId);
+            }).catch(function () {
+                if (requestNonce !== hosCategoryNavNonce) {
+                    return;
+                }
+                if (grid) {
+                    grid.innerHTML = '<div class="teacher-empty">' + i18n('empty.loadFailed', '加载失败，请稍后重试') + '</div>';
+                }
+            });
+        }
+
+        function applyUrlStateAndLoad() {
+            const codeParam = (urlParams.get('categoryCode') || '').trim();
+            const typeParam = (urlParams.get('type') || '').trim();
+            const categoryIdParam = urlParams.get('categoryId');
+            const openTeacher = (urlParams.get('openTeacher') || '').trim();
+            if (openTeacher && window.HosTeacherModal) {
+                HosTeacherModal.queueOpen(openTeacher);
+            }
+            let targetCode = codeParam;
+            if (openTeacher && !targetCode) {
+                targetCode = HosNavLinks.TEACHER_STYLE_CODE;
+            }
+            if (!targetCode && typeParam) {
+                targetCode = LEGACY_TYPE_TO_CODE[typeParam.toUpperCase()] || '';
+            }
+            if (!targetCode && categoryIdParam) {
+                const row = findRootNavRow(categoryIdParam);
+                if (row) {
+                    targetCode = HosNavLinks.normCode(row);
+                } else {
+                    const nonceWhenFetchStarted = hosCategoryNavNonce;
+                    fetchCategoryById(categoryIdParam).then(function (cat) {
+                        if (nonceWhenFetchStarted !== hosCategoryNavNonce) {
+                            return;
+                        }
+                        if (cat) {
+                            applyFromResolvedCategory(cat);
+                        } else {
+                            currentType = 'ALL';
+                            activateNavTab('ALL', null);
+                            hideTeacherStyleBox();
+                            document.getElementById('videoSubCategories').style.display = 'none';
+                            document.getElementById('contentBox').style.display = 'block';
+                            loadContentList();
+                        }
+                    });
+                    return;
+                }
+            }
+
+            if (!targetCode) {
+                targetCode = HosNavLinks.VIDEO_LIBRARY_CODE;
+            }
+
+            const rootRow = findRootNavRowByCode(targetCode);
+            if (rootRow) {
+                applyFromResolvedCategory(Object.assign({ parentId: 0 }, rootRow));
+                return;
+            }
+
+            const nonceWhenFetchStarted = hosCategoryNavNonce;
+            fetchCategoryByCode(targetCode).then(function (cat) {
+                if (nonceWhenFetchStarted !== hosCategoryNavNonce) {
+                    return;
+                }
+                if (cat) {
+                    applyFromResolvedCategory(cat);
+                } else {
+                    currentType = 'ALL';
+                    activateNavTab('ALL', null);
+                    hideTeacherStyleBox();
+                    document.getElementById('videoSubCategories').style.display = 'none';
+                    document.getElementById('contentBox').style.display = 'block';
+                    loadContentList();
+                }
+            });
+        }
+
+        enrichRootNavCategories().then(function () {
+            renderCategoryNav();
+            if (window.HosTeacherModal) {
+                HosTeacherModal.bindTeacherGrid();
+            }
+            applyUrlStateAndLoad();
+        });
+
+        function switchTab(type, rootCategoryCode) {
+            bumpHosCategoryNavNonce();
+            currentType = type;
+            currentPage = 1;
+
+            const navRootCode = rootCategoryCode != null ? String(rootCategoryCode).trim() : '';
+            const navRow = navRootCode ? findRootNavRowByCode(navRootCode) : null;
+            if (navRow && HosNavLinks.isTeacherStyleCategory(navRow)) {
+                currentType = 'TEACHER_STYLE';
+                activateNavTab('TEACHER_STYLE', navRootCode || HosNavLinks.TEACHER_STYLE_CODE);
+                showTeacherStyleBox();
+                loadTeacherStyleList(navRow.categoryId);
+                return;
+            }
+            hideTeacherStyleBox();
+            activateNavTab(type === 'ALL' ? 'ALL' : type, navRootCode);
+
+            if (isVideoChannelTab(type)) {
+                // 隐藏内容列表，显示子分类列表
+                const subCategoriesContainer = document.getElementById('videoSubCategories');
+                const contentBox = document.getElementById('contentBox');
+                if (subCategoriesContainer) {
+                    subCategoriesContainer.style.display = 'flex';
+                }
+                if (contentBox) {
+                    contentBox.style.display = 'none';
+                }
+                loadVideoSubCategories(type);
+            } else {
+                // 隐藏子分类列表，显示内容列表
+                const subCategoriesContainer = document.getElementById('videoSubCategories');
+                const contentBox = document.getElementById('contentBox');
+                if (subCategoriesContainer) {
+                    subCategoriesContainer.style.display = 'none';
+                }
+                if (contentBox) {
+                    contentBox.style.display = 'block';
+                }
+                const listCategoryId = navRow ? navRow.categoryId : null;
+                loadContentList(type, listCategoryId);
+            }
+        }
+        
+        function loadVideoSubCategories(type) {
+            // 显示子分类列表，隐藏内容列表
+            const subCategoriesContainer = document.getElementById('videoSubCategories');
+            const contentBox = document.getElementById('contentBox');
+            
+            if (!subCategoriesContainer || !contentBox) {
+                console.error('容器元素不存在');
+                return;
+            }
+            
+            subCategoriesContainer.style.display = 'flex';
+            contentBox.style.display = 'none';
+            
+            // 显示加载中
+            subCategoriesContainer.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.loading', '加载中...') + '</div>';
+
+            const requestNonce = hosCategoryNavNonce;
+
+            // 获取视频的子分类（须带登录态，后端按可见视频过滤）
+            categoryFetch('/api/hoshealth/categories?businessType=VIDEO_LIBRARY')
+                .then(data => {
+                    if (requestNonce !== hosCategoryNavNonce) {
+                        return;
+                    }
+                    console.log('API返回数据:', data);
+                    if (data.code === 0 && data.data && Array.isArray(data.data)) {
+                        const categories = data.data;
+                        console.log('所有分类:', categories);
+                        // 过滤系统根节点（VIDEO_LIBRARY），其余视频库都展示
+                        const subCategories = categories.filter(function (cat) {
+                            return !HosNavLinks.isVideoRootCategory(cat);
+                        });
+                        subCategories.sort(function (a, b) {
+                            const sa = a.sortOrder != null ? Number(a.sortOrder) : 2147483647;
+                            const sb = b.sortOrder != null ? Number(b.sortOrder) : 2147483647;
+                            if (sa !== sb) {
+                                return sa - sb;
+                            }
+                            return (Number(a.categoryId) || 0) - (Number(b.categoryId) || 0);
+                        });
+                        console.log('过滤后的子分类:', subCategories);
+                        if (subCategories.length > 0) {
+                            renderVideoSubCategories(subCategories, type);
+                        } else {
+                            subCategoriesContainer.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.noSuitableCourse', '暂无适合你的课程') + '</div>';
+                        }
+                    } else {
+                        console.error('API返回错误:', data);
+                        subCategoriesContainer.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.loadFailWithMsg', '加载失败: {msg}', {msg: (data.msg || i18n('empty.unknownError', '未知错误'))}) + '</div>';
+                    }
+                })
+                .catch(error => {
+                    if (requestNonce !== hosCategoryNavNonce) {
+                        return;
+                    }
+                    console.error('加载子分类失败:', error);
+                    subCategoriesContainer.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.loadFailWithMsg', '加载失败: {msg}', {msg: error.message}) + '</div>';
+                });
+        }
+        
+        const VIDEO_SUB_BG_CYCLE = [
+            '/static/hoshealth/images/channel/video_sub_bg_1.png',
+            '/static/hoshealth/images/channel/video_sub_bg_2.png',
+            '/static/hoshealth/images/channel/video_sub_bg_3.png',
+            '/static/hoshealth/images/channel/video_sub_bg_4.png'
+        ];
+
+        function normalizeSubCategoryCoverUrl(raw) {
+            const s = (raw || '').trim();
+            if (!s) {
+                return '';
+            }
+            if (/^https?:\/\//i.test(s)) {
+                return s;
+            }
+            if (s.startsWith('/static/') || s.startsWith('/profile/') || s.startsWith('/hoshealth/')) {
+                return s;
+            }
+            if (s.startsWith('/')) {
+                return s;
+            }
+            return '/' + s.replace(/^\/+/, '');
+        }
+
+        function resolveSubCategoryCover(cat, index) {
+            const fromDb = normalizeSubCategoryCoverUrl(cat && cat.coverImage);
+            if (fromDb) {
+                return fromDb;
+            }
+            const i = Number(index) || 0;
+            return VIDEO_SUB_BG_CYCLE[((i % VIDEO_SUB_BG_CYCLE.length) + VIDEO_SUB_BG_CYCLE.length) % VIDEO_SUB_BG_CYCLE.length];
+        }
+
+        function renderVideoSubCategories(categories, type) {
+            const container = document.getElementById('videoSubCategories');
+            if (!container) {
+                console.error('容器元素不存在');
+                return;
+            }
+            
+            if (!categories || categories.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:50px;color:#999;">' + i18n('empty.noSuitableCourse', '暂无适合你的课程') + '</div>';
+                return;
+            }
+            
+            // 确保容器可见（须为 flex，否则单行横滑失效）
+            container.style.display = 'flex';
+            
+            container.innerHTML = categories.map((cat, index) => {
+                const displayName = escapeHtmlText((cat.categoryName || '').trim() || i18n('category.unnamed', '未命名分类'));
+                const code = HosNavLinks.normCode(cat);
+                const coverImage = resolveSubCategoryCover(cat, index);
+                const href = '/hoshealth/category?categoryCode=' + encodeURIComponent(code);
+                return `
+                <a href="${href}" class="channel_video_item">
+                    <div class="channel_video_item_img" style="background-image:url('${coverImage}')">
+                        <p>${displayName}</p>
+                    </div>
+                </a>
+            `;
+            }).join('');
+            /*if(categories.length <= 5 && type === 'VIDEO'){
+                loadContentList(type, categories[0].categoryId, categories.length);
+                if (contentBox) {
+                    contentBox.style.display = 'block';
+                }
+            }*/
+            
+            console.log('子分类已渲染，数量:', categories.length);
+            console.log('容器内容:', container.innerHTML.substring(0, 200));
+        }
+        
+        function categoryFetch(url) {
+            if (window.HosRequest && typeof HosRequest.requestWithAuth === 'function') {
+                return HosRequest.requestWithAuth(url);
+            }
+            return fetch(url).then(function (response) { return response.json(); });
+        }
+
+        function loadContentList(type, categoryId, categoriesLength) {
+            if (type != null && type !== '') {
+                currentType = type;
+            }
+            if (categoryId !== undefined) {
+                lastListCategoryId = categoryId;
+            }
+            const listTabType = currentType;
+            let url = '/api/hoshealth/contents?pageNum=' + currentPage + '&pageSize=' + pageSize;
+            if (listTabType !== 'ALL') {
+                const apiBt = resolveContentsApiBusinessType(listTabType);
+                if (apiBt) {
+                    url += '&businessType=' + encodeURIComponent(apiBt);
+                }
+            } else {
+                url += '&excludeChannelCode=' + encodeURIComponent(HosNavLinks.TEACHER_STYLE_CODE);
+            }
+            if (categoryId) {
+                url += '&categoryId=' + categoryId;
+            }
+
+            const requestNonce = hosCategoryNavNonce;
+
+            categoryFetch(url)
+                .then(data => {
+                    if (requestNonce !== hosCategoryNavNonce) {
+                        return;
+                    }
+                    if (data.code === 0) {
+                        // API返回格式：{code:0, data:{rows:[], total:77}}
+                        const rows = (data.data && data.data.rows) ? data.data.rows : (data.rows || []);
+                        /*if(categoriesLength<=5 && type === 'VIDEO'){
+                            renderContentList(rows.slice(0, 5), type);
+                        }else {
+                            renderContentList(rows, type);
+                        }*/
+                        renderContentList(rows, listTabType);
+                        hydrateInteractionStates(rows);
+                    }
+                })
+                .catch(error => {
+                    if (requestNonce !== hosCategoryNavNonce) {
+                        return;
+                    }
+                    console.error('加载失败:', error);
+                });
+        }
+        /** 科普列表：scienceJumpUrl 有值则直跳外链，否则进本站详情 */
+        function resolveScienceListHref(item) {
+            if (!item) {
+                return 'javascript:void(0)';
+            }
+            const u = (item.scienceJumpUrl || '').trim();
+            if (u) {
+                return u;
+            }
+            return '/hoshealth/content/' + item.contentId;
+        }
+
+        function isScienceExternalJump(item) {
+            return !!(item && (item.scienceJumpUrl || '').trim());
+        }
+
+        function renderContentList(list, type) {
+            const container = document.getElementById('contentList');
+            if (list.length === 0) {
+                const emptyText = (type === 'VIDEO' || type === 'VIDEO_LIBRARY')
+                    ? i18n('empty.noSuitable', '暂无适合你的内容')
+                    : i18n('empty.noContent', '暂无内容');
+                container.innerHTML = '<div style="text-align:center;padding:50px;color:#999;width:100%;">' + emptyText + '</div>';
+                return;
+            }
+            console.log(type)
+            if(type === 'SCIENCE'){
+                container.innerHTML = list.map(item => {
+                    const href = resolveScienceListHref(item);
+                    const ext = isScienceExternalJump(item);
+                    const targetRel = ext ? ' target="_blank" rel="noopener noreferrer"' : '';
+                    const titleText = String(item.title || '').trim();
+                    const rawSnippet = plainTextSnippet(item.contentDesc, 72);
+                    // 摘要为空或与标题相同/重复时不展示，避免标题出现两遍
+                    const showSnippet = !!rawSnippet && rawSnippet !== titleText
+                        && rawSnippet.indexOf(titleText) !== 0;
+                    const snippetHtml = showSnippet
+                        ? '<div class="research_text"><p>' + escapeHtmlText(rawSnippet) + '</p></div>'
+                        : '';
+                    return `
+                        <a class="video_item" href="${escapeAttr(href)}"${targetRel}>
+                            <div class="video_imgs">
+                                <img class="video_img" src="${item.coverImage}" alt="${escapeAttr(item.title)}">
+                            </div>
+                            <div class="video_content">
+                                <div class="title">${escapeHtmlText(titleText)}</div>
+                                ${snippetHtml}
+                                <div class="stats-row">${renderInteractionStats(item)}</div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            }else {
+                container.innerHTML = list.map(item => {
+                    console.log(item.businessType)
+                    const isVideo = item.businessType === 'VIDEO';
+                    const metaHtml = formatListMeta(item, type);
+                    const coverHtml = item.coverImage
+                        ? `<img class="video_img" src="${item.coverImage}" alt="${item.title}">`
+                        : '';
+                    const playHtml = isVideo
+                        ? '<img class="video_play" src="/static/hoshealth/images/play.png" alt="' + i18n('alt.play', '播放') + '">'
+                        : '';
+                    const imgsBlock = (item.coverImage || isVideo)
+                        ? `<div class="video_imgs">${coverHtml}${playHtml}</div>`
+                        : '';
+
+                    return `
+                         <a class="video_item" href="/hoshealth/content/${item.contentId}">
+                            ${imgsBlock}
+                            <div class="video_content">
+                                <div class="title">${item.title}</div>
+                                ${metaHtml ? '<div class="meta-row">' + metaHtml + '</div>' : ''}
+                                <div class="stats-row">${renderInteractionStats(item)}</div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+
+        }
+
+        
+        function formatDate(dateStr) {
+            return window.HosRender ? window.HosRender.formatDate(dateStr) : '';
+        }
+
+        function formatListMeta(item, listType) {
+            if (!window.HosRender) {
+                return '';
+            }
+            var unit = String(item && item.authorUnit || '').trim();
+            if (listType === 'SCHEDULE') {
+                if (!unit) {
+                    return '';
+                }
+                return '<span class="meta-unit">' + window.HosRender.escapeHtml(unit) + '</span>';
+            }
+            return window.HosRender.formatListMeta(item);
+        }
+
+        function renderInteractionStats(item) {
+            const state = listInteractionState[item.contentId] || { liked: false, favorited: false };
+            if (window.HosInteraction && window.HosInteraction.renderListStats) {
+                return window.HosInteraction.renderListStats(item, state, {
+                    like: 'toggleListLike',
+                    favorite: 'toggleListFavorite'
+                });
+            }
+            return '';
+        }
+
+        function iconSvg(type) {
+            return window.HosRender ? window.HosRender.iconSvg(type) : '';
+        }
+
+        function resolveHosUserId() {
+            return window.HosAuth ? window.HosAuth.resolveHosUserId() : '';
+        }
+
+        function resolveHosToken() {
+            return window.HosAuth ? window.HosAuth.resolveHosToken() : '';
+        }
+
+        function getAuthHeaders() {
+            return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+        }
+
+        function ensureHosLogin(nextAction) {
+            return window.HosAuth ? window.HosAuth.ensureHosLogin(nextAction) : false;
+        }
+
+        function hydrateInteractionStates(list) {
+            const userId = resolveHosUserId();
+            if (!userId || !Array.isArray(list) || list.length === 0) {
+                return;
+            }
+            list.forEach(item => {
+                fetch('/api/hoshealth/content/' + item.contentId + '/interaction/status', {
+                    headers: getAuthHeaders()
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.code !== 0 || !data.data) {
+                            return;
+                        }
+                        listInteractionState[item.contentId] = {
+                            liked: !!data.data.liked,
+                            favorited: !!data.data.favorited
+                        };
+                        const likeCountNode = document.getElementById('likeCount-' + item.contentId);
+                        const statsContainer = likeCountNode ? likeCountNode.closest('.interaction-stats') : null;
+                        if (statsContainer) {
+                            statsContainer.outerHTML = renderInteractionStats(item);
+                        }
+                    });
+            });
+        }
+
+        function toggleListLike(event, contentId) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!ensureHosLogin(function () { toggleListLike(event, contentId); })) {
+                return;
+            }
+            const liked = !!(listInteractionState[contentId] && listInteractionState[contentId].liked);
+            fetch('/api/hoshealth/content/' + contentId + '/like', {
+                method: liked ? 'DELETE' : 'POST',
+                headers: getAuthHeaders()
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.opFail', '操作失败'));
+                        return;
+                    }
+                    listInteractionState[contentId] = listInteractionState[contentId] || {};
+                    listInteractionState[contentId].liked = !liked;
+                    const countEl = document.getElementById('likeCount-' + contentId);
+                    if (countEl) {
+                        countEl.textContent = Math.max(0, Number(countEl.textContent || 0) + (liked ? -1 : 1));
+                    }
+                    event.currentTarget.classList.toggle('active', !liked);
+                });
+        }
+
+        function toggleListFavorite(event, contentId) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!ensureHosLogin(function () { toggleListFavorite(event, contentId); })) {
+                return;
+            }
+            const favorited = !!(listInteractionState[contentId] && listInteractionState[contentId].favorited);
+            fetch('/api/hoshealth/content/' + contentId + '/favorite', {
+                method: favorited ? 'DELETE' : 'POST',
+                headers: getAuthHeaders()
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || i18n('toast.opFail', '操作失败'));
+                        return;
+                    }
+                    listInteractionState[contentId] = listInteractionState[contentId] || {};
+                    listInteractionState[contentId].favorited = !favorited;
+                    const countEl = document.getElementById('favoriteCount-' + contentId);
+                    if (countEl) {
+                        countEl.textContent = Math.max(0, Number(countEl.textContent || 0) + (favorited ? -1 : 1));
+                    }
+                    event.currentTarget.classList.toggle('active', !favorited);
+                });
+        }
+
+        function parseExtendData(rawData) {
+            if (!rawData) {
+                return {};
+            }
+            if (typeof rawData === 'object') {
+                return rawData;
+            }
+            try {
+                return JSON.parse(rawData);
+            } catch (e) {
+                console.warn('解析extendData失败:', e);
+                return {};
+            }
+        }
+
+        document.addEventListener('hos:localechange', function () {
+            // 语言切换后必须按新 lang 重新拉分类/内容（中英分类 id、名称不同）
+            try {
+                if (typeof bumpHosCategoryNavNonce === 'function') {
+                    bumpHosCategoryNavNonce();
+                }
+                currentPage = 1;
+                lastListCategoryId = null;
+                if (window.HosI18n) {
+                    HosI18n.apply(document);
+                }
+                // 切语言后分类主键会变：丢掉 URL 里旧 lang 的 categoryId，改按栏目 code 解析
+                var stickyCode = (urlParams.get('categoryCode') || '').trim();
+                if (!stickyCode && currentType === 'TEACHER_STYLE') {
+                    stickyCode = HosNavLinks.TEACHER_STYLE_CODE;
+                } else if (!stickyCode && currentType && currentType !== 'ALL') {
+                    stickyCode = LEGACY_TYPE_TO_CODE[String(currentType).toUpperCase()] || String(currentType);
+                }
+                if (stickyCode) {
+                    urlParams.set('categoryCode', stickyCode);
+                    urlParams.delete('categoryId');
+                }
+                if (typeof enrichRootNavCategories === 'function' && typeof applyUrlStateAndLoad === 'function') {
+                    enrichRootNavCategories().then(function () {
+                        if (typeof renderCategoryNav === 'function') {
+                            renderCategoryNav();
+                        }
+                        applyUrlStateAndLoad();
+                    }).catch(function () {
+                        if (typeof applyUrlStateAndLoad === 'function') {
+                            applyUrlStateAndLoad();
+                        }
+                    });
+                    return;
+                }
+                // 兜底：教师风采直接按 code 重拉
+                if (currentType === 'TEACHER_STYLE' && typeof loadTeacherStyleList === 'function') {
+                    loadTeacherStyleList(null);
+                    return;
+                }
+                // 兜底：视频库页至少重拉子分类
+                if (typeof isVideoChannelTab === 'function' && isVideoChannelTab(currentType)
+                    && typeof loadVideoSubCategories === 'function') {
+                    var subEl = document.getElementById('videoSubCategories');
+                    if (subEl && subEl.style.display !== 'none') {
+                        loadVideoSubCategories(currentType);
+                        return;
+                    }
+                }
+                if (typeof loadContentList === 'function') {
+                    loadContentList(currentType, lastListCategoryId);
+                }
+            } catch (e) { /* ignore */ }
+        });
+    </script>
+    <script src="/static/hoshealth/js/hos-teacher-list.js?v=20261104a"></script>
+    <script src="/static/hoshealth/js/hos-teacher-modal.js?v=20261104a"></script>
+    <script src="/static/hoshealth/js/hos-auth-modal.js"></script>
+    <script type="text/javascript">
+        document.body.style.visibility = "visible";
+    </script>
+</body>
+</html>

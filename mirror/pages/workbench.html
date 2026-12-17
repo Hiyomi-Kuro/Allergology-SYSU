@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>智慧课堂 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/smart.css?v=20261104b">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+<div id="container" class="container smart-shell">
+<div id="smartApp" class="smart-app">
+    <div id="smartLoading" class="smart-loading" data-i18n="smart.loading">正在进入智慧课堂…</div>
+    <div id="smartMain" style="display:none;">
+        <header id="smartHeroHome" class="smart-topbar">
+            <div class="smart-topbar-main">
+                <div>
+                    <div id="smartBrand" class="smart-brand" data-i18n="smart.brand">智慧课堂</div>
+                    <div id="smartGreet" class="smart-greet"></div>
+                </div>
+                <div class="smart-topbar-actions">
+                    <div class="hos-lang-switch" role="group" aria-label="Language">
+                        <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+                        <span class="hos-lang-sep" aria-hidden="true">|</span>
+                        <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+                    </div>
+                    <a id="smartMsgBell" class="smart-bell" href="#/messages" data-i18n-attr="aria-label:smart.msg" aria-label="消息">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9.2a6 6 0 0 1 12 0c0 4.2 1.6 5.4 1.6 5.4H4.4S6 13.4 6 9.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M10 18.2a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <header id="smartPagebar" class="smart-pagebar" style="display:none;">
+            <a class="smart-pagebar-back" href="#/home" data-i18n-attr="aria-label:smart.back" aria-label="返回">‹</a>
+            <div id="smartPageTitle" class="smart-pagebar-title">我的课程</div>
+            <div class="smart-pagebar-actions">
+                <div class="hos-lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+                    <span class="hos-lang-sep" aria-hidden="true">|</span>
+                    <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </header>
+        <main id="smartStage" class="smart-stage"></main>
+    </div>
+</div>
+
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+</div>
+<script src="/static/hoshealth/js/common/hos-avatar.js?v=20261027a"></script>
+<script src="/static/hoshealth/js/smart/http.js?v=20261104a"></script>
+<script src="/static/hoshealth/js/smart/ui.js?v=20261107a"></script>
+<script src="/static/hoshealth/js/smart/course-context.js?v=20261104a"></script>
+<script src="/static/hoshealth/js/smart/student-work.js?v=20261103a"></script>
+<script src="/static/hoshealth/js/smart/registry.js?v=20261026n"></script>
+<script src="/static/hoshealth/js/smart/modules/home.js?v=20261103a"></script>
+<script src="/static/hoshealth/js/smart/modules/courses.js?v=20261104a"></script>
+<script src="/static/hoshealth/js/smart/modules/homework.js?v=20261103a"></script>
+<script src="/static/hoshealth/js/smart/modules/exam.js?v=20261103a"></script>
+<script src="/static/hoshealth/js/smart/modules/resources.js?v=20261028b"></script>
+<script src="/static/hoshealth/js/smart/modules/groups.js?v=20261028b"></script>
+<script src="/static/hoshealth/js/smart/modules/todos.js?v=20261103a"></script>
+<script src="/static/hoshealth/js/smart/modules/schedule.js?v=20261104b"></script>
+<script src="/static/hoshealth/js/smart/modules/insights.js?v=20261027e"></script>
+<script src="/static/hoshealth/js/smart/modules/messages.js?v=20261105a"></script>
+<script src="/static/hoshealth/js/smart/shell.js?v=20261107a"></script>
+<script type="text/javascript">
+    document.body.style.visibility = "visible";
+    if (window.SmartShell && typeof window.SmartShell.boot === "function") {
+        window.SmartShell.boot();
+    }
+</script>
+</body>
+</html>

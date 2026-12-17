@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>代发授权 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        <div class="index_top">
+            <a href="/hoshealth/my" class="subpage-back" aria-label="返回" data-i18n="btn.back">‹ 返回</a>
+            <div class="logo_title" style="flex:1;text-align:center;" data-i18n="page.delegation">代发授权</div>
+            
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+        </div>
+        <div class="index_content subpage-pad">
+            <p class="delegation-intro" data-i18n="delegation.intro">运营方可申请代您发布教学内容。同意后即时生效，您可随时取消授权。</p>
+            <div id="gateMsg" class="my-empty" style="display:none;"></div>
+            <div id="mainWrap" style="display:none;">
+                <div class="delegation-section-title" data-i18n="delegation.section.pending">待您处理</div>
+                <div id="pendingWrap"></div>
+                <div class="delegation-section-title" style="margin-top:.28rem;" data-i18n="delegation.section.active">已授权</div>
+                <div id="activeWrap"></div>
+                <div class="delegation-section-title" style="margin-top:.28rem;" data-i18n="delegation.section.history">历史审批记录</div>
+                <p class="delegation-hint-muted" data-i18n="delegation.historyHint">含已拒绝、已撤销及已到期的记录</p>
+                <div id="historyWrap"></div>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+
+    <script src="/static/hoshealth/js/common/hos-auth.js"></script>
+    <script>
+        (function () {
+            function token() { return localStorage.getItem('hosToken'); }
+            function headers() {
+                return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+            }
+            function esc(s) {
+                return String(s == null ? '' : s)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+            }
+            function formatOp(row) {
+                var login = row.operatorLoginName || '';
+                var name = row.operatorUserName || '';
+                if (login && name) return login + '（' + name + '）';
+                return login || name || (window.HosI18n ? HosI18n.t('fallback.operator') : '运营账号');
+            }
+            function fmtTime(t) {
+                if (!t) return '-';
+                return String(t).replace('T', ' ').substring(0, 19);
+            }
+            var statusHistoryMap = {
+                REJECTED: (window.HosI18n ? HosI18n.t('delegation.status.rejected') : '已拒绝'),
+                REVOKED_TEACHER: (window.HosI18n ? HosI18n.t('delegation.status.teacherRevoke') : '老师解除代发授权'),
+                REVOKED_OPERATOR: (window.HosI18n ? HosI18n.t('delegation.status.end') : '结束授权'),
+                REVOKED_ADMIN: (window.HosI18n ? HosI18n.t('delegation.status.opsEnd') : '运营方终止授权'),
+                EXPIRED: (window.HosI18n ? HosI18n.t('delegation.status.expired') : '授权已到期')
+            };
+            function formatMyDelegationRevokedAdminLabel(d) {
+                if (!d || !d.status) {
+                    return '';
+                }
+                if (d.status === 'REVOKED_OPERATOR') {
+                    return (window.HosI18n ? HosI18n.t('delegation.status.end') : '结束授权');
+                }
+                if (d.status !== 'REVOKED_ADMIN') {
+                    return '';
+                }
+                var upd = (d.updateBy != null ? String(d.updateBy) : '').trim();
+                var cre = (d.createBy != null ? String(d.createBy) : '').trim();
+                if (upd && cre && upd === cre) {
+                    return (window.HosI18n ? HosI18n.t('delegation.status.applicantWithdraw') : '申请人撤回申请');
+                }
+                return (window.HosI18n ? HosI18n.t('delegation.status.adminEnd') : '管理员终止授权');
+            }
+            if (!token()) {
+                HosDialog.alert(window.HosI18n ? HosI18n.t('toast.loginRequired') : '请先登录');
+                location.href = '/hoshealth/my';
+                return;
+            }
+            var hdr = Object.assign({}, headers(), { 'X-Requested-With': 'XMLHttpRequest' });
+
+            var PENDING_START = (window.HosI18n ? HosI18n.t('delegation.pendingStart') : '同意后即时生效');
+
+            function loadLists() {
+                return Promise.all([
+                    fetch('/api/hoshealth/user/delegations/pending', { headers: hdr }).then(function (r) { return r.json(); }),
+                    fetch('/api/hoshealth/user/delegations/active', { headers: hdr }).then(function (r) { return r.json(); }),
+                    fetch('/api/hoshealth/user/delegations/history', { headers: hdr }).then(function (r) { return r.json(); })
+                ]);
+            }
+
+            function renderPending(rows, wrap) {
+                if (!rows.length) {
+                    wrap.innerHTML = '<div class="my-empty">' + (window.HosI18n ? HosI18n.t('empty.delegationPending') : '暂无待处理的申请') + '</div>';
+                    return;
+                }
+                var head = '<div class="delegation-table-scroll"><table class="delegation-data-table"><thead><tr>'
+                    + '<th>' + (window.HosI18n ? HosI18n.t('delegation.th.operator') : '运营账号') + '</th><th>' + (window.HosI18n ? HosI18n.t('delegation.th.applyTime') : '申请时间') + '</th><th>' + (window.HosI18n ? HosI18n.t('delegation.th.start') : '授权生效') + '</th><th>' + (window.HosI18n ? HosI18n.t('delegation.th.end') : '授权到期') + '</th><th>' + (window.HosI18n ? HosI18n.t('delegation.th.reason') : '申请说明') + '</th><th>' + (window.HosI18n ? HosI18n.t('delegation.th.action') : '操作') + '</th>'
+                    + '</tr></thead><tbody>';
+                var body = rows.map(function (d) {
+                    var id = d.delegationId;
+                    var rm = esc(d.remark || '—');
+                    var endCell = d.expireTime ? esc(fmtTime(d.expireTime)) : '—';
+                    return '<tr>'
+                        + '<td>' + esc(formatOp(d)) + '</td>'
+                        + '<td>' + esc(fmtTime(d.createTime)) + '</td>'
+                        + '<td class="delegation-cell-muted">' + esc(PENDING_START) + '</td>'
+                        + '<td>' + endCell + '</td>'
+                        + '<td>' + rm + '</td>'
+                        + '<td class="delegation-cell-actions">'
+                        + '<button type="button" class="primary-btn delegation-btn" data-act="approve" data-id="' + id + '">' + (window.HosI18n ? HosI18n.t('btn.approve') : '同意') + '</button> '
+                        + '<button type="button" class="secondary-btn delegation-btn" data-act="reject" data-id="' + id + '">拒绝</button>'
+                        + '</td></tr>';
+                }).join('');
+                wrap.innerHTML = head + body + '</tbody></table></div>';
+            }
+
+            function renderActive(rows, wrap) {
+                if (!rows.length) {
+                    wrap.innerHTML = '<div class="my-empty">' + (window.HosI18n ? HosI18n.t('empty.delegationActive') : '暂无已生效的授权') + '</div>';
+                    return;
+                }
+                var head = '<div class="delegation-table-scroll"><table class="delegation-data-table"><thead><tr>'
+                    + '<th>运营账号</th><th>生效时间</th><th>到期时间</th><th>操作</th>'
+                    + '</tr></thead><tbody>';
+                var body = rows.map(function (d) {
+                    var id = d.delegationId;
+                    var exp = d.expireTime ? esc(fmtTime(d.expireTime)) : '—';
+                    var btn = '<button type="button" class="secondary-btn delegation-btn" data-act="request-revoke" data-did="' + id + '">取消授权</button>';
+                    return '<tr>'
+                        + '<td>' + esc(formatOp(d)) + '</td>'
+                        + '<td>' + esc(fmtTime(d.activeTime)) + '</td>'
+                        + '<td>' + exp + '</td>'
+                        + '<td class="delegation-cell-actions">' + btn + '</td></tr>';
+                }).join('');
+                wrap.innerHTML = head + body + '</tbody></table></div>';
+            }
+
+            function renderHistory(rows, wrap) {
+                if (!rows.length) {
+                    wrap.innerHTML = '<div class="my-empty">' + (window.HosI18n ? HosI18n.t('empty.delegationHistory') : '暂无历史记录') + '</div>';
+                    return;
+                }
+                var head = '<div class="delegation-table-scroll"><table class="delegation-data-table"><thead><tr>'
+                    + '<th>运营账号</th><th>状态</th><th>申请时间</th><th>授权生效</th><th>授权到期</th><th>状态末次变更时间</th><th>申请说明</th><th>拒绝原因</th>'
+                    + '</tr></thead><tbody>';
+                var body = rows.map(function (d) {
+                    var stRaw = (d.status === 'REVOKED_ADMIN' || d.status === 'REVOKED_OPERATOR')
+                        ? formatMyDelegationRevokedAdminLabel(d)
+                        : (statusHistoryMap[d.status] || d.status || '—');
+                    var st = esc(stRaw);
+                    var op = esc(formatOp(d));
+                    var rej = (d.status === 'REJECTED' && d.teacherRejectReason) ? esc(d.teacherRejectReason) : '—';
+                    return '<tr>'
+                        + '<td>' + op + '</td>'
+                        + '<td>' + st + '</td>'
+                        + '<td>' + esc(fmtTime(d.createTime)) + '</td>'
+                        + '<td>' + esc(fmtTime(d.activeTime)) + '</td>'
+                        + '<td>' + esc(fmtTime(d.expireTime)) + '</td>'
+                        + '<td>' + esc(fmtTime(d.updateTime)) + '</td>'
+                        + '<td>' + esc(d.remark || '—') + '</td>'
+                        + '<td>' + rej + '</td></tr>';
+                }).join('');
+                wrap.innerHTML = head + body + '</tbody></table></div>';
+            }
+
+            function openRejectFlow(delegationId) {
+                HosDialog.prompt({
+                    title: (window.HosI18n ? HosI18n.t('dialog.rejectTitle') : '拒绝代发授权'),
+                    tip: (window.HosI18n ? HosI18n.t('dialog.rejectTip') : '选填拒绝原因，将反馈给申请人'),
+                    placeholder: (window.HosI18n ? HosI18n.t('dialog.rejectPlaceholder') : '请输入拒绝原因（选填）'),
+                    maxLength: 500,
+                    rows: 4,
+                    cancelText: '取消',
+                    confirmText: (window.HosI18n ? HosI18n.t('dialog.rejectConfirm') : '确认拒绝')
+                }).then(function (text) {
+                    if (text === null) {
+                        return;
+                    }
+                    if (text.length > 500) {
+                        HosDialog.alert((window.HosI18n ? HosI18n.t('validate.rejectLen') : '拒绝原因请控制在 500 字以内'));
+                        return;
+                    }
+                    HosDialog.confirm((window.HosI18n ? HosI18n.t('confirm.delegationReject') : '确认拒绝该代发授权申请吗？')).then(function (ok) {
+                        if (!ok) {
+                            return;
+                        }
+                        postReject(delegationId, text);
+                    });
+                });
+            }
+
+            function postReject(delegationId, reasonText) {
+                var body = '';
+                if (reasonText) {
+                    body = 'rejectReason=' + encodeURIComponent(reasonText);
+                }
+                fetch('/api/hoshealth/user/delegations/' + delegationId + '/reject', {
+                    method: 'POST',
+                    headers: Object.assign({}, hdr, { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }),
+                    body: body
+                }).then(function (r) { return r.json(); }).then(function (data) {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || '操作失败');
+                        return;
+                    }
+                    refresh();
+                }).catch(function () {
+                    HosDialog.alert('网络异常，请稍后重试');
+                });
+            }
+
+            function bindActions() {
+                document.getElementById('pendingWrap').onclick = function (e) {
+                    var btn = e.target.closest('[data-act]');
+                    if (!btn) return;
+                    var id = btn.getAttribute('data-id');
+                    var act = btn.getAttribute('data-act');
+                    if (act === 'approve') {
+                        HosDialog.confirm((window.HosI18n ? HosI18n.t('confirm.delegationApprove') : '确认同意该代发授权申请吗？同意后即时生效。')).then(function (ok) {
+                            if (!ok) return;
+                            postEmpty('/api/hoshealth/user/delegations/' + id + '/approve');
+                        });
+                    } else if (act === 'reject') {
+                        openRejectFlow(id);
+                    }
+                };
+                document.getElementById('activeWrap').onclick = function (e) {
+                    var btn = e.target.closest('[data-act]');
+                    if (!btn) return;
+                    var did = btn.getAttribute('data-did');
+                    var act = btn.getAttribute('data-act');
+                    if (act === 'request-revoke') {
+                        HosDialog.confirm('确认取消代发授权？取消后立即生效且不可撤回；系统将通知被授权运营。').then(function (ok) {
+                            if (!ok) return;
+                            postEmpty('/api/hoshealth/user/delegations/' + did + '/request-delayed-revoke');
+                        });
+                    }
+                };
+            }
+
+            function postEmpty(url) {
+                fetch(url, {
+                    method: 'POST',
+                    headers: Object.assign({}, hdr)
+                }).then(function (r) { return r.json(); }).then(function (data) {
+                    if (data.code !== 0) {
+                        HosDialog.alert(data.msg || '操作失败');
+                        return;
+                    }
+                    refresh();
+                }).catch(function () {
+                    HosDialog.alert('网络异常，请稍后重试');
+                });
+            }
+
+            function refresh() {
+                loadLists().then(function (triple) {
+                    var p = triple[0], a = triple[1], h = triple[2];
+                    if (p.code !== 0 || a.code !== 0 || h.code !== 0) {
+                        HosDialog.alert((p.msg || a.msg || h.msg) || '加载失败');
+                        return;
+                    }
+                    var pend = p.data || [];
+                    var act = a.data || [];
+                    var hist = h.data || [];
+                    renderPending(pend, document.getElementById('pendingWrap'));
+                    renderActive(act, document.getElementById('activeWrap'));
+                    renderHistory(hist, document.getElementById('historyWrap'));
+                });
+            }
+
+            fetch('/api/hoshealth/user/profile', { headers: hdr })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    var gate = document.getElementById('gateMsg');
+                    var main = document.getElementById('mainWrap');
+                    if (data.code !== 0 || !data.data) {
+                        gate.style.display = 'block';
+                        gate.textContent = (window.HosI18n ? HosI18n.t('gate.reloadLogin') : '无法加载用户信息，请重新登录。');
+                        return;
+                    }
+                    var pr = data.data;
+                    if (pr.identityType !== 'TEACHER' || pr.identityAuditStatus !== 'APPROVED') {
+                        gate.style.display = 'block';
+                        gate.innerHTML = (window.HosI18n ? HosI18n.t('gate.teacherOnly') : '本功能仅面向已通过身份审核的老师开放。') +
+                            '<div style="margin-top:.2rem;"><a class="primary-btn" href="/hoshealth/workbench/onboard" style="display:inline-block;padding:.12rem .28rem;border-radius:.3rem;text-decoration:none;">' + (window.HosI18n ? HosI18n.t('gate.goIdentity') : '去认证') + '</a></div>';
+                        return;
+                    }
+                    main.style.display = 'block';
+                    bindActions();
+                    refresh();
+                })
+                .catch(function () {
+                    document.getElementById('gateMsg').style.display = 'block';
+                    document.getElementById('gateMsg').textContent = (window.HosI18n ? HosI18n.t('empty.loadFailed') : '加载失败，请稍后重试');
+                });
+        })();
+    </script>
+    <style>
+        .subpage-back { font-size: .28rem; color: #0e8f53; text-decoration: none; min-width: .6rem; }
+        .subpage-pad { padding: .2rem .24rem .32rem; }
+        .delegation-intro {
+            font-size: .24rem; color: #4b5563; line-height: 1.55; margin: 0 0 .24rem;
+            padding: .16rem .2rem; background: #f0fdf4; border-radius: .12rem; border: .02rem solid #bbf7d0;
+        }
+        .delegation-section-title {
+            font-size: .26rem; font-weight: 600; color: #111827; margin-bottom: .12rem;
+        }
+        .delegation-hint-muted {
+            font-size: .22rem; color: #9ca3af; margin: 0 0 .12rem;
+        }
+        .delegation-table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: .12rem;
+        }
+        .delegation-data-table {
+            width: 100%;
+            min-width: 8.8rem;
+            border-collapse: collapse;
+            font-size: .22rem;
+            background: #fff;
+        }
+        .delegation-data-table th,
+        .delegation-data-table td {
+            border: .02rem solid #e5e7eb;
+            padding: .1rem .08rem;
+            text-align: left;
+            vertical-align: top;
+            word-break: break-word;
+        }
+        .delegation-data-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+            white-space: nowrap;
+        }
+        .delegation-cell-muted { color: #6b7280; font-size: .21rem; line-height: 1.4; }
+        .delegation-cell-actions { white-space: nowrap; }
+        .delegation-warn {
+            color: #b45309;
+            background: #fffbeb;
+            border: .02rem solid #fde68a;
+            border-radius: .08rem;
+            padding: .1rem .12rem;
+            margin-top: .1rem;
+        }
+        .delegation-card-list { min-height: .6rem; }
+        .delegation-card {
+            background: #fff; border: .02rem solid #e5e7eb; border-radius: .12rem;
+            padding: .2rem .2rem .16rem; margin-bottom: .16rem;
+        }
+        .delegation-card-muted { background: #fafafa; }
+        .delegation-card-title { font-size: .28rem; font-weight: 600; color: #111827; margin-bottom: .08rem; }
+        .delegation-meta { font-size: .22rem; color: #6b7280; }
+        .delegation-remark { font-size: .24rem; color: #374151; margin-top: .1rem; line-height: 1.45; word-break: break-word; }
+        .delegation-actions { display: flex; gap: .16rem; margin-top: .16rem; flex-wrap: wrap; }
+        .delegation-btn { padding: .1rem .22rem; font-size: .24rem; border-radius: .28rem; border: none; cursor: pointer; }
+        .secondary-btn { background: #f3f4f6; color: #374151; }
+        .my-empty { text-align: center; color: #9ca3af; font-size: .24rem; padding: .32rem .16rem; }
+    </style>
+    <script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

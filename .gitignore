@@ -1,0 +1,22 @@
+# Runtime state and generated browser artifacts
+state/
+.playwright-cli/
+mirror/upload/
+.server.pid
+
+# Captured personal/session data - never commit
+data/auth/
+mirror/ext/
+
+# Original media: the split archives in mirror/filestore are committed instead
+mirror/filestore/**/*.mp4
+mirror/filestore/**/*.pdf
+
+# Local research evidence (report, page dumps, probes, test artifacts)
+captures/
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+tools/.edge-inject.lock

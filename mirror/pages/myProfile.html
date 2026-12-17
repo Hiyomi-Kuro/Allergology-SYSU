@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>我的资料 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        <div class="index_top">
+            <a href="/hoshealth/my" class="subpage-back" aria-label="返回" data-i18n="btn.back">‹ 返回</a>
+            <div class="logo_title" style="flex:1;text-align:center;" data-i18n="page.myProfile">我的资料</div>
+            
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+        </div>
+        <div id="profileMain" class="index_content subpage-pad">
+            <div id="profileToast" class="profile-toast" role="status" aria-live="polite" style="display:none;"></div>
+            <div id="auditBanner" class="audit-banner" style="display:none;"></div>
+
+            <p id="profileBasicsLead" class="identity-lead" style="display:none;" data-i18n="profile.basicsLead">请填写昵称；手机号选填。点击「保存资料」保存基础信息。</p>
+            <div id="basicsCard" class="my-card profile-card" style="display:none;">
+                <div class="profile-avatar-row" id="profileAvatarRow">
+                    <a href="/hoshealth/my/avatar" class="profile-avatar-link" id="profileAvatarLink" aria-label="修改头像" data-i18n-attr="aria-label:aria.changeAvatar">
+                        <img id="profileAvatarImg" class="profile-avatar-img" src="/static/hoshealth/images/avatar3.png" data-i18n-attr="alt:alt.avatar" alt="头像">
+                    </a>
+                    <div class="profile-avatar-meta">
+                        <div class="profile-avatar-title" data-i18n="label.avatar">头像</div>
+                        <a href="/hoshealth/my/avatar" class="profile-avatar-change" data-i18n="btn.changeAvatar">点击更换头像</a>
+                    </div>
+                </div>
+                <div class="form-row" id="wechatAccountRow">
+                    <span class="field-label" data-i18n="label.wechatAccount">微信账号</span>
+                    <span class="profile-readonly" id="wechatAccountValue">—</span>
+                </div>
+                <div class="profile-tab-content">
+                    <div class="form-row">
+                        <label class="field-label" for="nicknameInput" data-i18n="label.nickname">昵称</label>
+                        <input id="nicknameInput" class="my-input" maxlength="50" data-i18n-attr="placeholder:ph.nickname" placeholder="请输入昵称" autocomplete="nickname">
+                    </div>
+                    <div class="form-row">
+                        <label class="field-label" for="phoneInput"><span data-i18n="label.phone">手机号</span><span class="field-optional-mark">（选填）</span></label>
+                        <input id="phoneInput" class="my-input" type="tel" maxlength="11" inputmode="numeric" data-i18n-attr="placeholder:ph.phoneProfile" placeholder="11位手机号，可不填" autocomplete="tel">
+                    </div>
+                </div>
+                <button type="button" class="primary-btn profile-btn-main" id="profileBasicsSaveBtn" onclick="saveProfileBasics()" data-i18n="btn.saveProfile">保存资料</button>
+            </div>
+
+            <div id="visitorBlock" class="my-card profile-card" style="display:none;">
+                <p class="profile-lead">您当前为<strong>游客</strong>身份。</p>
+                <p class="profile-muted">学习身份认证资料需在「认证身份」中填写并提交审核。</p>
+                <a href="/hoshealth/workbench/onboard" class="primary-btn profile-btn-main" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;"><span data-i18n="btn.goOnboard">前往认证身份</span></a>
+            </div>
+            <div id="identityDetail" class="my-card profile-card" style="display:none;">
+                <div class="profile-section-title"><span data-i18n="section.certInfoReadonly">认证信息</span> <span class="profile-section-tag" id="identityLine"></span></div>
+                <p id="identityReadonlyNote" class="profile-muted profile-readonly-note">以下为认证资料，仅可查看。如需修改请前往「<a href="/hoshealth/workbench/onboard">认证身份</a>」；<strong>审核通过后方可再次发起修改</strong>，审核期间不可修改认证内容。</p>
+                <div id="identityFields"></div>
+                <a href="/hoshealth/workbench/onboard" class="primary-btn profile-btn-main" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:.2rem;"><span data-i18n="btn.goOnboard">前往认证身份</span></a>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+
+    <style>
+        .profile-avatar-row { display: flex; align-items: center; gap: .28rem; padding-bottom: .28rem; margin-bottom: .2rem; border-bottom: 1px solid #f0f0f0; }
+        .profile-avatar-link { flex-shrink: 0; text-decoration: none; }
+        .profile-avatar-img { width: 1.28rem; height: 1.28rem; border-radius: 50%; object-fit: cover; display: block; background: #f5f5f5; }
+        .profile-avatar-meta { flex: 1; min-width: 0; }
+        .profile-avatar-title { font-size: .3rem; color: #333; font-weight: 600; }
+        .profile-avatar-change { font-size: .26rem; color: #576b95; text-decoration: none; margin-top: .06rem; display: inline-block; }
+        .profile-readonly { color: #6b7280; font-size: .28rem; }
+        #wechatAccountRow { display: flex; justify-content: space-between; align-items: center; padding: .12rem 0 .2rem; }
+    </style>
+    <script src="/static/hoshealth/js/common/hos-enum.js"></script>
+    <script src="/static/hoshealth/js/common/hos-auth.js"></script>
+    <script src="/static/hoshealth/js/common/hos-avatar.js"></script>
+    <script>
+        var currentProfile = null;
+
+        function getHosToken() {
+            return window.HosAuth ? window.HosAuth.resolveHosToken() : localStorage.getItem('hosToken');
+        }
+        function getAuthHeaders() {
+            return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+        }
+        function esc(s) {
+            if (s == null || s === '') return '—';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        }
+        function buildRows(pairs) {
+            return pairs.map(function (kv) {
+                return '<div class="profile-dl"><span class="profile-dt">' + kv[0] + '</span><span class="profile-dd">' + esc(kv[1]) + '</span></div>';
+            }).join('');
+        }
+
+        function profileT(key, fallback) {
+            return window.HosI18n ? HosI18n.t(key) : fallback;
+        }
+
+        var AGE_LABELS = {
+            UNDER_18: ['age.under18', '18岁以下'],
+            AGE_18_29: ['age.18_29', '18-29岁'],
+            AGE_30_39: ['age.30_39', '30-39岁'],
+            AGE_40_49: ['age.40_49', '40-49岁'],
+            AGE_50_59: ['age.50_59', '50-59岁'],
+            AGE_60_PLUS: ['age.60plus', '60岁及以上']
+        };
+        var ALLERGY_LABELS = {
+            YES: ['allergy.yes', '是'],
+            NO: ['allergy.no', '否'],
+            UNKNOWN: ['allergy.unknown', '不清楚']
+        };
+        var DISEASE_LABELS = {
+            ALLERGIC_RHINITIS: ['disease.rhinitis', '过敏性鼻炎'],
+            ALLERGIC_ASTHMA: ['disease.asthma', '过敏性哮喘'],
+            ALLERGIC_CONJUNCTIVITIS: ['disease.conjunctivitis', '过敏性结膜炎'],
+            URTICARIA: ['disease.urticaria', '荨麻疹'],
+            ATOPIC_DERMATITIS: ['disease.atopic', '特应性皮炎 / 湿疹'],
+            CONTACT_DERMATITIS: ['disease.contact', '接触性皮炎'],
+            FOOD_ALLERGY: ['disease.food', '食物过敏'],
+            DRUG_ALLERGY: ['disease.drug', '药物过敏'],
+            ANAPHYLAXIS: ['disease.anaphylaxis', '严重过敏反应 / 过敏性休克']
+        };
+
+        function labelOf(map, code) {
+            var item = map[code];
+            if (!item) {
+                return code || '';
+            }
+            return profileT(item[0], item[1]);
+        }
+
+        function formatGender(gender) {
+            if (gender === '1') {
+                return profileT('gender.male', '男');
+            }
+            if (gender === '2') {
+                return profileT('gender.female', '女');
+            }
+            return '';
+        }
+
+        function formatInterests(raw) {
+            var names = String(raw || '').split(',').map(function (code) {
+                return code ? labelOf(DISEASE_LABELS, code.trim()) : '';
+            }).filter(Boolean);
+            return names.join('、');
+        }
+
+        function certNoteHtml(general) {
+            var link = '<a href="/hoshealth/workbench/onboard">' + profileT('page.identity', '认证身份') + '</a>';
+            if (general) {
+                return profileT('profile.readonlyNoteVisitor', '以下为认证资料，仅可查看。如需修改请前往「{link}」，提交后立即更新。').replace('{link}', link);
+            }
+            return '以下为认证资料，仅可查看。如需修改请前往「' + link + '」；<strong>审核通过后方可再次发起修改</strong>，审核期间不可修改认证内容。';
+        }
+        function formatIdentity(t) {
+            return window.HosEnum ? HosEnum.labelOf(HosEnum.identityTypeMap, t, t) : t;
+        }
+        function formatAudit(a) {
+            if (!window.HosEnum || !a) return '';
+            return HosEnum.labelOf(HosEnum.auditStatusMap, a, a);
+        }
+        function parseJsonResponse(response) {
+            return response.text().then(function (text) {
+                var t = (text || '').trim();
+                if (!t) throw new Error(window.HosI18n ? HosI18n.t('err.serverNoResponse') : '服务器无响应');
+                try { return JSON.parse(t); } catch (e) { throw new Error(t.length > 100 ? t.substring(0, 100) + '…' : t); }
+            });
+        }
+
+        var profileToastTimer = null;
+        function showProfileToast(message, kind) {
+            var el = document.getElementById('profileToast');
+            if (!el) return;
+            if (profileToastTimer) {
+                clearTimeout(profileToastTimer);
+                profileToastTimer = null;
+            }
+            el.textContent = message || '';
+            el.className = 'profile-toast profile-toast--show' + (kind === 'err' ? ' profile-toast--err' : (kind === 'info' ? ' profile-toast--info' : ''));
+            el.style.display = 'block';
+            profileToastTimer = setTimeout(function () {
+                el.classList.remove('profile-toast--show');
+                profileToastTimer = setTimeout(function () {
+                    el.style.display = 'none';
+                    el.textContent = '';
+                }, 220);
+            }, 2400);
+        }
+
+        function postUserProfile(body) {
+            return fetch('/api/hoshealth/user/profile', {
+                method: 'POST',
+                headers: Object.assign({}, getAuthHeaders(), { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }),
+                body: JSON.stringify(body),
+                credentials: 'same-origin'
+            }).then(function (response) {
+                return response.text().then(function (text) {
+                    var t = (text || '').trim();
+                    if (!response.ok) {
+                        var errMsg = '保存失败(' + response.status + ')';
+                        try {
+                            var errObj = JSON.parse(t);
+                            if (errObj && errObj.msg) {
+                                errMsg = errObj.msg;
+                            } else if (errObj && errObj.message) {
+                                errMsg = errObj.message;
+                            }
+                        } catch (ignore) {
+                            if (t) {
+                                errMsg = t.length > 120 ? t.substring(0, 120) + '…' : t;
+                            }
+                        }
+                        throw new Error(errMsg);
+                    }
+                    if (!t) throw new Error(window.HosI18n ? HosI18n.t('err.serverNoResponse') : '服务器无响应');
+                    try {
+                        return JSON.parse(t);
+                    } catch (e) {
+                        throw new Error(t.length > 100 ? t.substring(0, 100) + '…' : t);
+                    }
+                });
+            });
+        }
+
+        function init() {
+            if (!getHosToken()) {
+                document.getElementById('profileMain').innerHTML =
+                    '<div class="my-card profile-card"><p class="profile-muted">请先登录后查看资料。</p>' +
+                    '<a class="primary-btn profile-btn-main" href="/hoshealth/my" style="display:inline-block;text-align:center;text-decoration:none;">返回我的</a></div>';
+                return;
+            }
+            loadProfile();
+        }
+
+        function loadProfile() {
+            fetch('/api/hoshealth/user/profile', { headers: Object.assign({}, getAuthHeaders(), { 'X-Requested-With': 'XMLHttpRequest' }) })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.code !== 0 || !data.data) {
+                        HosDialog.alert((window.HosI18n ? HosI18n.t('toast.profileLoadFail') : '无法加载资料'));
+                        location.href = '/hoshealth/my';
+                        return;
+                    }
+                    currentProfile = data.data;
+                    renderDetail();
+                });
+        }
+
+        function renderDetail() {
+            var p = currentProfile;
+            var audit = p.identityAuditStatus;
+            var idType = p.identityType;
+            var banner = document.getElementById('auditBanner');
+            banner.style.display = 'none';
+            banner.className = 'audit-banner';
+
+            document.getElementById('profileBasicsLead').style.display = 'block';
+            document.getElementById('basicsCard').style.display = 'block';
+            if (window.HosAvatar) {
+                HosAvatar.bind(document.getElementById('profileAvatarImg'), p.avatar);
+            }
+            document.getElementById('nicknameInput').value = p.nickname || '';
+            document.getElementById('phoneInput').value = p.phone || '';
+            var wechatVal = document.getElementById('wechatAccountValue');
+            if (wechatVal) {
+                wechatVal.textContent = p.nickname || p.loginName || '—';
+            }
+            document.getElementById('phoneInput').disabled = false;
+            document.getElementById('profileBasicsLead').textContent =
+                (window.HosI18n ? HosI18n.t('profile.basicsLead') : '请填写昵称；手机号选填。点击「保存资料」保存基础信息。');
+
+            if (idType === 'VISITOR') {
+                document.getElementById('visitorBlock').style.display = 'block';
+                document.getElementById('identityDetail').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('visitorBlock').style.display = 'none';
+            document.getElementById('identityDetail').style.display = 'block';
+
+            var line = formatIdentity(idType);
+            if (audit && audit !== 'APPROVED') {
+                line += '（' + formatAudit(audit) + '）';
+            }
+            document.getElementById('identityLine').textContent = line;
+
+            if (audit === 'PENDING') {
+                banner.style.display = 'block';
+                banner.classList.add('audit-pending');
+                banner.textContent = (window.HosI18n ? HosI18n.t('profile.banner.pending') : '身份资料审核中，审核通过前部分功能可能受限。');
+            } else if (audit === 'REJECTED') {
+                banner.style.display = 'block';
+                banner.classList.add('audit-reject');
+                banner.textContent = (window.HosI18n ? HosI18n.t('profile.banner.rejected') : '审核未通过，请前往认证身份修改后重新提交。');
+            }
+
+            var rows = [];
+            if (idType === 'STUDENT') {
+                rows = [
+                    [(window.HosI18n ? HosI18n.t('label.school') : '学校'), p.school],
+                    [(window.HosI18n ? HosI18n.t('label.college') : '学院'), p.college],
+                    [(window.HosI18n ? HosI18n.t('label.grade') : '年级'), p.grade],
+                    [(window.HosI18n ? HosI18n.t('label.major') : '专业'), p.major],
+                    [(window.HosI18n ? HosI18n.t('label.name') : '姓名'), p.realName],
+                    [(window.HosI18n ? HosI18n.t('label.studentNo') : '学号'), p.studentNo]
+                ];
+            } else if (idType === 'TEACHER') {
+                rows = [
+                    [(window.HosI18n ? HosI18n.t('label.school') : '学校'), p.school],
+                    [(window.HosI18n ? HosI18n.t('label.college') : '学院'), p.college],
+                    [(window.HosI18n ? HosI18n.t('label.name') : '姓名'), p.realName],
+                    [(window.HosI18n ? HosI18n.t('label.staffNo') : '工号'), p.teacherNo]
+                ];
+            } else if (idType === 'GENERAL_VISITOR') {
+                rows = [
+                    [profileT('label.gender', '性别'), formatGender(p.gender)],
+                    [profileT('label.age', '年龄段'), labelOf(AGE_LABELS, p.age)],
+                    [profileT('label.education', '学历'), p.education],
+                    [profileT('label.residence', '常住地'), p.residence],
+                    [profileT('label.allergy', '是否有过敏性疾病'), labelOf(ALLERGY_LABELS, p.allergyStatus)],
+                    [profileT('label.allergyInterestShort', '想了解的疾病'), formatInterests(p.allergyInterests)]
+                ];
+            } else {
+                rows = [];
+            }
+            if (rows.length) {
+                rows.push([(window.HosI18n ? HosI18n.t('label.phone') : '手机号'), p.phone]);
+            }
+            var fields = document.getElementById('identityFields');
+            fields.classList.toggle('identity-fields--visitor', idType === 'GENERAL_VISITOR');
+            fields.innerHTML = rows.length ? buildRows(rows) : '<p class="profile-muted">' + (window.HosI18n ? HosI18n.t('empty.noCert') : '暂无认证资料') + '</p>';
+            var note = document.getElementById('identityReadonlyNote');
+            if (note) {
+                note.innerHTML = certNoteHtml(idType === 'GENERAL_VISITOR');
+            }
+        }
+
+        function buildProfileSaveBody(extra) {
+            var body = extra && typeof extra === 'object' ? Object.assign({}, extra) : {};
+            var nick = (document.getElementById('nicknameInput').value || '').trim();
+            if (!Object.prototype.hasOwnProperty.call(body, 'nickname')) {
+                body.nickname = nick;
+            }
+            if (currentProfile && currentProfile.avatar && !Object.prototype.hasOwnProperty.call(body, 'avatar')) {
+                body.avatar = currentProfile.avatar;
+            }
+            return body;
+        }
+
+        function saveProfileBasics() {
+            var nick = (document.getElementById('nicknameInput').value || '').trim();
+            var raw = (document.getElementById('phoneInput').value || '').trim().replace(/\s/g, '');
+            if (!nick) {
+                showProfileToast((window.HosI18n ? HosI18n.t('validate.nicknameRequired') : '昵称不能为空'), 'err');
+                return;
+            }
+            if (raw.length > 0 && !/^1[3-9]\d{9}$/.test(raw)) {
+                showProfileToast('请输入11位中国大陆手机号', 'err');
+                return;
+            }
+            var prevNick = currentProfile ? String(currentProfile.nickname == null ? '' : currentProfile.nickname).trim() : '';
+            var prevPhone = currentProfile ? String(currentProfile.phone == null ? '' : currentProfile.phone).trim() : '';
+            if (nick === prevNick && raw === prevPhone) {
+                showProfileToast((window.HosI18n ? HosI18n.t('validate.profileUnchanged') : '资料未修改'), 'info');
+                return;
+            }
+            var payload = { nickname: nick, phone: raw };
+            var btn = document.getElementById('profileBasicsSaveBtn');
+            btn.disabled = true;
+            var prevLabel = btn.textContent;
+            btn.textContent = '保存中...';
+            postUserProfile(buildProfileSaveBody(payload))
+                .then(function (data) {
+                    if (data.code !== 0) throw new Error(data.msg || (window.HosI18n ? HosI18n.t('toast.saveFail') : '保存失败'));
+                    showProfileToast((window.HosI18n ? HosI18n.t('toast.saveOk') : '资料已保存'), 'ok');
+                    if (data.data) {
+                        currentProfile = data.data;
+                        document.getElementById('phoneInput').value = data.data.phone || '';
+                        document.getElementById('nicknameInput').value = data.data.nickname || '';
+                    }
+                })
+                .catch(function (e) {
+                    showProfileToast(e.message || (window.HosI18n ? HosI18n.t('toast.saveFail') : '保存失败'), 'err');
+                })
+                .finally(function () {
+                    btn.disabled = false;
+                    btn.textContent = prevLabel;
+                });
+        }
+
+        init();
+        window.addEventListener('pageshow', function () {
+            if (getHosToken()) {
+                loadProfile();
+            }
+        });
+    </script>
+    <style>
+        .subpage-back { font-size: .28rem; color: #0e8f53; text-decoration: none; min-width: .6rem; }
+        .subpage-pad { padding: .16rem .24rem .4rem; }
+        .identity-lead { font-size: .24rem; color: #64748b; line-height: 1.5; margin: 0 0 .16rem; }
+        .profile-card { padding: .24rem; border-radius: .12rem; background: #fff; border: .02rem solid #f3f4f6; margin-bottom: .16rem; }
+        .profile-tab-content {
+            background: #f8fafc;
+            border: .02rem solid #e2e8f0;
+            border-radius: .12rem;
+            padding: .18rem;
+            margin-bottom: .12rem;
+        }
+        .field-label { display: block; font-size: .22rem; color: #6b7280; margin-bottom: .06rem; }
+        .field-optional-mark { color: #94a3b8; font-weight: 500; margin-left: .04rem; }
+        .profile-section-title { font-size: .3rem; font-weight: 700; color: #111827; margin-bottom: .08rem; }
+        .profile-section-tag { font-size: .24rem; font-weight: 600; color: #0e8f53; }
+        .profile-lead { font-size: .28rem; color: #111827; line-height: 1.5; margin: 0 0 .12rem; }
+        .profile-muted { font-size: .24rem; color: #64748b; line-height: 1.55; margin: 0 0 .16rem; }
+        .profile-readonly-note a { color: #0e8f53; }
+        .profile-btn-main { width: 100%; padding: .2rem; font-size: .28rem; border-radius: .36rem; margin-top: .08rem; box-sizing: border-box; border: none; cursor: pointer; }
+        .profile-dl { display: flex; padding: .14rem 0; border-bottom: .02rem solid #f3f4f6; font-size: .26rem; }
+        .profile-dt { width: 1.4rem; color: #6b7280; flex-shrink: 0; }
+        #identityFields.identity-fields--visitor .profile-dt { width: 2.6rem; line-height: 1.4; }
+        .profile-dd { flex: 1; color: #111827; word-break: break-all; }
+        .audit-banner { padding: .2rem .24rem; border-radius: .12rem; font-size: .24rem; line-height: 1.5; margin-bottom: .2rem; }
+        .audit-pending { background: #ecfdf3; color: #166534; border: .02rem solid #bbf7d0; }
+        .audit-reject { background: #fef2f2; color: #b91c1c; border: .02rem solid #fecaca; }
+        .form-row { margin-bottom: .14rem; }
+        .profile-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1.35rem;
+            transform: translateX(-50%) translateY(.2rem);
+            max-width: 5.8rem;
+            padding: .22rem .36rem;
+            border-radius: .12rem;
+            font-size: .26rem;
+            line-height: 1.45;
+            text-align: center;
+            color: #fff;
+            background: rgba(17, 24, 39, 0.88);
+            box-shadow: 0 .08rem .24rem rgba(0, 0, 0, 0.18);
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .2s ease, transform .2s ease;
+        }
+        .profile-toast--show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .profile-toast--err { background: rgba(185, 28, 28, 0.92); }
+        .profile-toast--info { background: rgba(71, 85, 105, 0.92); }
+    </style>
+    <script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

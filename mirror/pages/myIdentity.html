@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>认证身份 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        <div class="index_top">
+            <a href="/hoshealth/my" class="subpage-back" aria-label="返回" data-i18n="btn.back">‹ 返回</a>
+            <div class="logo_title" style="flex:1;text-align:center;" data-i18n="page.identity">认证身份</div>
+            
+        <div class="hos-lang-switch" role="group" aria-label="Language">
+            <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+            <span class="hos-lang-sep" aria-hidden="true">|</span>
+            <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+        </div>
+    
+        </div>
+        <div id="identityMain" class="index_content subpage-pad">
+<!--
+            <p class="identity-route-hint">首次登录可在「完善资料」页填写。修改以下认证资料并提交后，将进入<strong>重新审核</strong>；审核<strong>待处理期间不可修改</strong>，请等待通过或驳回。</p>
+-->
+            <div id="auditBanner" class="audit-banner" style="display:none;"></div>
+            <p class="identity-lead" id="identityLead" data-i18n="identity.lead">请选择身份并填写资料，提交后由管理员审核。</p>
+            <div class="my-card profile-card">
+                <div id="identityFormWrap" class="profile-tab-content identity-form-mode-student">
+                    <div class="form-row">
+                        <label class="field-label"><span data-i18n="label.identity">认证身份</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                        <select id="editIdentity" class="my-input" onchange="onIdentityChange()"></select>
+                    </div>
+                    <div id="generalFields" style="display:none;">
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.nickname">昵称</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <input id="editNickname" class="my-input" maxlength="50" placeholder="必填">
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.gender">性别</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <select id="editGender" class="my-input"><option value="">请选择</option><option value="1">男</option><option value="2">女</option></select>
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.age">年龄段</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <select id="editAge" class="my-input">
+                                <option value="">请选择</option>
+                                <option value="UNDER_18">18岁以下</option>
+                                <option value="AGE_18_29">18-29岁</option>
+                                <option value="AGE_30_39">30-39岁</option>
+                                <option value="AGE_40_49">40-49岁</option>
+                                <option value="AGE_50_59">50-59岁</option>
+                                <option value="AGE_60_PLUS">60岁及以上</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.education">学历</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <input id="editEducation" class="my-input" maxlength="50" placeholder="必填">
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.residence">常住地</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <input id="editResidence" class="my-input" maxlength="100" placeholder="必填">
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.allergy">是否有过敏性疾病</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <select id="editAllergy" class="my-input"><option value="">请选择</option><option value="YES">是</option><option value="NO">否</option><option value="UNKNOWN">不清楚</option></select>
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label" data-i18n="label.allergyInterest">您最想了解哪种过敏性疾病？（可多选）</label>
+                            <div id="allergyInterestBox"></div>
+                        </div>
+                    </div>
+                    <div id="certNameRow" class="form-row">
+                        <label class="field-label"><span data-i18n="label.name">姓名</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                        <input id="editRealName" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                    </div>
+                    <div id="certSchoolRow" class="form-row">
+                        <label class="field-label"><span data-i18n="label.school">学校</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                        <input id="editSchool" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                    </div>
+                    <div id="certCollegeRow" class="form-row">
+                        <label class="field-label"><span data-i18n="label.college">学院</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                        <input id="editCollege" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                    </div>
+                    <div id="studentFields">
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.grade">年级</span><span class="field-req-star field-req-star--student" aria-hidden="true">*</span></label>
+                            <input id="editGrade" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.major">专业</span><span class="field-req-star field-req-star--student" aria-hidden="true">*</span></label>
+                            <input id="editMajor" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                        </div>
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.studentNo">学号</span><span class="field-req-star field-req-star--student" aria-hidden="true">*</span></label>
+                            <input id="editStudentNo" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                        </div>
+                    </div>
+                    <div id="teacherFields">
+                        <div class="form-row">
+                            <label class="field-label"><span data-i18n="label.college">学院</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <select id="editTeacherCollege" class="my-input" onchange="onIdentityChange()">
+                                <option value="">请选择</option>
+                                <option value="HOSPITAL">附属第三医院</option>
+                                <option value="OTHER">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-row" id="teacherCollegeCustomRow" style="display:none;">
+                            <label class="field-label"><span data-i18n="label.collegeName">请填写学院名称：</span><span class="field-req-star" aria-hidden="true">*</span></label>
+                            <input id="editTeacherCollegeCustom" class="my-input" maxlength="100" data-i18n-attr="placeholder:ph.collegeName" placeholder="请填写学院名称：">
+                        </div>
+                        <div class="form-row" id="teacherNoRow">
+                            <label class="field-label"><span data-i18n="label.staffNo">工号</span><span class="field-req-star field-req-star--teacher" aria-hidden="true">*</span></label>
+                            <input id="editTeacherNo" class="my-input" data-i18n-attr="placeholder:ph.required" placeholder="必填">
+                        </div>
+                    </div>
+                </div>
+                <div id="profileHint" class="auth-hint"></div>
+                <button type="button" class="primary-btn profile-btn-main" id="profileSubmitBtn" onclick="saveProfile()" data-i18n="btn.submitAudit">提交审核</button>
+            </div>
+
+            <div id="auditLogSection" class="my-card profile-card">
+                <div class="audit-log-section-title" data-i18n="auditLog.title">申请记录</div>
+                <p class="identity-muted audit-log-intro">以下为历次申请与审核结果；若有审核结论或驳回原因会显示在记录中，展开可查看当时提交的认证资料。</p>
+                <div id="auditLogList" class="audit-log-list"></div>
+                <p id="auditLogEmpty" class="identity-muted audit-log-empty" style="display:none;">暂无申请记录；提交身份资料后将在此显示。</p>
+            </div>
+        </div>
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+
+    <script src="/static/hoshealth/js/common/hos-enum.js?v=20261001f"></script>
+    <script src="/static/hoshealth/js/common/hos-auth.js"></script>
+    <script>
+        var currentProfile = null;
+
+        function getHosToken() {
+            return window.HosAuth ? window.HosAuth.resolveHosToken() : localStorage.getItem('hosToken');
+        }
+        function getAuthHeaders() {
+            return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+        }
+        function formatIdentity(t) {
+            return window.HosEnum ? HosEnum.labelOf(HosEnum.identityTypeMap, t, t) : t;
+        }
+        function formatAudit(a) {
+            return window.HosEnum ? HosEnum.labelOf(HosEnum.auditStatusMap, a, a) : a;
+        }
+
+        function escAuditHtml(s) {
+            if (s == null || s === '') return '';
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+        }
+
+        /**
+         * 统一解析接口返回的列表（兼容 data 为数组或嵌套结构）
+         */
+        function normalizeHosListPayload(data) {
+            if (!data || data.code !== 0) return [];
+            var d = data.data;
+            if (Array.isArray(d)) return d;
+            if (d && Array.isArray(d.rows)) return d.rows;
+            if (d && Array.isArray(d.list)) return d.list;
+            return [];
+        }
+
+        function setIdentityInput(id, codes, key) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            var v = codes && codes[key] != null ? String(codes[key]) : '';
+            el.value = v;
+        }
+
+        function clearIdentityInput(id) {
+            var el = document.getElementById(id);
+            if (el) el.value = '';
+        }
+
+        /**
+         * 有申请记录时，表单优先展示「最近一次申请」快照（与下方申请记录一致）
+         */
+        function applyFormFromLatestAuditLog(list) {
+            if (!list || !list.length) return;
+            var item = list[0];
+            if (!item) return;
+            var codes = item.submitFieldsByCode || {};
+            var idt = item.identityType;
+            if (idt === 'STUDENT' || idt === 'TEACHER') {
+                var sel = document.getElementById('editIdentity');
+                if (sel) {
+                    sel.value = idt;
+                    if (typeof onIdentityChange === 'function') {
+                        onIdentityChange();
+                    }
+                }
+            }
+            setIdentityInput('editRealName', codes, 'realName');
+            setIdentityInput('editSchool', codes, 'school');
+            setIdentityInput('editCollege', codes, 'college');
+            fillTeacherCollege(codes.college);
+            setIdentityInput('editGrade', codes, 'grade');
+            setIdentityInput('editMajor', codes, 'major');
+            setIdentityInput('editStudentNo', codes, 'studentNo');
+            setIdentityInput('editTeacherNo', codes, 'teacherNo');
+            if (idt === 'TEACHER') {
+                clearIdentityInput('editGrade');
+                clearIdentityInput('editMajor');
+                clearIdentityInput('editStudentNo');
+            } else if (idt === 'STUDENT') {
+                clearIdentityInput('editTeacherNo');
+            }
+        }
+
+        function loadAuditLogs() {
+            var listEl = document.getElementById('auditLogList');
+            var emptyEl = document.getElementById('auditLogEmpty');
+            if (!listEl || !emptyEl) return Promise.resolve();
+            return fetch('/api/hoshealth/user/identity-audit-logs', {
+                cache: 'no-store',
+                headers: Object.assign({}, getAuthHeaders(), { 'X-Requested-With': 'XMLHttpRequest' })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    var list = normalizeHosListPayload(data);
+                    if (data.code !== 0) {
+                        if (data.msg) {
+                            setProfileHint(data.msg || '申请记录加载失败');
+                        }
+                    }
+                    if (!list.length) {
+                        listEl.innerHTML = '';
+                        emptyEl.style.display = 'block';
+                        return list;
+                    }
+                    emptyEl.style.display = 'none';
+                    renderAuditLogList(list);
+                    applyFormFromLatestAuditLog(list);
+                    syncIdentityFormUiState();
+                    return list;
+                })
+                .catch(function () {
+                    listEl.innerHTML = '';
+                    emptyEl.style.display = 'block';
+                    setProfileHint('申请记录加载失败，请稍后重试');
+                    return [];
+                });
+        }
+
+        function renderAuditLogList(list) {
+            var listEl = document.getElementById('auditLogList');
+            var emptyEl = document.getElementById('auditLogEmpty');
+            if (!listEl || !emptyEl) return;
+            if (!list.length) {
+                listEl.innerHTML = '';
+                emptyEl.style.display = 'block';
+                return;
+            }
+            emptyEl.style.display = 'none';
+            listEl.innerHTML = list.map(function (item) {
+                var st = item.auditStatus || '';
+                var statusClass = st === 'APPROVED' ? 'audit-log-status--ok' : (st === 'REJECTED' ? 'audit-log-status--bad' : 'audit-log-status--wait');
+                var statusLabel = formatAudit(st) || st;
+                var idLabel = formatIdentity(item.identityType || '');
+                var auditTimeLine = item.auditTimeText ? item.auditTimeText : (st === 'PENDING' ? '待审核' : '—');
+                var remark = (item.auditRemark || '').trim();
+                var remarkBlock = remark
+                    ? '<p class="audit-log-remark"><span class="audit-log-remark__label">审核说明</span>' + escAuditHtml(remark) + '</p>'
+                    : '';
+                var auditor = (item.auditBy || '').trim();
+                var auditorBlock = auditor
+                    ? '<p class="audit-log-remark audit-log-auditor"><span class="audit-log-remark__label">审核人</span>' + escAuditHtml(auditor) + '</p>'
+                    : '';
+                var fields = item.submitFields || {};
+                var rows = Object.keys(fields).map(function (k) {
+                    return '<div class="audit-log-dl"><span class="audit-log-dt">' + escAuditHtml(k) + '</span><span class="audit-log-dd">' + escAuditHtml(fields[k]) + '</span></div>';
+                }).join('');
+                if (!rows) {
+                    rows = '<p class="identity-muted" style="margin:0;">（无提交内容快照）</p>';
+                }
+                return '<details class="audit-log-item">' +
+                    '<summary class="audit-log-summary">' +
+                    '<span class="audit-log-status ' + statusClass + '">' + escAuditHtml(statusLabel) + '</span>' +
+                    '<span class="audit-log-meta">' + escAuditHtml(idLabel) + ' · 提交 ' + escAuditHtml(item.submitTimeText || '—') + ' · 审核 ' + escAuditHtml(auditTimeLine) + '</span>' +
+                    '</summary>' +
+                    '<div class="audit-log-detail">' + remarkBlock + auditorBlock + rows + '</div></details>';
+            }).join('');
+        }
+
+        function init() {
+            if (!getHosToken()) {
+                document.getElementById('identityMain').innerHTML =
+                    '<div class="my-card profile-card"><p class="identity-muted">请先登录后进行身份认证。</p>' +
+                    '<a class="primary-btn profile-btn-main" href="/hoshealth/my" style="display:inline-block;text-align:center;text-decoration:none;">返回我的</a></div>';
+                return;
+            }
+            initIdentityOptions();
+            loadProfile().catch(function () {});
+        }
+
+        function initIdentityOptions() {
+            if (!window.HosEnum) return;
+            var keys = ['STUDENT', 'TEACHER', 'GENERAL_VISITOR'];
+            renderDiseaseChecks('');
+            document.getElementById('editIdentity').innerHTML = keys.map(function (key) {
+                return '<option value="' + key + '">' + HosEnum.labelOf(HosEnum.identityTypeMap, key, key) + '</option>';
+            }).join('');
+        }
+
+        function loadProfile() {
+            return fetch('/api/hoshealth/user/profile', {
+                cache: 'no-store',
+                headers: Object.assign({}, getAuthHeaders(), { 'X-Requested-With': 'XMLHttpRequest' })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.code !== 0 || !data.data) {
+                        HosDialog.alert('无法加载资料');
+                        location.href = '/hoshealth/my';
+                        return Promise.reject(new Error('profile'));
+                    }
+                    currentProfile = data.data;
+                    applyFormFromProfile();
+                    renderBanners();
+                    return loadAuditLogs();
+                });
+        }
+
+        function showSubmitSuccessModal() {
+            var identityType = document.getElementById('editIdentity') ? document.getElementById('editIdentity').value : '';
+            if (identityType === 'GENERAL_VISITOR') {
+                HosDialog.choose('您已认证「一般访客」权限，无需管理员审核。', {
+                    cancelText: '进入首页',
+                    confirmText: '查看认证资料',
+                    dismissOnBackdrop: false
+                }).then(function (viewProfile) {
+                    window.location.href = viewProfile ? '/hoshealth/my/profile' : '/hoshealth';
+                });
+                return;
+            }
+            HosDialog.choose('资料已提交审核，是否返回上一页？', {
+                title: '提交成功',
+                cancelText: '留在本页',
+                confirmText: '返回上一页',
+                dismissOnBackdrop: false
+            }).then(function (goBack) {
+                if (goBack === null) {
+                    return;
+                }
+                if (goBack) {
+                    if (window.history && window.history.length > 1) {
+                        window.history.back();
+                    } else {
+                        window.location.href = '/hoshealth/my';
+                    }
+                    return;
+                }
+                loadProfile().then(function () { return loadAuditLogs(); }).catch(function () {});
+            });
+        }
+
+        function syncIdentityFormUiState() {
+            var p = currentProfile;
+            if (!p) return;
+            var pending = p.identityAuditStatus === 'PENDING'
+                && (p.identityType === 'STUDENT' || p.identityType === 'TEACHER');
+            var fieldIds = ['editRealName', 'editSchool', 'editCollege', 'editTeacherCollege', 'editTeacherCollegeCustom', 'editGrade', 'editMajor', 'editStudentNo', 'editTeacherNo', 'editNickname', 'editGender', 'editAge', 'editEducation', 'editResidence', 'editAllergy'];
+            fieldIds.forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.readOnly = pending;
+                el.disabled = false;
+                el.classList.toggle('my-input--readonly', pending);
+            });
+            var sel = document.getElementById('editIdentity');
+            if (sel) {
+                if (pending) {
+                    sel.disabled = true;
+                } else if (p.identityType === 'VISITOR') {
+                    sel.disabled = false;
+                } else {
+                    sel.disabled = (p.identityType === 'STUDENT' || p.identityType === 'TEACHER');
+                }
+            }
+            var btn = document.getElementById('profileSubmitBtn');
+            if (btn) {
+                btn.disabled = pending;
+                btn.style.opacity = pending ? '0.55' : '1';
+            }
+        }
+
+        function renderBanners() {
+            var p = currentProfile;
+            var audit = p.identityAuditStatus;
+            var banner = document.getElementById('auditBanner');
+            var lead = document.getElementById('identityLead');
+            banner.style.display = 'none';
+            banner.className = 'audit-banner';
+
+            if (p.identityType === 'VISITOR') {
+                if (audit === 'REJECTED') {
+                    lead.textContent = '审核未通过，账号已恢复为游客。请核对下方「申请记录」中的上次提交内容及审核说明，修改后重新提交审核。';
+                    banner.style.display = 'block';
+                    banner.classList.add('audit-reject');
+                    banner.textContent = '审核未通过，请修改资料后重新提交。';
+                    syncIdentityFormUiState();
+                    return;
+                }
+                lead.textContent = '您当前为游客。可选择学生、老师或一般访客。一般访客填完即生效；学生和老师提交后需审核。';
+                syncIdentityFormUiState();
+                return;
+            }
+            if (audit === 'PENDING') {
+                lead.textContent = '当前已选身份：' + formatIdentity(p.identityType) + '（' + formatAudit(audit) + '）。审核处理期间不可修改，请等待结果。';
+                banner.style.display = 'block';
+                banner.classList.add('audit-pending');
+                banner.textContent = '身份资料正在审核中，暂不可修改。如需修改昵称等，请前往「我的资料」。';
+                syncIdentityFormUiState();
+                return;
+            }
+            lead.textContent = '当前已选身份：' + formatIdentity(p.identityType)
+                + (audit && audit !== 'APPROVED' ? '（' + formatAudit(audit) + '）' : '')
+                + '。修改后提交将重新进入审核。';
+
+            if (audit === 'REJECTED') {
+                banner.style.display = 'block';
+                banner.classList.add('audit-reject');
+                banner.textContent = '审核未通过，请修改资料后重新提交。';
+            }
+            syncIdentityFormUiState();
+        }
+
+        function applyFormFromProfile() {
+            var p = currentProfile;
+            document.getElementById('editRealName').value = p.realName || '';
+            document.getElementById('editSchool').value = p.school || '';
+            document.getElementById('editCollege').value = p.college || '';
+            fillTeacherCollege(p.college);
+            document.getElementById('editGrade').value = p.grade || '';
+            document.getElementById('editMajor').value = p.major || '';
+            document.getElementById('editStudentNo').value = p.studentNo || '';
+            document.getElementById('editTeacherNo').value = p.teacherNo || '';
+            fillGeneralVisitorFields(p);
+            var sel = document.getElementById('editIdentity');
+            if (p.identityType === 'TEACHER') {
+                sel.value = 'TEACHER';
+            } else if (p.identityType === 'STUDENT') {
+                sel.value = 'STUDENT';
+            } else if (p.identityType === 'GENERAL_VISITOR') {
+                sel.value = 'GENERAL_VISITOR';
+            } else {
+                sel.value = inferVisitorFormIdentity(p);
+            }
+            onIdentityChange();
+            setProfileHint('');
+        }
+
+        /** 游客身份时，根据已填字段推测表单应展示学生或老师区块（驳回后资料仍在库中）。 */
+        function inferVisitorFormIdentity(p) {
+            if (!p) return 'STUDENT';
+            var tNo = (p.teacherNo || '').trim();
+            var sNo = (p.studentNo || '').trim();
+            var gr = (p.grade || '').trim();
+            var mj = (p.major || '').trim();
+            if (tNo && !sNo && !gr && !mj) {
+                return 'TEACHER';
+            }
+            if (sNo || gr || mj) {
+                return 'STUDENT';
+            }
+            if (tNo) {
+                return 'TEACHER';
+            }
+            return 'STUDENT';
+        }
+
+        var DISEASES = [
+            ['ALLERGIC_RHINITIS', '过敏性鼻炎'],
+            ['ALLERGIC_ASTHMA', '过敏性哮喘'],
+            ['ALLERGIC_CONJUNCTIVITIS', '过敏性结膜炎'],
+            ['URTICARIA', '荨麻疹'],
+            ['ATOPIC_DERMATITIS', '特应性皮炎 / 湿疹'],
+            ['CONTACT_DERMATITIS', '接触性皮炎'],
+            ['FOOD_ALLERGY', '食物过敏'],
+            ['DRUG_ALLERGY', '药物过敏'],
+            ['ANAPHYLAXIS', '严重过敏反应 / 过敏性休克']
+        ];
+
+        function fillGeneralVisitorFields(p) {
+            var nick = document.getElementById('editNickname');
+            if (nick) nick.value = (p && p.nickname) || '';
+            var gender = document.getElementById('editGender');
+            if (gender) gender.value = p && (p.gender === '1' || p.gender === '2') ? p.gender : '';
+            var age = document.getElementById('editAge');
+            if (age) age.value = p && p.age != null ? p.age : '';
+            var edu = document.getElementById('editEducation');
+            if (edu) edu.value = (p && p.education) || '';
+            var residence = document.getElementById('editResidence');
+            if (residence) residence.value = (p && p.residence) || '';
+            var allergy = document.getElementById('editAllergy');
+            if (allergy) allergy.value = (p && p.allergyStatus) || '';
+            renderDiseaseChecks((p && p.allergyInterests) || '');
+        }
+
+        function renderDiseaseChecks(selected) {
+            var box = document.getElementById('allergyInterestBox');
+            if (!box) return;
+            var picked = {};
+            String(selected || '').split(',').forEach(function (code) { if (code) picked[code] = true; });
+            box.innerHTML = DISEASES.map(function (item) {
+                return '<label style="display:block;margin:.06rem 0;"><input type="checkbox" class="allergy-interest" value="' + item[0] + '"'
+                    + (picked[item[0]] ? ' checked' : '') + '> ' + item[1] + '</label>';
+            }).join('');
+        }
+
+        function selectedDiseases() {
+            var nodes = document.querySelectorAll('.allergy-interest:checked');
+            var codes = [];
+            for (var i = 0; i < nodes.length; i++) codes.push(nodes[i].value);
+            return codes.join(',');
+        }
+
+        function fillTeacherCollege(college) {
+            var api = window.HosTeacherCollege;
+            var choice = document.getElementById('editTeacherCollege');
+            var custom = document.getElementById('editTeacherCollegeCustom');
+            if (!api || !choice) return;
+            var stored = api.applyStored(college);
+            choice.value = stored.choice;
+            if (custom) custom.value = stored.custom;
+        }
+
+        function teacherCollegePayload() {
+            var api = window.HosTeacherCollege;
+            var choice = document.getElementById('editTeacherCollege');
+            var custom = document.getElementById('editTeacherCollegeCustom');
+            if (!api || !choice) return { college: '', affiliation: '' };
+            return api.resolve(choice.value, custom ? custom.value : '');
+        }
+
+        function syncTeacherCollegeRows() {
+            var choice = document.getElementById('editTeacherCollege');
+            var customRow = document.getElementById('teacherCollegeCustomRow');
+            var noRow = document.getElementById('teacherNoRow');
+            var value = choice ? choice.value : '';
+            if (customRow) customRow.style.display = value === 'OTHER' ? 'block' : 'none';
+            if (noRow) noRow.style.display = value === 'HOSPITAL' ? 'block' : 'none';
+        }
+
+        function onIdentityChange() {
+            var identityType = document.getElementById('editIdentity').value;
+            var general = identityType === 'GENERAL_VISITOR';
+            document.getElementById('studentFields').style.display = identityType === 'STUDENT' ? 'block' : 'none';
+            document.getElementById('teacherFields').style.display = identityType === 'TEACHER' ? 'block' : 'none';
+            var generalBox = document.getElementById('generalFields');
+            if (generalBox) generalBox.style.display = general ? 'block' : 'none';
+            ['certNameRow', 'certSchoolRow'].forEach(function (id) {
+                var row = document.getElementById(id);
+                if (row) row.style.display = general ? 'none' : 'block';
+            });
+            var collegeRow = document.getElementById('certCollegeRow');
+            if (collegeRow) collegeRow.style.display = identityType === 'STUDENT' ? 'block' : 'none';
+            syncTeacherCollegeRows();
+            var wrap = document.getElementById('identityFormWrap');
+            if (wrap) {
+                wrap.classList.remove('identity-form-mode-student', 'identity-form-mode-teacher');
+                wrap.classList.add(identityType === 'TEACHER' ? 'identity-form-mode-teacher' : 'identity-form-mode-student');
+            }
+            var btn = document.getElementById('profileSubmitBtn');
+            if (btn && !(currentProfile && currentProfile.identityAuditStatus === 'PENDING')) {
+                btn.textContent = general ? '提交并生效' : '提交审核';
+            }
+        }
+
+        function setProfileHint(msg, tone) {
+            var hint = document.getElementById('profileHint');
+            hint.textContent = msg || '';
+            if (!msg) {
+                hint.style.color = '';
+            } else {
+                hint.style.color = tone === 'muted' ? '#64748b' : '#ef4444';
+            }
+        }
+
+        function parseHosJsonResponse(response) {
+            return response.text().then(function (text) {
+                var trimmed = (text || '').trim();
+                if (!trimmed) throw new Error('服务器无返回内容');
+                try { return JSON.parse(trimmed); } catch (e) {
+                    throw new Error(trimmed.length > 120 ? trimmed.substring(0, 120) + '…' : trimmed);
+                }
+            });
+        }
+
+        function normIdentityStr(v) {
+            if (v == null || v === '') return '';
+            return String(v).trim();
+        }
+
+        /**
+         * 与服务器当前资料一致且身份类型未变时视为无需提交（游客首次认证除外）。
+         */
+        function isIdentitySubmitUnchanged(p, identityType, profileBody) {
+            if (!p || p.identityAuditStatus === 'PENDING') return false;
+            if (normIdentityStr(p.identityType) === 'VISITOR') return false;
+            if (normIdentityStr(identityType) !== normIdentityStr(p.identityType)) return false;
+            if (identityType === 'STUDENT') {
+                return normIdentityStr(profileBody.realName) === normIdentityStr(p.realName)
+                    && normIdentityStr(profileBody.school) === normIdentityStr(p.school)
+                    && normIdentityStr(profileBody.college) === normIdentityStr(p.college)
+                    && normIdentityStr(profileBody.grade) === normIdentityStr(p.grade)
+                    && normIdentityStr(profileBody.major) === normIdentityStr(p.major)
+                    && normIdentityStr(profileBody.studentNo) === normIdentityStr(p.studentNo);
+            }
+            if (identityType === 'TEACHER') {
+                return normIdentityStr(profileBody.realName) === normIdentityStr(p.realName)
+                    && normIdentityStr(profileBody.school) === normIdentityStr(p.school)
+                    && normIdentityStr(profileBody.college) === normIdentityStr(p.college)
+                    && normIdentityStr(profileBody.teacherNo) === normIdentityStr(p.teacherNo)
+                    && normIdentityStr(profileBody.teacherAffiliation) === normIdentityStr(p.teacherAffiliation);
+            }
+            return false;
+        }
+
+        function saveProfile() {
+            if (currentProfile && currentProfile.identityAuditStatus === 'PENDING') {
+                setProfileHint('审核处理期间不可修改，请等待审核结束');
+                return;
+            }
+            var identityType = document.getElementById('editIdentity').value;
+            var teacherCollege = identityType === 'TEACHER' ? teacherCollegePayload() : { college: '', affiliation: '' };
+            var profileBody = {
+                realName: (document.getElementById('editRealName').value || '').trim(),
+                school: (document.getElementById('editSchool').value || '').trim(),
+                college: identityType === 'TEACHER' ? teacherCollege.college : (document.getElementById('editCollege').value || '').trim(),
+                grade: (document.getElementById('editGrade').value || '').trim(),
+                major: (document.getElementById('editMajor').value || '').trim(),
+                studentNo: (document.getElementById('editStudentNo').value || '').trim(),
+                teacherNo: identityType === 'TEACHER' && teacherCollege.affiliation !== 'EXTERNAL' ? (document.getElementById('editTeacherNo').value || '').trim() : '',
+                teacherAffiliation: identityType === 'TEACHER' ? teacherCollege.affiliation : '',
+                nickname: identityType === 'GENERAL_VISITOR' ? (document.getElementById('editNickname').value || '').trim() : (currentProfile && currentProfile.nickname),
+                gender: identityType === 'GENERAL_VISITOR' ? (document.getElementById('editGender').value || '') : '',
+                age: identityType === 'GENERAL_VISITOR' ? document.getElementById('editAge').value : '',
+                education: identityType === 'GENERAL_VISITOR' ? (document.getElementById('editEducation').value || '').trim() : '',
+                residence: identityType === 'GENERAL_VISITOR' ? (document.getElementById('editResidence').value || '').trim() : '',
+                allergyStatus: identityType === 'GENERAL_VISITOR' ? (document.getElementById('editAllergy').value || '') : '',
+                allergyInterests: identityType === 'GENERAL_VISITOR' ? selectedDiseases() : ''
+            };
+            if (identityType !== 'GENERAL_VISITOR' && currentProfile && currentProfile.nickname) {
+                profileBody.nickname = currentProfile.nickname;
+            }
+            if (currentProfile && currentProfile.avatar) {
+                profileBody.avatar = currentProfile.avatar;
+            }
+            if (identityType === 'STUDENT') {
+                if (!profileBody.school || !profileBody.college || !profileBody.grade || !profileBody.major || !profileBody.realName || !profileBody.studentNo) {
+                    setProfileHint('学生身份需填写：学校、学院、年级、专业、姓名、学号');
+                    return;
+                }
+            }
+            if (identityType === 'TEACHER') {
+                if (!profileBody.school || !document.getElementById('editTeacherCollege').value || !profileBody.realName) {
+                    setProfileHint('老师身份需填写：学校、学院、姓名');
+                    return;
+                }
+                if (teacherCollege.affiliation === 'EXTERNAL' && !profileBody.college) {
+                    setProfileHint('请填写学院');
+                    return;
+                }
+                if (teacherCollege.affiliation !== 'EXTERNAL' && !profileBody.teacherNo) {
+                    setProfileHint('本院老师请填写工号');
+                    return;
+                }
+            }
+            if (identityType === 'GENERAL_VISITOR') {
+                if (!profileBody.nickname || !profileBody.gender || !profileBody.age || !profileBody.education || !profileBody.residence || !profileBody.allergyStatus) {
+                    setProfileHint('一般访客需填写：昵称、性别、年龄段、学历、常住地，并选择是否有过敏性疾病');
+                    return;
+                }
+            }
+            if (isIdentitySubmitUnchanged(currentProfile, identityType, profileBody)) {
+                setProfileHint('没有需要修改的内容', 'muted');
+                return;
+            }
+            setProfileHint('');
+            var submitBtn = document.getElementById('profileSubmitBtn');
+            var payload = Object.assign({}, profileBody, { identityType: identityType });
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '提交中...';
+            }
+            fetch('/api/hoshealth/user/profile-submit', {
+                method: 'POST',
+                headers: Object.assign({}, getAuthHeaders(), { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }),
+                body: JSON.stringify(payload)
+            })
+                .then(parseHosJsonResponse)
+                .then(function (data) {
+                    if (data.code !== 0) throw new Error(data.msg || '提交失败');
+                    return loadProfile()
+                        .then(function () { return loadAuditLogs(); })
+                        .then(function () { showSubmitSuccessModal(); });
+                })
+                .catch(function (e) { setProfileHint(e.message || '保存失败'); })
+                .finally(function () {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = '提交审核';
+                    }
+                });
+        }
+
+        init();
+    </script>
+    <style>
+        .subpage-back { font-size: .28rem; color: #0e8f53; text-decoration: none; min-width: .6rem; }
+        .subpage-pad { padding: .16rem .24rem .4rem; }
+        .identity-route-hint {
+            font-size: .22rem;
+            color: #64748b;
+            line-height: 1.55;
+            margin: 0 0 .16rem;
+            padding: .14rem .16rem;
+            background: #f8fafc;
+            border-radius: .1rem;
+            border: .02rem solid #e2e8f0;
+        }
+        .identity-lead { font-size: .24rem; color: #64748b; line-height: 1.5; margin: 0 0 .16rem; }
+        .identity-muted { font-size: .26rem; color: #64748b; }
+        .profile-card { padding: .24rem; border-radius: .12rem; background: #fff; border: .02rem solid #f3f4f6; }
+        .profile-tab-content {
+            background: #f8fafc;
+            border: .02rem solid #e2e8f0;
+            border-radius: .12rem;
+            padding: .18rem;
+            margin-bottom: .12rem;
+        }
+        .field-label { display: block; font-size: .22rem; color: #6b7280; margin-bottom: .06rem; }
+        .field-req-star {
+            color: #ef4444;
+            margin-left: .06rem;
+            font-weight: 700;
+        }
+        .field-req-star--teacher { display: none; }
+        .identity-form-mode-teacher .field-req-star--student { display: none; }
+        .identity-form-mode-teacher .field-req-star--teacher { display: inline; }
+        .identity-form-mode-student .field-req-star--student { display: inline; }
+        .identity-form-mode-student .field-req-star--teacher { display: none; }
+        .form-row { margin-bottom: .14rem; }
+        .my-input--readonly { background: #f1f5f9 !important; color: #334155; cursor: default; }
+        .profile-btn-main { width: 100%; padding: .2rem; font-size: .28rem; border-radius: .36rem; margin-top: .08rem; box-sizing: border-box; border: none; cursor: pointer; }
+        .audit-banner { padding: .2rem .24rem; border-radius: .12rem; font-size: .24rem; line-height: 1.5; margin-bottom: .16rem; }
+        .audit-pending { background: #ecfdf3; color: #166534; border: .02rem solid #bbf7d0; }
+        .audit-reject { background: #fef2f2; color: #b91c1c; border: .02rem solid #fecaca; }
+        .auth-hint { min-height: .32rem; font-size: .22rem; margin-top: .08rem; }
+        .audit-log-section-title { font-size: .3rem; font-weight: 700; color: #111827; margin-bottom: .08rem; }
+        .audit-log-intro { margin-top: 0; margin-bottom: .16rem; }
+        .audit-log-list { display: flex; flex-direction: column; gap: .12rem; }
+        .audit-log-item { border: .02rem solid #e2e8f0; border-radius: .12rem; background: #f8fafc; overflow: hidden; }
+        .audit-log-summary { list-style: none; cursor: pointer; padding: .18rem .2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .12rem .16rem; font-size: .24rem; }
+        .audit-log-summary::-webkit-details-marker { display: none; }
+        .audit-log-status { font-weight: 700; padding: .04rem .12rem; border-radius: .08rem; font-size: .22rem; }
+        .audit-log-status--ok { background: #ecfdf3; color: #166534; }
+        .audit-log-status--bad { background: #fef2f2; color: #b91c1c; }
+        .audit-log-status--wait { background: #f1f5f9; color: #475569; }
+        .audit-log-meta { color: #64748b; flex: 1; min-width: 3rem; line-height: 1.45; }
+        .audit-log-detail { padding: 0 .2rem .16rem; border-top: .02rem solid #e2e8f0; background: #fff; }
+        .audit-log-dl { display: flex; padding: .12rem 0; border-bottom: .02rem solid #f3f4f6; font-size: .24rem; }
+        .audit-log-dl:last-child { border-bottom: none; }
+        .audit-log-dt { width: 1.2rem; color: #6b7280; flex-shrink: 0; }
+        .audit-log-dd { flex: 1; color: #111827; word-break: break-all; }
+        .audit-log-remark {
+            margin: .14rem 0 .08rem;
+            padding: .12rem .14rem;
+            font-size: .24rem;
+            line-height: 1.5;
+            color: #334155;
+            background: #fffbeb;
+            border: .02rem solid #fde68a;
+            border-radius: .08rem;
+            word-break: break-word;
+        }
+        .audit-log-remark__label {
+            display: block;
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: .06rem;
+        }
+        .audit-log-empty { margin: .12rem 0 0; text-align: center; }
+    </style>
+    <script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

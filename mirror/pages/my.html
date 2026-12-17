@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <title>我的 - 中山大学变态反应学教研室</title>
+        <link rel="stylesheet" href="/static/hoshealth/css/base.css?v=20260831">
+        <link rel="stylesheet" href="/static/hoshealth/css/index.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/channel.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-common.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-i18n.css?v=20260930i">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-contact.css?v=20260821">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-rest-break.css?v=20260902">
+        <link rel="stylesheet" href="/static/hoshealth/css/hos-ai-chat.css?v=20260908a">
+        <link rel="stylesheet" href="/static/hoshealth/css/swiper.min.css">
+        <link rel="stylesheet" href="/static/hoshealth/css/my-center.css?v=20260930i">
+        <script src="/static/hoshealth/js/jquery.min.js"></script>
+        <script src="/static/hoshealth/js/swiper.min.js"></script>
+        <script src="/static/hoshealth/js/rem.js"></script>
+        <script src="/static/hoshealth/js/i18n/locales/zh-CN.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/locales/en-US.js?v=20261108b"></script>
+        <script src="/static/hoshealth/js/i18n/hos-i18n.js?v=20260926b"></script>
+        <script src="/static/hoshealth/js/common/hos-render.js?v=20260902"></script>
+        <script src="/static/hoshealth/js/common/hos-nav-links.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/lib/qrcode.min.js"></script>
+        <script src="/static/hoshealth/js/common/hos-auth.js?v=20261002return"></script>
+        <script src="/static/hoshealth/js/common/hos-dialog.js?v=20261105a"></script>
+        <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+        <script src="/static/hoshealth/js/common/hos-contact.js?v=20261108d"></script>
+        <script src="/static/hoshealth/js/common/hos-rest-break.js?v=20260902e"></script>
+        <script src="/static/hoshealth/js/common/hos-request.js?v=20260905"></script>
+        <script src="/static/hoshealth/js/common/hos-interaction.js?v=20260831"></script>
+        
+        
+        
+    
+</head>
+<body style="visibility:hidden;">
+    <div id="container" class="container">
+        
+        <div class="index_top">
+            <div class="logo_content">
+                <img class="logo_m" src="/static/hoshealth/images/logo_4.png" data-i18n-attr="alt:brand.university" alt="中山大学">
+                <div class="logo_title" data-i18n="brand.name">中山大学变态反应学教研室</div>
+            </div>
+            <div class="index_top_actions">
+                <div class="hos-lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-locale="zh-CN" class="is-active" aria-pressed="true">中文</button>
+                    <span class="hos-lang-sep" aria-hidden="true">|</span>
+                    <button type="button" data-locale="en-US" aria-pressed="false">EN</button>
+                </div>
+                <img class="search" src="/static/hoshealth/images/search.png" data-i18n-attr="alt:aria.search" alt="搜索" onclick="location.href='/hoshealth/search'">
+            </div>
+        </div>
+    
+
+        <div class="index_content my-hub">
+            <div id="hubTitle" class="my-hub-title" style="display:none;" data-i18n="my.hubTitle">学生用户个人中心</div>
+            <!-- 顶部：未登录显示登录按钮；已登录显示头像与昵称 -->
+            <div class="user_section my-card my-hub-user">
+                <a href="javascript:void(0)" id="userAvatarLink" class="user_avatar_link" onclick="goMyAvatar()" aria-label="修改头像" data-i18n-attr="aria-label:aria.changeAvatar">
+                    <img class="user_avatar" id="userAvatar" src="/static/hoshealth/images/avatar3.png" alt="头像" data-i18n-attr="alt:alt.avatar">
+                </a>
+                <div class="my-hub-meta">
+                    <div class="my-hub-name-row">
+                        <div class="user_name" id="userName">未登录</div>
+                        <span class="user_identity" id="userIdentity" style="display:none;"></span>
+                    </div>
+                    <div class="user_wechat" id="wechatAccountLine" style="display:none;"></div>
+                    <div class="user_identity_tip" id="userIdentityTip" style="display:none;"></div>
+                    <div class="auth_action" id="authAction">
+                        <button type="button" class="primary-btn my-login-main" onclick="onLoginClick()" data-i18n="btn.login">登录</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="learnerMenu" class="my-menu-card my-card" style="display:none;">
+                <div class="menu_item" onclick="location.href='/hoshealth/smart'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">🎓</span><span data-i18n="menu.smartClass">智慧课堂</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/smart#/todos'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📝</span><span data-i18n="menu.homework">作业记录</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/smart#/courses'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📊</span><span data-i18n="menu.exam">考试成绩</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="goCourseReviews()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">💬</span><span data-i18n="menu.courseReview">课程评价</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="toastNotOpen()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">🏅</span><span data-i18n="menu.certificate">获得证明</span></div>
+                    <span class="menu-tag-off" data-i18n="badge.notOpen">暂未开通</span>
+                </div>
+            </div>
+
+            <!-- 功能入口顺序：智慧课堂(教师) → 我的资料 → 认证身份 → 收藏 → 医院介绍 → 退出 -->
+            <div class="my-menu-card my-card">
+                <div class="menu_item" id="smartClassMenuItem" style="display:none;" onclick="location.href='/hoshealth/smart'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">🎓</span><span data-i18n="menu.smartClass">智慧课堂</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="goMyProfile()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">👤</span><span data-i18n="menu.profile">我的资料</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="goMyIdentity()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📋</span><span data-i18n="menu.identity">认证身份</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div id="delegationMenuItem" class="menu_item" style="display:none;" onclick="goMyDelegation()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">✅</span><span data-i18n="menu.delegation">代发授权</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div id="commentDelegationMenuItem" class="menu_item" style="display:none;" onclick="goMyCommentDelegation()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📝</span><span data-i18n="menu.commentDelegation">代评论授权</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div id="favoritesMenuItem" class="menu_item" onclick="goMyFavorites()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">⭐</span><span data-i18n="menu.favorites">我的收藏</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div id="bbsCreateMenuItem" class="menu_item" style="display:none;" onclick="location.href='/hoshealth/bbs/post/create'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">✍️</span><span data-i18n="menu.bbsCreate">发布帖子</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/bbs/my/posts'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📝</span><span data-i18n="menu.bbsPosts">我的发帖</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/bbs/my/replies'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">💬</span><span data-i18n="menu.bbsReplies">我的回帖</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/bbs/my/favorites'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">📌</span><span data-i18n="menu.bbsFavorites">论坛收藏</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div class="menu_item" onclick="location.href='/hoshealth/bbs/my/likes'">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">👍</span><span data-i18n="menu.bbsLikes">论坛点赞</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <!-- 我的评论：暂隐藏，恢复时取消注释
+                <div class="menu_item" onclick="goMyComments()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">💬</span><span data-i18n="menu.comments">我的评论</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                -->
+                <div class="menu_item" onclick="goHospitalIntro()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">🏥</span><span data-i18n="menu.about">医院介绍</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+                <div id="logoutMenuItem" class="menu_item" style="display:none;" onclick="doLogout()">
+                    <div class="menu_item_left"><span class="menu_icon" aria-hidden="true">🚪</span><span data-i18n="menu.logout">退出</span></div>
+                    <span class="menu_chevron">›</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="bottom-nav">
+            <ul>
+                <li>
+                    <a href="/hoshealth">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 4 10v10h5.2v-6.2h5.6V20H20V10L12 3.2Z"/></svg>
+                        <p data-i18n="nav.home">首页</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/smart">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7.2 12 3.8l7.5 3.4v6.6c0 3.4-2.9 5.9-7.5 7.4-4.6-1.5-7.5-4-7.5-7.4V7.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12.1 11 13.9l3.8-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <p data-i18n="nav.smart">智慧课堂</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="/hoshealth/bbs">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9.2H9.2L5 19.5V6.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.2 10h7.6M8.2 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.bbs">论坛</p>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/hoshealth/my">
+                        <svg class="tab-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.1" stroke="currentColor" stroke-width="1.8"/><path d="M5.4 19c1.2-3 3.5-4.4 6.6-4.4S16.4 16 17.6 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <p data-i18n="nav.my">我的</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    
+    </div>
+
+    <script src="/static/hoshealth/js/common/hos-enum.js"></script>
+    <script src="/static/hoshealth/js/common/hos-auth.js"></script>
+    <script src="/static/hoshealth/js/common/hos-avatar.js"></script>
+    <script>
+        function getHosToken() {
+            return window.HosAuth ? window.HosAuth.resolveHosToken() : localStorage.getItem('hosToken');
+        }
+        function getAuthHeaders() {
+            return window.HosAuth ? window.HosAuth.getAuthHeaders() : {};
+        }
+        function formatIdentity(identityType) {
+            if (window.HosEnum) {
+                return HosEnum.labelOf(HosEnum.identityTypeMap, identityType, (window.HosI18n ? HosI18n.t('enum.identity.visitor') : '游客'));
+            }
+            return identityType || (window.HosI18n ? HosI18n.t('enum.identity.visitor') : '游客');
+        }
+
+        function initMyPage() {
+            if (!getHosToken()) {
+                renderLoggedOut();
+                return;
+            }
+            fetch('/api/hoshealth/user/profile', {
+                headers: Object.assign({}, getAuthHeaders(), { 'X-Requested-With': 'XMLHttpRequest' })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data.code !== 0 || !data.data) {
+                        renderLoggedOut();
+                        return;
+                    }
+                    renderLoggedIn(data.data);
+                })
+                .catch(function () {
+                    renderLoggedOut();
+                });
+        }
+
+        function renderLoggedOut() {
+            document.getElementById('userName').textContent = (window.HosI18n ? HosI18n.t('status.notLoggedIn') : '未登录');
+            document.getElementById('userIdentity').textContent = '';
+            document.getElementById('userIdentity').style.display = 'none';
+            document.getElementById('userAvatar').src = '/static/hoshealth/images/avatar3.png';
+            document.getElementById('userAvatarLink').onclick = function () { onLoginClick(); };
+            document.getElementById('userIdentityTip').style.display = 'none';
+            document.getElementById('wechatAccountLine').style.display = 'none';
+            document.getElementById('hubTitle').style.display = 'none';
+            document.getElementById('learnerMenu').style.display = 'none';
+            document.querySelector('.my-hub-user').classList.remove('is-teacher');
+            document.getElementById('authAction').innerHTML =
+                '<button type="button" class="primary-btn my-login-main" onclick="onLoginClick()">' + (window.HosI18n ? HosI18n.t('btn.login') : '登录') + '</button>';
+            var logoutRow = document.getElementById('logoutMenuItem');
+            if (logoutRow) {
+                logoutRow.style.display = 'none';
+            }
+            var smartRowOut = document.getElementById('smartClassMenuItem');
+            if (smartRowOut) {
+                smartRowOut.style.display = 'none';
+            }
+            var delRow = document.getElementById('delegationMenuItem');
+            if (delRow) {
+                delRow.style.display = 'none';
+            }
+            var cdelRow = document.getElementById('commentDelegationMenuItem');
+            if (cdelRow) {
+                cdelRow.style.display = 'none';
+            }
+            var bbsCreate = document.getElementById('bbsCreateMenuItem');
+            if (bbsCreate) {
+                bbsCreate.style.display = 'none';
+            }
+        }
+
+        function isIdentityApproved(profile) {
+            return !!(profile && profile.identityAuditStatus === 'APPROVED');
+        }
+
+        function isTeacherHub(profile) {
+            return isIdentityApproved(profile) && profile.identityType === 'TEACHER';
+        }
+
+        function isGeneralVisitor(profile) {
+            return !!(profile && (profile.identityType === 'GENERAL_VISITOR' || profile.learnerRole === 'GENERAL_VISITOR'));
+        }
+
+        function isLearnerHub(profile) {
+            if (!isIdentityApproved(profile) || !profile || isGeneralVisitor(profile)) {
+                return false;
+            }
+            if (profile.identityType === 'STUDENT') {
+                return true;
+            }
+            var role = profile.learnerRole || '';
+            return role && role !== 'TEACHER';
+        }
+
+        function isVisitorHub(profile) {
+            return !isTeacherHub(profile) && !isLearnerHub(profile) && !isGeneralVisitor(profile);
+        }
+
+        function identityLabel(profile) {
+            if (isGeneralVisitor(profile)) {
+                return (window.HosI18n ? HosI18n.t('enum.identity.generalVisitor') : '一般访客');
+            }
+            if (isVisitorHub(profile)) {
+                return (window.HosI18n ? HosI18n.t('enum.identity.visitor') : '游客');
+            }
+            if (isLearnerHub(profile) && profile.learnerRole) {
+                var roleMap = {
+                    TEACHER: ['role.label.teacher', '教师'],
+                    MED_UNDERGRAD: ['role.label.undergrad', '医学专业本科生'],
+                    GRADUATE: ['role.label.grad', '研究生'],
+                    NON_MED_STUDENT: ['role.label.nonMed', '非医学专业学生'],
+                    RESIDENT: ['role.label.resident', '住培/进修人员'],
+                    SPECIALIST: ['role.label.specialist', '专科医生/护士'],
+                    PRIMARY_CARE: ['role.label.primary', '基层医生']
+                };
+                var meta = roleMap[profile.learnerRole];
+                var roleLabel = meta ? (window.HosI18n ? HosI18n.t(meta[0]) : meta[1]) : '';
+                if (roleLabel) {
+                    return roleLabel;
+                }
+            }
+            return formatIdentity(profile.identityType);
+        }
+
+        function toastNotOpen() {
+            if (window.HosDialog) {
+                HosDialog.alert(window.HosI18n ? HosI18n.t('toast.featureOff') : '该功能暂未开通');
+            } else {
+                alert(window.HosI18n ? HosI18n.t('toast.featureOff') : '该功能暂未开通');
+            }
+        }
+
+        function goCourseReviews() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/course-reviews';
+        }
+
+        function renderLoggedIn(profile) {
+            document.getElementById('userName').textContent = profile.realName || profile.nickname || profile.loginName || (window.HosI18n ? HosI18n.t('fallback.user') : '用户');
+            var idEl = document.getElementById('userIdentity');
+            var idText = identityLabel(profile);
+            if (idText) {
+                idEl.textContent = idText;
+                idEl.style.display = 'inline-flex';
+            } else {
+                idEl.textContent = '';
+                idEl.style.display = 'none';
+            }
+            if (window.HosAvatar) {
+                HosAvatar.bind(document.getElementById('userAvatar'), profile.avatar);
+            }
+            document.getElementById('userAvatarLink').onclick = function () { goMyAvatar(); };
+            var tip = document.getElementById('userIdentityTip');
+            var wechatLine = document.getElementById('wechatAccountLine');
+            var hub = document.querySelector('.my-hub-user');
+            hub.classList.toggle('is-teacher', isTeacherHub(profile));
+            if (isTeacherHub(profile) && (profile.nickname || profile.loginName)) {
+                wechatLine.style.display = 'block';
+                wechatLine.textContent = window.HosI18n ? HosI18n.t('my.wechatAccount', {name: (profile.nickname || profile.loginName)}) : ('微信账号：' + (profile.nickname || profile.loginName));
+            } else {
+                wechatLine.style.display = 'none';
+                wechatLine.textContent = '';
+            }
+            document.getElementById('hubTitle').style.display = isLearnerHub(profile) ? 'block' : 'none';
+            document.getElementById('learnerMenu').style.display = isLearnerHub(profile) ? 'block' : 'none';
+            if (isVisitorHub(profile)) {
+                tip.style.display = 'block';
+                tip.textContent = window.HosI18n ? HosI18n.t('my.visitorTip') : '当前为游客，可浏览公开内容；完善身份认证后可使用更多学习功能。';
+            } else {
+                tip.style.display = 'none';
+                tip.textContent = '';
+            }
+            document.getElementById('authAction').innerHTML = '';
+            var logoutRow = document.getElementById('logoutMenuItem');
+            if (logoutRow) {
+                logoutRow.style.display = 'flex';
+            }
+            var smartRow = document.getElementById('smartClassMenuItem');
+            if (smartRow) {
+                smartRow.style.display = isTeacherHub(profile) ? 'flex' : 'none';
+            }
+            var delRow = document.getElementById('delegationMenuItem');
+            if (delRow) {
+                var showDel = profile.identityType === 'TEACHER' && profile.identityAuditStatus === 'APPROVED';
+                delRow.style.display = showDel ? 'flex' : 'none';
+            }
+            var cdelRow = document.getElementById('commentDelegationMenuItem');
+            if (cdelRow) {
+                var showCdel = profile.identityType === 'TEACHER' && profile.identityAuditStatus === 'APPROVED';
+                cdelRow.style.display = showCdel ? 'flex' : 'none';
+            }
+            var favRow = document.getElementById('favoritesMenuItem');
+            if (favRow) {
+                favRow.style.display = isVisitorHub(profile) ? 'none' : 'flex';
+            }
+            var bbsCreate = document.getElementById('bbsCreateMenuItem');
+            if (bbsCreate) {
+                var showBbs = profile.identityType === 'TEACHER' && profile.identityAuditStatus === 'APPROVED';
+                bbsCreate.style.display = showBbs ? 'flex' : 'none';
+            }
+        }
+
+        function doLogout() {
+            if (!getHosToken()) {
+                return;
+            }
+            fetch('/api/hoshealth/auth/logout', {
+                method: 'POST',
+                headers: Object.assign({}, getAuthHeaders(), { 'X-Requested-With': 'XMLHttpRequest' })
+            }).finally(function () {
+                localStorage.removeItem('hosToken');
+                localStorage.removeItem('hosUserId');
+                initMyPage();
+            });
+        }
+
+        var PRIVACY_DIALOG_HTML = (function () {
+            if (window.HosI18n) {
+                return '<p>' + HosI18n.t('privacy.body.p1') + '</p>'
+                    + '<p>' + HosI18n.t('privacy.body.p2') + '</p>'
+                    + '<p>' + HosI18n.t('privacy.body.p3') + '</p>';
+            }
+            return ''
+                + '<p>我们重视您的隐私。登录后将获取微信昵称与头像用于个人展示。</p>'
+                + '<p>学习进度、收藏与评论等数据将用于提供服务与改进体验。</p>'
+                + '<p>未经您同意，我们不会向无关第三方出售您的个人信息。</p>';
+        })();
+
+        function myLoginReturnPath() {
+            try {
+                var raw = new URLSearchParams(location.search || '').get('return') || '';
+                if (window.HosAuth && typeof HosAuth.safeReturnPath === 'function') {
+                    return HosAuth.safeReturnPath(raw) || '';
+                }
+                if (raw.indexOf('/hoshealth/') === 0 && raw.indexOf('//') < 0) {
+                    return raw;
+                }
+            } catch (e) { /* ignore */ }
+            return '';
+        }
+
+        function onLoginClick() {
+            HosDialog.scrollChoose({
+                title: (window.HosI18n ? HosI18n.t('privacy.title') : '用户隐私协议'),
+                contentHtml: PRIVACY_DIALOG_HTML,
+                cancelText: (window.HosI18n ? HosI18n.t('privacy.disagree') : '不同意'),
+                confirmText: (window.HosI18n ? HosI18n.t('privacy.agree') : '同意并继续'),
+                dismissOnBackdrop: false
+            }).then(function (agreed) {
+                if (agreed) {
+                    var ret = myLoginReturnPath();
+                    location.href = ret
+                        ? ('/hoshealth/login?return=' + encodeURIComponent(ret))
+                        : '/hoshealth/login';
+                }
+            });
+        }
+
+        function requireLogin() {
+            if (!getHosToken()) {
+                HosDialog.alert(window.HosI18n ? HosI18n.t('toast.loginRequired') : '请先登录');
+                return false;
+            }
+            return true;
+        }
+        function goHospitalIntro() {
+            location.href = '/hoshealth/about';
+        }
+        function goMyProfile() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/profile';
+        }
+        function goMyAvatar() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/avatar';
+        }
+        function goMyIdentity() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/workbench/onboard';
+        }
+        function goMyDelegation() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/delegation';
+        }
+        function goMyCommentDelegation() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/comment-delegation';
+        }
+        function goMyFavorites() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/favorites';
+        }
+        function goMyComments() {
+            if (!requireLogin()) return;
+            location.href = '/hoshealth/my/comments';
+        }
+
+        initMyPage();
+        // 从智慧课堂等带 return 进入：直接唤起「我的」登录，不另开独立入口页
+        if (!getHosToken() && myLoginReturnPath() && !window.__hosMyLoginPrompted) {
+            window.__hosMyLoginPrompted = true;
+            setTimeout(function () { onLoginClick(); }, 0);
+        }
+        window.addEventListener('pageshow', function () {
+            initMyPage();
+        });
+        document.addEventListener('hos:localechange', function () {
+            initMyPage();
+        });
+    </script>
+    <style>
+        .my-hub { padding-bottom: .3rem; }
+        .my-hub-user { text-align: center; padding: .28rem .24rem .32rem; }
+        .my-login-main {
+            min-width: 2.4rem;
+            padding: .18rem .48rem;
+            font-size: .28rem;
+            border-radius: .36rem;
+            margin-top: .12rem;
+        }
+        .my-menu-card { margin: .2rem .24rem 0; padding: 0 .08rem; }
+        .menu_item {
+            padding: .24rem .12rem;
+            border-bottom: .02rem solid #f3f4f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .menu_item:last-child { border-bottom: none; }
+        .menu_item_left {
+            display: flex;
+            align-items: center;
+            gap: .16rem;
+            font-size: .28rem;
+            color: #111827;
+        }
+        .menu_icon { font-size: .32rem; width: .44rem; text-align: center; }
+        .menu_chevron { color: #9ca3af; font-size: .36rem; line-height: 1; }
+    </style>
+    <script type="text/javascript">document.body.style.visibility = "visible";</script>
+</body>
+</html>

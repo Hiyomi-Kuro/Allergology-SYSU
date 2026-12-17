@@ -1,0 +1,15 @@
+{
+  "name": "hoshealth-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local reproduction of the gmk.zssy.com.cn hoshealth front end",
+  "scripts": {
+    "start": "node server.js",
+    "crawl": "node tools/crawl.js && node tools/mirror-data-assets.js && node tools/crawl-bbs.js",
+    "crawl:pages": "node tools/crawl.js --pages-only",
+    "check": "node tools/check-assets.js",
+    "assemble": "node tools/assemble-files.js",
+    "sanitize": "node tools/sanitize-auth.js",
+    "capture:auth": "powershell -ExecutionPolicy Bypass -File tools/edge-inject.ps1"
+  }
+}

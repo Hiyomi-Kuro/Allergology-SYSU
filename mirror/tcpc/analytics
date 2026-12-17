@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>课程教学中心 - 中山大学变态反应学教研室</title>
+    <script type="module" crossorigin src="/tcpc/assets/index-B_ffZwHL.js"></script>
+    <link rel="stylesheet" crossorigin href="/tcpc/assets/index-Bqlqr3LS.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
